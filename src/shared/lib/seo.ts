@@ -1,5 +1,6 @@
 // Conteúdo que vai direto no HTML da home, sem depender do JavaScript: <noscript> e dados estruturados (JSON-LD).
 // Usado pelo plugin `seo` do vite.config.ts no build e pelo hero (preço de partida). Tudo sai de src/content/.
+import { en } from "../../content/en";
 import { servicosDa, type Servico } from "../../content/servicos";
 import { site } from "../../content/site";
 import { comum, negocios as t, paginaDeTexto, type PaginaDeTexto } from "../../content/textos";
@@ -154,6 +155,24 @@ export function noscriptPaginaTexto(pagina: PaginaDeTexto): string {
     ]),
     `<p><a class="inline-flex min-h-alvo items-center" href="/">${e(paginaDeTexto.voltar)}</a></p>`,
     rodapeSemJs(),
+    `</main>`,
+    `</noscript>`,
+  ].join("\n");
+}
+
+/** <noscript> da página em inglês (/en/): ofertas, preços de partida e contato, para quem lê sem JavaScript. */
+export function noscriptEn(): string {
+  const e = escaparHtml;
+  return [
+    `<noscript>`,
+    `<main id="conteudo" class="mx-auto max-w-hero px-margem pt-6 pb-14">`,
+    `<h1>${e(en.hero.title)}</h1>`,
+    `<p>${e(en.hero.subtitle)}</p>`,
+    `<ul>`,
+    ...en.offers.items.map((o) => `<li><strong>${e(o.name)}</strong>, ${e(en.offers.from)} $${o.priceUsd}. ${e(o.text)}</li>`),
+    `</ul>`,
+    `<p><a href="mailto:${e(en.email)}">${e(en.contact.button)}</a> (${e(en.email)})</p>`,
+    `<p><a href="/" hreflang="pt-BR" lang="pt-BR">${e(en.nav.portuguese.label)}</a></p>`,
     `</main>`,
     `</noscript>`,
   ].join("\n");

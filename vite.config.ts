@@ -10,7 +10,7 @@ import { perguntasFrequentes } from "./src/content/textos/perguntasFrequentes.ts
 import { privacidade } from "./src/content/textos/privacidade.ts";
 import { termos } from "./src/content/textos/termos.ts";
 import type { PaginaDeTexto } from "./src/content/textos/tipos.ts";
-import { jsonLdNegocios, jsonLdSite, noscriptNegocios, noscriptPaginaTexto, scriptJsonLd } from "./src/shared/lib/seo.ts";
+import { jsonLdNegocios, jsonLdSite, noscriptEn, noscriptNegocios, noscriptPaginaTexto, scriptJsonLd } from "./src/shared/lib/seo.ts";
 
 // A Netlify injeta `URL` no build. Sem ela, vale o endereço padrão de site.ts.
 const urlDoSite = (process.env.URL ?? site.urlPadrao).replace(/\/$/, "");
@@ -41,7 +41,7 @@ function transicaoDePagina(): Plugin {
 }
 
 // Páginas públicas para o sitemap (obrigado e 404 ficam de fora e levam noindex).
-const paginasPublicas = ["/", "/como-funciona/", "/comunidade/", "/perguntas/", "/termos/", "/privacidade/", "/acessibilidade/"];
+const paginasPublicas = ["/", "/en/", "/como-funciona/", "/comunidade/", "/perguntas/", "/termos/", "/privacidade/", "/acessibilidade/"];
 
 /** Data (AAAA-MM-DD) do último commit, para o `lastmod` do sitemap. Sem git (ou sem histórico), vale a data do build. */
 function dataDoConteudo(): string {
@@ -73,6 +73,7 @@ function seo(): Plugin {
     transformIndexHtml(html, ctx) {
       const leitura = paginasDeLeitura[ctx.path];
       if (leitura) return html.replace('<div id="raiz"></div>', `${noscriptPaginaTexto(leitura)}\n    <div id="raiz"></div>`);
+      if (ctx.path === "/en/index.html") return html.replace('<div id="raiz"></div>', `${noscriptEn()}\n    <div id="raiz"></div>`);
       if (ctx.path !== "/index.html") return html;
       return html
         .replace("</head>", `    ${scriptJsonLd(jsonLdSite(urlDoSite))}\n    ${scriptJsonLd(jsonLdNegocios(urlDoSite))}\n  </head>`)
@@ -103,6 +104,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         inicio: resolve(raiz, "index.html"),
+        ingles: resolve(raiz, "en/index.html"),
         comoFunciona: resolve(raiz, "como-funciona/index.html"),
         comunidade: resolve(raiz, "comunidade/index.html"),
         privacidade: resolve(raiz, "privacidade/index.html"),
