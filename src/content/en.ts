@@ -62,6 +62,14 @@ export const en = {
         bullets: ["Google Forms, website forms and similar", "Google Sheets and email", "Tested with a sample entry before delivery"],
       },
       {
+        id: "extract",
+        tag: "Quick task",
+        name: "Pull data from PDFs or emails into a sheet",
+        priceUsd: 49,
+        text: "Invoices, orders or messages piling up? I read them with AI help and put the fields you care about into one sheet, and I check the result by hand.",
+        bullets: ["You choose the fields", "I review every row before delivery", "Your files are used only for your job"],
+      },
+      {
         id: "fix",
         tag: "Bigger job",
         name: "Website Health Fix",

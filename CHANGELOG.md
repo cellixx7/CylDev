@@ -8,7 +8,7 @@ Formato: `## AAAA-MM-DD: título curto (PR #n)` e, embaixo, só o que o visitant
 
 ### Página em inglês (/en/) para clientes de fora do Brasil
 
-- Nova página `/en/` com seis ofertas em dólar (três tarefas rápidas: limpar planilha, corrigir um problema no site, ligar formulário à planilha; e três maiores), como funciona, perguntas e contato por e-mail. Textos e preços em `src/content/en.ts`; preços marcados como pendentes em `docs/PENDENCIAS.md`.
+- Nova página `/en/` com sete ofertas em dólar (quatro tarefas rápidas: limpar planilha, corrigir um problema no site, ligar formulário à planilha, extrair dados de PDF ou e-mail; e três maiores), como funciona, perguntas e contato por e-mail. Textos e preços em `src/content/en.ts`; preços marcados como pendentes em `docs/PENDENCIAS.md`.
 - `hreflang` ligando `/` (pt-BR) e `/en/`; `/en/` entra no sitemap e tem `<noscript>`. A home em português não muda.
 - Sem WhatsApp, Pix, CPF mascarado nem orçamento em reais nessa página: o pedido chega por e-mail e o preço final vai por escrito.
 
