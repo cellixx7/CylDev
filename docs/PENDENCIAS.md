@@ -15,7 +15,7 @@ Dono: **Marcelo** (decisão comercial ou ação fora do código) ou **dev** (mud
 | [ ] | "Ainda não tenho" no painel soma 2 h: manter ou sugerir a planilha antes | `src/content/perguntas.ts` | 09/11/2026 |
 | [ ] | Sistema sob medida: preço-base de 6 h x R$ 50 (a partir de R$ 300, sem teto) e as horas das respostas | `HORAS_BASE_SISTEMA` em `servicos.ts`, `perguntasSistema.ts` | 12/11/2026 |
 | [ ] | Conferir os textos dos modais do Sobre | `src/content/textos/sobre.ts` | 13/11/2026 |
-| [ ] | Página em inglês: confirmar os preços em dólar (de US$ 79, US$ 149 e US$ 49), o e-mail que recebe os pedidos (hoje `site.email`) e como o pagamento do exterior será recebido (Wise, PayPal ou outro). A página só diz "secure payment link" e "50% para começar" | `src/content/en.ts` | 30/11/2026 |
+| [ ] | Página em inglês: confirmar os preços em dólar (de US$ 29 a US$ 149; tarefas rápidas de US$ 29, 39 e 49), o e-mail que recebe os pedidos (hoje `site.email`) e como o pagamento do exterior será recebido (Wise, PayPal ou outro). A página só diz "secure payment link" e "50% para começar" | `src/content/en.ts` | 30/11/2026 |
 | [ ] | Página em inglês: criar imagem de pré-visualização em inglês (`og-en-v1.png`); hoje `/en/` não tem `og:image` para não mostrar o cartão em português | `en/index.html`, `public/` | 30/11/2026 |
 | [ ] | Página em inglês: conferir os textos com olho de dono (nada que você não cumpra) e ligar um link visível "English" no cabeçalho da home | `src/content/en.ts` | 30/11/2026 |
 

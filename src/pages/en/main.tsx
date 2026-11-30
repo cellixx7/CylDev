@@ -55,7 +55,8 @@ function Ofertas() {
       <ul className="m-0 mt-6 grid list-none gap-4 p-0 md:grid-cols-3">
         {en.offers.items.map((o) => (
           <li key={o.id} className={card}>
-            <h3 className="mt-0">{o.name}</h3>
+            <p className="m-0 font-mono text-menor text-texto-suave">{o.tag}</p>
+            <h3 className="mt-1">{o.name}</h3>
             <p className="m-0 font-mono text-medio">
               <span className="text-menor text-texto-suave">{en.offers.from} </span>
               {usd(o.priceUsd)}

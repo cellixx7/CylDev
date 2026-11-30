@@ -6,9 +6,9 @@ import { site } from "./site";
 
 export const en = {
   lang: "en",
-  title: "CylDev | Fast, working websites and clean spreadsheets for small businesses",
+  title: "CylDev | Spreadsheet cleanup, website fixes and small automations",
   description:
-    "I fix slow or broken small-business websites, build one-page sites, and turn messy spreadsheets into clear dashboards. Fixed price, agreed in writing before you pay.",
+    "I clean up messy spreadsheets, fix website problems and connect forms to sheets, for small businesses. Fixed price, agreed in writing before you pay.",
 
   /** E-mail que recebe os pedidos. Troque aqui se um endereço dedicado for criado. */
   email: site.email,
@@ -25,20 +25,45 @@ export const en = {
 
   hero: {
     kicker: "Web developer · remote from Brazil",
-    title: "I fix slow, broken small-business websites.",
+    title: "I do the boring online tasks, so you do not have to.",
     subtitle:
-      "A site that loads fast on a phone, a contact form that actually sends, a page that looks right everywhere. Fixed price, agreed in writing before you pay.",
-    cta: "Send me your site",
+      "Messy spreadsheets, a form that does not send, a website problem you keep putting off. Fixed price, agreed in writing before you pay.",
+    cta: "Tell me the task",
     ctaSecondary: "See offers",
   },
 
   offers: {
     title: "What I can do for you",
-    intro: "Three small, clear jobs. Prices are in US dollars and are starting prices; the exact price is confirmed in writing before any payment.",
+    intro: "Small, clear jobs, so you do not have to do the boring part yourself. Prices are in US dollars and are starting prices; the exact price is confirmed in writing before any payment.",
     from: "from",
     items: [
       {
+        id: "cleanup",
+        tag: "Quick task",
+        name: "Clean up my spreadsheet",
+        priceUsd: 39,
+        text: "Send me a messy Excel or Google Sheets file. I remove duplicates, fix dates and text, merge tabs, and can turn a PDF table into a sheet.",
+        bullets: ["Consistent, clean data", "You tell me the rules, I apply them", "Original file kept untouched"],
+      },
+      {
+        id: "fixone",
+        tag: "Quick task",
+        name: "Fix one website problem",
+        priceUsd: 29,
+        text: "One thing is broken and you do not have time for it: a form that does not send, a button that does nothing, a page that breaks on a phone.",
+        bullets: ["One problem, one fixed price", "WordPress, Wix, Shopify or plain HTML", "A short note on what I changed"],
+      },
+      {
+        id: "connect",
+        tag: "Quick task",
+        name: "Connect my form to a sheet",
+        priceUsd: 49,
+        text: "Stop copying and pasting. I make form answers land in a sheet, and can send you an email or a message when a new one arrives.",
+        bullets: ["Google Forms, website forms and similar", "Google Sheets and email", "Tested with a sample entry before delivery"],
+      },
+      {
         id: "fix",
+        tag: "Bigger job",
         name: "Website Health Fix",
         priceUsd: 79,
         text: "I check your site on a phone and on a desktop, then fix what hurts you most: slow loading, a layout that breaks on mobile, broken links, a contact form that does not send.",
@@ -46,6 +71,7 @@ export const en = {
       },
       {
         id: "page",
+        tag: "Bigger job",
         name: "One-page website",
         priceUsd: 149,
         text: "A clean single page for your business: what you do, who you are, and how to reach you. Built to be fast and to read well on a phone.",
@@ -53,10 +79,11 @@ export const en = {
       },
       {
         id: "sheet",
-        name: "Spreadsheet cleanup and dashboard",
-        priceUsd: 49,
-        text: "I turn a messy Google Sheets or Excel file into one organized sheet, with a simple summary of your numbers.",
-        bullets: ["Clean, consistent data", "Formulas that you can read", "A summary view of what sells and what does not"],
+        tag: "Bigger job",
+        name: "Spreadsheet dashboard",
+        priceUsd: 99,
+        text: "I turn your numbers into one clear view: what sells, what does not, what is running out. Built on your own Google Sheets or Excel file.",
+        bullets: ["Clean data first", "Formulas that you can read", "A summary view of your numbers"],
       },
     ],
     note: "Not sure which one you need? Send me the link and a sentence about the problem, and I will tell you honestly what I would do.",
