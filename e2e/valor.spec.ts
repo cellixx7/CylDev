@@ -52,7 +52,7 @@ test.describe("Por que esse valor?", () => {
     const c = calcularCarrinho(["planilha", "painel"]);
     expect(c.desconto).not.toBeNull();
     await expect(d.getByRole("row", { name: new RegExp(v.pedido.somaTabela) })).toContainText(brl(c.somaTabela));
-    await expect(d.getByRole("row", { name: new RegExp(v.pedido.descontoLinha(c.desconto!.rotulo).replace(/[()]/g, "\\$&")) })).toContainText(brl(c.desconto!.valor));
+    await expect(d.getByRole("row", { name: new RegExp(v.pedido.descontoLinha(c.desconto!.tipo === "combo", c.desconto!.percentual).replace(/[()]/g, "\\$&")) })).toContainText(brl(c.desconto!.valor));
     await expect(d.getByRole("row", { name: new RegExp(`${v.pedido.total}|${v.pedido.totalAPartirDe}`) })).toContainText(brl(c.total));
     await expect(painelCarrinho(page).getByText(brl(c.total)).first()).toBeVisible();
 
