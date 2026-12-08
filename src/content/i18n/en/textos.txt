@@ -809,7 +809,6 @@ jzq44C  about {1}
 rVTsop may change the price
 Rp2M6j + {1} on the price
 d5_8Sq What it means: {1}
-edHwON Already {1}: {2}.
 CvnCW7 Each extra: + {1}.
 isr_w2 Estimate
 HSsGKk How we arrived at this price
@@ -819,7 +818,6 @@ E37BSf On request
 UKuc16 per hour
 x4SP3i List price: 
 -LOBgx {1}% discount (pilot)
-kQEzd8 With {1}% pilot discount. {2} {3} left in this tier.
 A3DX8M Work
 Z-YROh {1} per month, plus hosting charged separately
 RpxuYe The price depends on what will be done. This is the minimum for your answers.
@@ -835,7 +833,6 @@ hrdZz3 Starting price
 Jcrech Being configured
 _PFPgx Configured
 a0PKWR No answers yet. The price changes as you answer.
-Pa5IM0 {1} {2} left. The price may still change.
 b-y86Y All questions answered.
 hkV5NR Why this price?
 cpQYj9 Got it
@@ -858,7 +855,6 @@ yGlhtH On request: not included in the total. I send a written proposal.
 wkhvVk Summary
 odKa_f List price total
 ne5hsB No discount applies to this order right now.
-1EZgTv Discount ({1})
 qz_qWp Estimated total
 V-FFie Estimated total (from)
 N7dVFD The combo applies because there are {1} combinable services. It applies only to them ({2}).
@@ -1071,25 +1067,25 @@ rXA_ws Build my quote
 72JeFd Quick tasks
 tf5LQi Small, clear jobs, so you do not have to do the boring part yourself. The price is agreed in writing before any payment.
 g-N5t9 Clean up my spreadsheet
-d6K8j1 Spreadsheet cleanup: from US$ 44, final price agreed in writing before you pay
+d6K8j1 Spreadsheet cleanup: from US$ 44, final price agreed in writing before you pay
 tTI1S_ Send me a messy Excel or Google Sheets file. I remove duplicates, fix dates and text, merge tabs, and can turn a PDF table into a sheet.
 Me90Gg Clean data in one consistent pattern
 T0CV0J You tell me the rules, I apply them
 WlGYIj The original file stays untouched
 SKjULm Fix one website problem
-303ePU Fixing one website problem: from US$ 33, final price agreed in writing before you pay
+303ePU Fixing one website problem: from US$ 33, final price agreed in writing before you pay
 GmzI-3 One thing is broken and you do not have time for it: a form that does not send, a button that does nothing, a page that breaks on a phone.
 FDC78f One problem, one fixed price
 EJnsV8 WordPress, Wix, Shopify or plain HTML
 GwCV0e A short note on what I changed
 kVDP6p Connect my form to a sheet
-1TGfw3 Form connected to a sheet: from US$ 55, final price agreed in writing before you pay
+1TGfw3 Form connected to a sheet: from US$ 55, final price agreed in writing before you pay
 _excNd Stop copying and pasting. Form answers land in a sheet, and I can send you an email or a message when a new one arrives.
 9yJk4r Google Forms, website forms and similar
 mVGXAS Google Sheets and email
 ajh221 Tested with a sample entry before delivery
 yTuhFS Pull data from PDFs or emails into a sheet
-ZgbxF2 Data from PDFs or emails in a sheet: from US$ 55, final price agreed in writing before you pay
+ZgbxF2 Data from PDFs or emails in a sheet: from US$ 55, final price agreed in writing before you pay
 Got5CP Invoices, orders or messages piling up? I read them with AI help and put the fields you care about into one sheet, and I check the result by hand.
 4bFDkr You choose the fields
 6SSsOG I check every row before delivery
@@ -1098,3 +1094,22 @@ gN-Dpu Not sure which one to pick? Tell me in one sentence what bothers you and 
 Rw4Myw Request a quick task
 hF3OlA For those paying from abroad, about {1} or {2}, already including receiving fees, exchange rate and taxes. It is an estimate: the final price is given in writing.
 3PlQNW Enter your WhatsApp with + and the country code, for example +1 212 555 0123.
+h7defi Accessibility
+69bnNw Already included: {1}.
+ZrWPOT Already included: {1}.
+X2dLv3 estimate
+GTMWYp With {1}% pilot discount. {2} spot left in this tier.
+6-wE_P With {1}% pilot discount. {2} spots left in this tier.
+_CzOkm {1} question left. The price may still change.
+K_ouuM {1} questions left. The price may still change.
+4t1Pvb Discount (combo {1}%)
+XOjcK1 Discount (pilot {1}%)
+nNrHlb {1}: {2} ({3} of the total), {4} sale
+QbL1PH {1}: {2} ({3} of the total), {4} sales
+005FQV k
+RLQMAP 3 items
+70ijS4 answered
+_4cKKi {1} ({2} extra)
+I6an9m Sticker
+O0c4ae R$ 214 k
+mOPpVE R$ 8,4 k

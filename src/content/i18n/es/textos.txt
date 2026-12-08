@@ -806,7 +806,6 @@ jzq44C  sobre {1}
 rVTsop puede cambiar el valor
 Rp2M6j + {1} en el valor
 d5_8Sq Qué significa: {1}
-edHwON Ya {1}: {2}.
 CvnCW7 Cada una adicional: + {1}.
 isr_w2 Estimación
 HSsGKk Cómo llegamos a este valor
@@ -815,7 +814,6 @@ AXBqK9 estimación desde
 E37BSf A consultar
 UKuc16 por hora
 x4SP3i Precio de lista: 
-kQEzd8 Con {1} % de descuento de piloto. Quedan {2} {3} en este tramo.
 A3DX8M Trabajo
 Z-YROh {1} al mes, más el alojamiento aparte
 RpxuYe El valor depende de lo que se vaya a hacer. Este es el mínimo para tus respuestas.
@@ -831,7 +829,6 @@ hrdZz3 Precio inicial
 Jcrech En configuración
 _PFPgx Configurado
 a0PKWR Todavía sin respuestas. El valor cambia a medida que respondes.
-Pa5IM0 Faltan {1} {2}. El valor todavía puede cambiar.
 b-y86Y Todas las preguntas respondidas.
 hkV5NR ¿Por qué este valor?
 cpQYj9 Entendido
@@ -854,7 +851,6 @@ yGlhtH A consultar: no entra en el total. Te envío una propuesta por escrito.
 wkhvVk Cierre
 odKa_f Suma de lista
 ne5hsB Ningún descuento vale para este pedido ahora.
-1EZgTv Descuento ({1})
 qz_qWp Total estimado
 V-FFie Total estimado (desde)
 N7dVFD El combo vale porque hay {1} servicios combinables. Se aplica solo a ellos ({2}).
@@ -1067,25 +1063,25 @@ rXA_ws Armar mi presupuesto
 72JeFd Tareas rápidas
 tf5LQi Trabajos pequeños y claros, para que no tengas que hacer la parte aburrida. El precio se cierra por escrito antes de cualquier pago.
 g-N5t9 Limpiar mi hoja de cálculo
-d6K8j1 Limpieza de hoja de cálculo: desde US$ 44, precio final cerrado por escrito antes de pagar
+d6K8j1 Limpieza de hoja de cálculo: desde US$ 44, precio final cerrado por escrito antes de pagar
 tTI1S_ Envíame una hoja de cálculo desordenada, de Excel o Google Sheets. Quito duplicados, arreglo fechas y textos, uno pestañas y puedo convertir la tabla de un PDF en una hoja de cálculo.
 Me90Gg Datos limpios y con el mismo formato
 T0CV0J Tú me dices las reglas, yo las aplico
 WlGYIj El archivo original queda intacto
 SKjULm Arreglar un problema del sitio web
-303ePU Arreglo de un problema del sitio web: desde US$ 33, precio final cerrado por escrito antes de pagar
+303ePU Arreglo de un problema del sitio web: desde US$ 33, precio final cerrado por escrito antes de pagar
 GmzI-3 Algo se rompió y no tienes tiempo para eso: un formulario que no envía, un botón que no hace nada, una página que se rompe en el celular.
 FDC78f Un problema, un precio cerrado
 EJnsV8 WordPress, Wix, Shopify o HTML puro
 GwCV0e Una nota breve de lo que cambié
 kVDP6p Conectar el formulario a una hoja de cálculo
-1TGfw3 Formulario conectado a una hoja de cálculo: desde US$ 55, precio final cerrado por escrito antes de pagar
+1TGfw3 Formulario conectado a una hoja de cálculo: desde US$ 55, precio final cerrado por escrito antes de pagar
 _excNd Basta de copiar y pegar. Las respuestas del formulario llegan a una hoja de cálculo, y puedo avisarte por correo o mensaje cuando llegue una nueva.
 9yJk4r Google Forms, formularios de sitios web y similares
 mVGXAS Google Sheets y correo electrónico
 ajh221 Probado con una respuesta de ejemplo antes de la entrega
 yTuhFS Sacar datos de PDFs o correos a una hoja de cálculo
-ZgbxF2 Datos de PDFs o correos en una hoja de cálculo: desde US$ 55, precio final cerrado por escrito antes de pagar
+ZgbxF2 Datos de PDFs o correos en una hoja de cálculo: desde US$ 55, precio final cerrado por escrito antes de pagar
 Got5CP ¿Facturas, pedidos o mensajes acumulándose? Los leo con ayuda de IA y pongo los campos que importan en una sola hoja, y reviso el resultado a mano.
 4bFDkr Tú eliges los campos
 6SSsOG Reviso cada fila antes de entregar
@@ -1094,3 +1090,24 @@ gN-Dpu ¿No sabes cuál elegir? Cuéntame en una frase qué te molesta y te digo
 Rw4Myw Pedir una tarea rápida
 hF3OlA Para quien paga desde el exterior, unos {1} o {2}, ya con comisiones de cobro, tipo de cambio e impuestos. Es una estimación: el precio final se entrega por escrito.
 3PlQNW Escribe tu WhatsApp con + y el código del país, por ejemplo +1 212 555 0123.
+h7defi Accesibilidad
+69bnNw Ya incluido: {1}.
+ZrWPOT Ya incluidos: {1}.
+X2dLv3 estimación
+-LOBgx {1} % de descuento (piloto)
+GTMWYp Con {1} % de descuento de piloto. Queda {2} plaza en este tramo.
+6-wE_P Con {1} % de descuento de piloto. Quedan {2} plazas en este tramo.
+_CzOkm Falta {1} pregunta. El valor todavía puede cambiar.
+K_ouuM Faltan {1} preguntas. El valor todavía puede cambiar.
+4t1Pvb Descuento (combo {1} %)
+XOjcK1 Descuento (piloto {1} %)
+nNrHlb {1}: {2} ({3} del total), {4} venta
+QbL1PH {1}: {2} ({3} del total), {4} ventas
+005FQV mil
+RLQMAP 3 artículos
+70ijS4 respondida
+_4cKKi {1} ({2} más)
+rXtp4W  (se abre en otra pestaña)
+I6an9m Pegatina
+O0c4ae R$ 214 mil
+mOPpVE R$ 8,4 mil

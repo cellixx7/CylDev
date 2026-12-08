@@ -12,7 +12,7 @@ const t = orcamento.valor;
 const p = t.pedido;
 
 const focoVisivel = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-foco";
-const botaoTexto = `min-h-alvo cursor-pointer border-0 bg-transparent px-0 py-2 text-left font-[inherit] text-base font-semibold text-destaque underline underline-offset-4 ${focoVisivel}`;
+const botaoTexto = `min-h-alvo cursor-pointer border-0 bg-transparent px-0 py-2 text-start font-[inherit] text-base font-semibold text-destaque underline underline-offset-4 ${focoVisivel}`;
 const celula = "border-b border-linha py-1.5 align-baseline";
 
 // Parte 1: geral ---------------------------------------------------------------------------
@@ -26,7 +26,7 @@ function ComoOPrecoEMontado() {
       <h3 id="valor-geral-titulo" className="mt-0 mb-2 text-medio">
         {g.titulo}
       </h3>
-      <ul className="m-0 grid list-disc gap-2 pl-5 text-base">
+      <ul className="m-0 grid list-disc gap-2 ps-5 text-base">
         {linhas.map((l) => (
           <li key={l}>{l}</li>
         ))}
@@ -57,14 +57,14 @@ function TabelaDoItem({ item: i }: { item: ItemExplicado }) {
             </thead>
             <tbody>
               <tr>
-                <th scope="row" className={`${celula} text-left font-normal`}>
+                <th scope="row" className={`${celula} text-start font-normal`}>
                   {p.base}
                 </th>
-                <td className={`${celula} pl-3 text-right font-mono`}>{brl(i.precoBase ?? 0)}</td>
+                <td className={`${celula} ps-3 text-end font-mono`}>{brl(i.precoBase ?? 0)}</td>
               </tr>
               {i.extras.map((x) => (
                 <tr key={x.pergunta}>
-                  <th scope="row" className={`${celula} text-left font-normal`}>
+                  <th scope="row" className={`${celula} text-start font-normal`}>
                     <span className="[overflow-wrap:anywhere]">
                       {x.pergunta}: {x.resposta}
                     </span>
@@ -72,16 +72,16 @@ function TabelaDoItem({ item: i }: { item: ItemExplicado }) {
                       <span className="block text-menor text-texto-suave">{p.horas(horasTexto(x.horas), brl(VALOR_HORA_EXTRA))}</span>
                     )}
                   </th>
-                  <td className={`${celula} pl-3 text-right font-mono`}>+ {brl(x.valor)}</td>
+                  <td className={`${celula} ps-3 text-end font-mono`}>+ {brl(x.valor)}</td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
               <tr>
-                <th scope="row" className="py-1.5 text-left font-bold">
+                <th scope="row" className="py-1.5 text-start font-bold">
                   {p.soma}
                 </th>
-                <td className="py-1.5 pl-3 text-right font-mono font-bold">{brl(i.preco ?? 0)}</td>
+                <td className="py-1.5 ps-3 text-end font-mono font-bold">{brl(i.preco ?? 0)}</td>
               </tr>
             </tfoot>
           </table>
@@ -130,26 +130,26 @@ function NoSeuPedido({ e }: { e: ExplicacaoValor }) {
         <caption className="sr-only">{p.fechamento}</caption>
         <tbody>
           <tr>
-            <th scope="row" className={`${celula} text-left font-normal`}>
+            <th scope="row" className={`${celula} text-start font-normal`}>
               {p.somaTabela}
             </th>
-            <td className={`${celula} pl-3 text-right font-mono`}>{brl(e.somaTabela)}</td>
+            <td className={`${celula} ps-3 text-end font-mono`}>{brl(e.somaTabela)}</td>
           </tr>
           {e.desconto && (
             <tr>
-              <th scope="row" className={`${celula} text-left font-normal`}>
-                {p.descontoLinha(`${e.desconto.tipo === "combo" ? "combo" : "piloto"} ${e.desconto.percentual}%`)}
+              <th scope="row" className={`${celula} text-start font-normal`}>
+                {p.descontoLinha(e.desconto.tipo === "combo", e.desconto.percentual)}
               </th>
-              <td className={`${celula} pl-3 text-right font-mono`}>- {brl(e.desconto.valor)}</td>
+              <td className={`${celula} ps-3 text-end font-mono`}><bdi dir="ltr">- {brl(e.desconto.valor)}</bdi></td>
             </tr>
           )}
         </tbody>
         <tfoot>
           <tr>
-            <th scope="row" className="py-2 text-left font-bold">
+            <th scope="row" className="py-2 text-start font-bold">
               {e.totalAPartirDe ? p.totalAPartirDe : p.total}
             </th>
-            <td className="py-2 pl-3 text-right font-mono text-medio font-bold">{brl(e.total)}</td>
+            <td className="py-2 ps-3 text-end font-mono text-medio font-bold">{brl(e.total)}</td>
           </tr>
         </tfoot>
       </table>

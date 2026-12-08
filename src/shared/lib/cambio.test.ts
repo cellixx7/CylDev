@@ -25,9 +25,9 @@ describe("valorACobrar", () => {
 });
 
 describe("formatarMoeda", () => {
-  it("usa US$ e €", () => {
-    expect(formatarMoeda(44, "USD")).toBe("US$ 44");
-    expect(formatarMoeda(41, "EUR")).toBe("€ 41");
+  it("usa US$ e €, com espaço que não quebra a linha", () => {
+    expect(formatarMoeda(44, "USD")).toBe("US$\u00a044");
+    expect(formatarMoeda(41, "EUR")).toBe("€\u00a041");
   });
 });
 

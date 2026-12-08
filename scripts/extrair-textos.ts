@@ -3,7 +3,7 @@
 // Uso: node --experimental-strip-types scripts/extrair-textos.ts
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
-import { coletar, idDoTexto, pareceTexto } from "./textos-ast.ts";
+import { coletar, ehTexto, idDoTexto } from "./textos-ast.ts";
 import { arquivosTraduzidos, ehJuridico, lerLista, textoParaLinha } from "./textos-arquivos.ts";
 
 const raiz = resolve(import.meta.dirname, "..");
@@ -22,14 +22,16 @@ const vistos = new Set<string>();
 const linhas: string[] = [];
 const linhasJuridico: string[] = [];
 let total = 0;
-for (const arquivo of arquivos.sort()) {
+// Os jurídicos por último: um texto que também está no site (ex.: "Acessibilidade", no rodapé) tem que cair na lista do site, que é a traduzida.
+const ordem = [...arquivos].sort((a, b) => Number(ehJuridico(relative(raiz, a))) - Number(ehJuridico(relative(raiz, b))) || (a < b ? -1 : 1));
+for (const arquivo of ordem) {
   const rel = relative(raiz, arquivo).replaceAll("\\", "/");
   const codigo = readFileSync(arquivo, "utf8");
   const itens = await coletar(codigo, arquivo.endsWith(".tsx") ? "tsx" : "ts");
   const novos: string[] = [];
   const destino = ehJuridico(rel) ? linhasJuridico : linhas;
   for (const it of itens) {
-    if (!pareceTexto(it.chave)) continue;
+    if (!ehTexto(it)) continue;
     const id = idDoTexto(it.chave);
     if (ignorados.has(id) || vistos.has(id)) continue;
     vistos.add(id);

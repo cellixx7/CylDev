@@ -12,8 +12,8 @@ export type ItemDeTexto = {
   end: number;
   tipo: "literal" | "template" | "jsx";
   chave: string;
-  /** Código-fonte das expressões de um template, na ordem ({1}, {2}...). */
-  expressoes: string[];
+  /** Onde estão as expressões de um template no código, na ordem ({1}, {2}...). */
+  expressoes: { start: number; end: number }[];
   /** Literal de atributo JSX (`title="x"`): na troca vira `title={"y"}`. */
   atributo: boolean;
 };
@@ -44,8 +44,16 @@ export function pareceTexto(chave: string): boolean {
   if (pedacos.length === 1 && /^[\p{Ll}0-9_.:\-[\]/%{}]+$/u.test(c) && !acentuado) return false; // id, classe ou palavra de código
   const reais = pedacos.filter((p) => !/^\{\d+\}$/.test(p));
   const classe = (p: string) => /^[!a-z0-9:\-[\]/%.()#_&*>+~=,'"@{}]+$/.test(p);
-  if (reais.length > 0 && reais.every(classe) && reais.some((p) => /[-[\]/]|\w:\w|^\d|[()]/.test(p))) return false; // classes do Tailwind
+  if (reais.length > 0 && reais.every(classe) && reais.some((p) => /[-[\]/]|\w:\w/.test(p))) return false; // classes do Tailwind
   return true;
+}
+
+/**
+ * O item é texto para gente? Uma palavra solta em minúsculas num literal ("estimativa", "vendas") quase sempre é código
+ * (tipo, id), então só vale quando está no JSX ou entre crases (`estimativa`).
+ */
+export function ehTexto(it: Pick<ItemDeTexto, "tipo" | "chave">): boolean {
+  return pareceTexto(it.chave) || (it.tipo !== "literal" && /^\p{Ll}{3,}$/u.test(it.chave.trim()));
 }
 
 export async function coletar(codigo: string, lang: "ts" | "tsx"): Promise<ItemDeTexto[]> {
@@ -73,7 +81,7 @@ export async function coletar(codigo: string, lang: "ts" | "tsx"): Promise<ItemD
     }
     if (n.type === "TemplateLiteral" && pai?.type !== "TaggedTemplateExpression") {
       const quasis = n.quasis as { value: { cooked: string | null } }[];
-      const exprs = (n.expressions as No[]).map((e) => codigo.slice(e.start, e.end));
+      const exprs = (n.expressions as No[]).map((e) => ({ start: e.start, end: e.end }));
       const chave = quasis.map((q, i) => (q.value.cooked ?? "") + (i < exprs.length ? `{${i + 1}}` : "")).join("");
       itens.push({ start: n.start, end: n.end, tipo: "template", chave, expressoes: exprs, atributo: false });
       for (const e of n.expressions as No[]) visitar(e, n, "expressions"); // textos dentro das expressões também valem
@@ -98,24 +106,37 @@ const escapar = (s: string) => s.replace(/\\/g, "\\\\").replace(/`/g, "\\`").rep
 
 /** Troca no código os textos que têm tradução. `traducoes` vai de identificador para texto traduzido. */
 export function aplicar(codigo: string, itens: ItemDeTexto[], traducoes: ReadonlyMap<string, string>): string {
-  const trocas = itens.flatMap((it) => {
-    const t = traducoes.get(idDoTexto(it.chave));
-    if (t === undefined) return [];
-    let novo: string;
-    if (it.tipo === "template") {
-      novo = "`" + escapar(t).replace(/\{(\d+)\}/g, (_m, i: string) => "${" + (it.expressoes[Number(i) - 1] ?? '""') + "}") + "`";
-    } else if (it.tipo === "jsx") {
-      const original = codigo.slice(it.start, it.end);
-      novo = (/^\s*/.exec(original)?.[0] ?? "") + "{" + JSON.stringify(t) + "}" + (/\s*$/.exec(original)?.[0] ?? "");
-    } else {
-      novo = it.atributo ? "{" + JSON.stringify(t) + "}" : JSON.stringify(t);
+  const comTraducao = itens
+    .flatMap((it) => {
+      const t = ehTexto(it) ? traducoes.get(idDoTexto(it.chave)) : undefined;
+      return t === undefined ? [] : [{ it, t }];
+    })
+    .sort((a, b) => a.it.start - b.it.start || b.it.end - a.it.end);
+
+  /** O trecho do código já traduzido. Um template traduzido traduz também os textos de dentro das suas expressões. */
+  const traduzir = (inicio: number, fim: number): string => {
+    let saida = "";
+    let pos = inicio;
+    for (const { it, t } of comTraducao) {
+      if (it.start < pos || it.end > fim) continue; // fora do trecho, ou dentro de um item já trocado
+      saida += codigo.slice(pos, it.start) + trocar(it, t);
+      pos = it.end;
     }
-    return [{ start: it.start, end: it.end, novo }];
-  });
-  // Itens aninhados (template dentro de template) ficam com o de fora; troca de trás para frente para as posições valerem.
-  const livres = trocas.filter((t) => !trocas.some((o) => o !== t && o.start <= t.start && t.end <= o.end && (o.start < t.start || t.end < o.end)));
-  livres.sort((a, b) => b.start - a.start);
-  let saida = codigo;
-  for (const t of livres) saida = saida.slice(0, t.start) + t.novo + saida.slice(t.end);
-  return saida;
+    return saida + codigo.slice(pos, fim);
+  };
+  const trocar = (it: ItemDeTexto, t: string): string => {
+    if (it.tipo === "template") {
+      const expressao = (i: string) => {
+        const e = it.expressoes[Number(i) - 1];
+        return e ? traduzir(e.start, e.end) : '""';
+      };
+      return "`" + escapar(t).replace(/\{(\d+)\}/g, (_m, i: string) => "${" + expressao(i) + "}") + "`";
+    }
+    if (it.tipo === "jsx") {
+      const original = codigo.slice(it.start, it.end);
+      return (/^\s*/.exec(original)?.[0] ?? "") + "{" + JSON.stringify(t) + "}" + (/\s*$/.exec(original)?.[0] ?? "");
+    }
+    return it.atributo ? "{" + JSON.stringify(t) + "}" : JSON.stringify(t);
+  };
+  return traduzir(0, codigo.length);
 }

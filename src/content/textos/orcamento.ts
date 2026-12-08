@@ -122,7 +122,7 @@ export const orcamento = {
     marqueQuantas: "Marque quantas quiser.",
     /** Rótulo do botão "i" ao lado de cada pergunta. */
     ajudaRotulo: (pergunta: string) => `O que significa: ${pergunta}`,
-    incluso: (n: number) => `Já ${n === 1 ? "incluso" : "inclusos"}: ${n}.`,
+    incluso: (n: number) => (n === 1 ? `Já incluso: ${n}.` : `Já inclusos: ${n}.`),
     cadaExtra: (valor: string) => `Cada a mais: + ${valor}.`,
     custo: (valor: string) => `+ ${valor}`,
   },
@@ -137,13 +137,15 @@ export const orcamento = {
     /** Rótulo do preço no modal: com pergunta sem resposta, é "a partir de"; com tudo respondido, é só estimativa. */
     aPartirDe: "a partir de",
     estimativaAPartirDe: "estimativa a partir de",
-    estimativaFinal: "estimativa",
+    estimativaFinal: `estimativa`, // entre crases para entrar na tradução (ver ehTexto em scripts/textos-ast.ts)
     sobConsulta: "Sob consulta",
     porHora: "por hora",
     tabela: "Preço de tabela: ",
     pilotoCurto: (percentual: number) => `${percentual}% de desconto (piloto)`,
     comPiloto: (percentual: number, restam: number) =>
-      `Com ${percentual}% de desconto de piloto. Restam ${restam} ${restam === 1 ? "vaga" : "vagas"} nessa faixa.`,
+      restam === 1
+        ? `Com ${percentual}% de desconto de piloto. Resta ${restam} vaga nessa faixa.`
+        : `Com ${percentual}% de desconto de piloto. Restam ${restam} vagas nessa faixa.`,
     horas: "Trabalho",
     prazo: "Prazo",
     mensalidade: "Mensalidade",
@@ -166,7 +168,7 @@ export const orcamento = {
     estadosNota: {
       inicial: "Ainda sem respostas. O valor muda conforme você responde.",
       configurando: (faltam: number) =>
-        `Faltam ${faltam} ${faltam === 1 ? "pergunta" : "perguntas"}. O valor ainda pode mudar.`,
+        faltam === 1 ? `Falta ${faltam} pergunta. O valor ainda pode mudar.` : `Faltam ${faltam} perguntas. O valor ainda pode mudar.`,
       configurada: "Todas as perguntas respondidas.",
     },
   },
@@ -206,7 +208,7 @@ export const orcamento = {
       fechamento: "Fechamento",
       somaTabela: "Soma de tabela",
       semDesconto: "Nenhum desconto vale para este pedido agora.",
-      descontoLinha: (rotulo: string) => `Desconto (${rotulo})`,
+      descontoLinha: (combo: boolean, percentual: number) => (combo ? `Desconto (combo ${percentual}%)` : `Desconto (piloto ${percentual}%)`),
       total: "Total estimado",
       totalAPartirDe: "Total estimado (a partir de)",
       comboPorque: (qtd: number, base: string) =>
@@ -247,7 +249,7 @@ export const orcamento = {
     valor: "Valor",
     prazo: "Prazo",
     soma: "Soma de tabela",
-    desconto: (rotulo: string) => `Desconto (${rotulo})`,
+    desconto: (combo: boolean, percentual: number) => (combo ? `Desconto (combo ${percentual}%)` : `Desconto (piloto ${percentual}%)`),
     descontoNota: "Combo e piloto não se somam: vale o maior.",
     prazoCombinaveis: "Prazo dos combináveis, juntos",
     mensalidade: "Mensalidade dos bots",

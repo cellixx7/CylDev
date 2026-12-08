@@ -75,7 +75,8 @@ export const vejaMais = {
       categoria: "Faturamento por categoria",
       pagamento: "Faturamento por forma de pagamento",
       clientes: "Top 5 clientes",
-      dica: (nome: string, valor: string, pct: string, vendas: number) => `${nome}: ${valor} (${pct} do total), ${vendas} ${vendas === 1 ? "venda" : "vendas"}`,
+      dica: (nome: string, valor: string, pct: string, vendas: number) =>
+        vendas === 1 ? `${nome}: ${valor} (${pct} do total), ${vendas} venda` : `${nome}: ${valor} (${pct} do total), ${vendas} vendas`,
       aoClicar: "Clique para filtrar os outros gráficos.",
       resumo: (titulo: string, itens: string) => `${titulo}. ${itens}`,
       semDados: "Sem vendas",

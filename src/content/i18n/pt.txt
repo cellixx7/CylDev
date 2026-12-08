@@ -609,9 +609,11 @@ qPejJE Site sem rastreadores.
 lY_7B6 Serviço prestado por
 V9vNY5 Termos
 gglTzo Perguntas
+h7defi Acessibilidade
 VmYcB8 Contato
 ign2Cw Privacidade
 2WNCqP O Marcelo costuma responder em até 2 horas, sem garantia.
+rXtp4W  (abre em outra aba)
 OHvJ3D dados fictícios
 lDe6Kj Tema claro
 kteUDE Tema escuro
@@ -686,9 +688,11 @@ WavEH2 Exemplo de painel · loja fictícia
 D8UvX1 Todos os números da loja em uma única tela: quanto vendeu, o que mais sai e o que está parado. Os dados abaixo são fictícios.
 iErcON Ano de 2026
 xncxZH Vendas no ano
+O0c4ae R$ 214 mil
 YXDSwM Pedidos
 2e45JW Ticket médio
 G4ovoj Estoque parado
+mOPpVE R$ 8,4 mil
 Jm8cgn Vendas por mês (R$ mil)
 xGQPIg {1}, R$ {2} mil
 7-02kO Jan
@@ -825,17 +829,21 @@ jzq44C  sobre {1}
 rVTsop pode mudar o valor
 Rp2M6j + {1} no valor
 d5_8Sq O que significa: {1}
-edHwON Já {1}: {2}.
+69bnNw Já incluso: {1}.
+ZrWPOT Já inclusos: {1}.
 CvnCW7 Cada a mais: + {1}.
 hF3OlA Para quem paga de fora, cerca de {1} ou {2}, já com tarifas de recebimento, câmbio e impostos. É uma estimativa: o valor final sai por escrito.
 isr_w2 Estimativa
 HSsGKk Como chegamos a esse valor
 -stZFv a partir de
 AXBqK9 estimativa a partir de
+X2dLv3 estimativa
 E37BSf Sob consulta
 UKuc16 por hora
 x4SP3i Preço de tabela: 
-kQEzd8 Com {1}% de desconto de piloto. Restam {2} {3} nessa faixa.
+-LOBgx {1}% de desconto (piloto)
+GTMWYp Com {1}% de desconto de piloto. Resta {2} vaga nessa faixa.
+6-wE_P Com {1}% de desconto de piloto. Restam {2} vagas nessa faixa.
 A3DX8M Trabalho
 Z-YROh {1} por mês, mais a hospedagem à parte
 RpxuYe O valor depende do que vai ser feito. Este é o mínimo para as suas respostas.
@@ -851,7 +859,8 @@ hrdZz3 Preço inicial
 Jcrech Em configuração
 _PFPgx Configurada
 a0PKWR Ainda sem respostas. O valor muda conforme você responde.
-Pa5IM0 Faltam {1} {2}. O valor ainda pode mudar.
+_CzOkm Falta {1} pergunta. O valor ainda pode mudar.
+K_ouuM Faltam {1} perguntas. O valor ainda pode mudar.
 b-y86Y Todas as perguntas respondidas.
 hkV5NR Por que esse valor?
 cpQYj9 Entendi
@@ -874,7 +883,8 @@ yGlhtH Sob consulta: não entra no total. Eu mando uma proposta por escrito.
 wkhvVk Fechamento
 odKa_f Soma de tabela
 ne5hsB Nenhum desconto vale para este pedido agora.
-1EZgTv Desconto ({1})
+4t1Pvb Desconto (combo {1}%)
+XOjcK1 Desconto (piloto {1}%)
 qz_qWp Total estimado
 V-FFie Total estimado (a partir de)
 N7dVFD O combo vale porque há {1} serviços combináveis. Ele incide só sobre eles ({2}).
@@ -1066,6 +1076,8 @@ Om8jXb Faturamento por dia
 ZDysh3 Faturamento por categoria
 _UWf3t Faturamento por forma de pagamento
 D_0NwM Top 5 clientes
+nNrHlb {1}: {2} ({3} do total), {4} venda
+QbL1PH {1}: {2} ({3} do total), {4} vendas
 lxuafn Clique para filtrar os outros gráficos.
 pv38WH Sem vendas
 j01G3i {1}, em tabela
@@ -1075,9 +1087,13 @@ BwcoF7 Página anterior
 cCBXNk Próxima página
 Z2MbmN Nenhuma venda com esses filtros
 HL30Pb Mostrando {1} de {2} vendas, {3}.
+# src/pages/como-funciona/DemoPainel.tsx
+005FQV mil
 # src/pages/como-funciona/main.tsx
+I6an9m Adesivo
 Bt-1Ah Vendas no mês
 zUUhg3 Estoque baixo
+RLQMAP 3 itens
 Ig9DVU Itens mais vendidos
 v8nSLj Antes, toda semana
 kGcps0 Abrir os 3 arquivos de vendas
@@ -1101,12 +1117,16 @@ AZzput Uma planilha ou relatório pronto.
 qa0v7B Conversa e proposta escrita
 py7F8E Entrada de 50%
 ic-s4f Quero algo como o exemplo "{1}"{2}.
+# src/pages/negocios/orcamento/ConfiguradorServico.tsx
+70ijS4 respondida
 # src/pages/negocios/orcamento/Orcamento.tsx
 j8dVLw Serviço
 # src/pages/negocios/veja-mais/GradePlanilha.tsx
 hUZsm0 Linha
 # src/pages/negocios/veja-mais/PainelPlanilha.tsx
 j7K7Gs Dia
+# src/shared/lib/explicacaoValor.ts
+_4cKKi {1} ({2} a mais)
 # src/shared/lib/orcamento.ts
 uVw7oQ estimado: {1}
 vhGgCK Combinado na proposta

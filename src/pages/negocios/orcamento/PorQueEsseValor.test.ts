@@ -45,7 +45,7 @@ describe("Por que esse valor?", () => {
     expect(html).toContain('scope="row"');
     expect(html).toContain("<caption");
     expect(html).toContain(brl(carrinho.total));
-    expect(html).toContain(t.pedido.descontoLinha("combo 10%"));
+    expect(html).toContain(t.pedido.descontoLinha(true, 10));
     expect(html).toContain("size-alvo");
     expect(html).toContain("dvh");
     expect(html).toContain("safe-area-inset-bottom");

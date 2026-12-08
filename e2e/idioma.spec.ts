@@ -44,6 +44,14 @@ test.describe("Idioma", () => {
     });
   }
 
+  test("texto jurídico em /en/ fica inteiro em português e marcado como português", async ({ page }) => {
+    await page.goto("/en/termos/");
+    await expect(page.locator("main section[lang='pt-BR'][dir='ltr']").first()).toBeVisible();
+    await expect(page.locator("main section:not([lang='pt-BR'])")).toHaveCount(0);
+    await expect(page.locator("main h2", { hasText: "Pagamento" })).toBeVisible();
+    await expect(page.getByRole("note")).not.toHaveAttribute("lang");
+  });
+
   test("fora do português, o formulário pede o código do país no idioma da página", async ({ page }) => {
     await page.goto("/en/#contato");
     const form = page.locator("#contato form");

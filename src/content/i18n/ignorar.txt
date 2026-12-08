@@ -47,9 +47,7 @@ sAWdQD Brasília/DF
 Co_k79 k7v0xn9QPlTQv7xnn
 eMt3iI CylBot
 Rc0fbi CylSense
-O0c4ae R$ 214 mil
 2brQdL R$ 75
-mOPpVE R$ 8,4 mil
 aDHpSm novo (cópia).xlsx
 OJn0li React 19, TypeScript, Vite, styled-components, Node.js com Express, PostgreSQL e Prisma.
 ch7NwT maria camisa
@@ -58,7 +56,6 @@ B1OwCV R$ 40,00
 LNl7YX cliente?
 usSDK9 TOTAL ??? (não bate)
 kJoNMF R$ 120
-I6an9m Adesivo
 PkKsM0 R$ 4.820
 8Vjo-h R$ 35
 cQhUNN R$ 70
@@ -85,4 +82,17 @@ gNlS4Y Horas e horas por dia precisam ser positivas.
 jf6LWs Nenhum pacote de Negócios com preço.
 V4FM-6 USD
 0G4HMd EUR
-YWrgth US$ {1}
+RzCyU5 US$ {1}
+bW5Z7K 16 mar
+rPYYF9 2 jan
+8UFtPI 3 de jan
+_4rHRB ana caneca 25
+1iNoEd +14% vs. 2025
+8cqKz2 2x 40
+FOeT2J jan
+jv08rK rotate({1} {2} {3})
+Q7xZiB opacity 600ms
+Czox9Z translate({1} {2}) scale({3})
+bxo-pN calc({1} * {2})
+NAHa9i translate({1}px, {2}px) rotate({3}deg) translate({4}px, {5}px)
+Ohxsco translate(0px, {1}px)

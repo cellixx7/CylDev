@@ -10,7 +10,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, relative, sep } from "node:path";
 import type { Plugin } from "vite";
-import { arquivosTraduzidos, lerLista } from "./textos-arquivos.ts";
+import { arquivosTraduzidos, ehJuridico, lerLista } from "./textos-arquivos.ts";
 import { aplicar, coletar } from "./textos-ast.ts";
 import { codigos, dadosDoIdioma, idiomaOriginal, idiomaReserva, idiomas, prefixoDoIdioma, type CodigoIdioma } from "../src/shared/i18n/idiomas.ts";
 
@@ -74,6 +74,9 @@ export function idiomasPlugin(codigo: CodigoIdioma, raiz: string): Plugin {
       const rel = relative(raiz, arquivo).replaceAll("\\", "/");
       // No Windows o Vite entrega o id com "/" e a raiz vem com "\\": compara os dois com "/".
       if (!arquivo.replaceAll("\\", "/").startsWith(raiz.replaceAll("\\", "/")) || !arquivosTraduzidos(rel)) return null;
+      // Jurídico sem tradução própria fica inteiro em português: títulos que também existem no site ("Pagamento", "Contato")
+      // sairiam traduzidos no meio do texto. Ao criar juridico.txt, tirar também o lang="pt-BR" de PaginaTexto e de seo.ts.
+      if (ehJuridico(rel) && !existsSync(resolve(raiz, "src/content/i18n", codigo, "juridico.txt"))) return null;
       const itens = await coletar(codigoFonte, rel.endsWith(".tsx") ? "tsx" : "ts");
       const novo = aplicar(codigoFonte, itens, traducoes);
       return novo === codigoFonte ? null : { code: novo, map: null };

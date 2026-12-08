@@ -806,7 +806,6 @@ jzq44C  sur {1}
 rVTsop peut changer le prix
 Rp2M6j + {1} sur le prix
 d5_8Sq Ce que cela signifie : {1}
-edHwON Déjà {1} : {2}.
 CvnCW7 Chacun en plus : + {1}.
 isr_w2 Estimation
 HSsGKk Comment nous arrivons à ce prix
@@ -815,7 +814,6 @@ AXBqK9 estimation à partir de
 E37BSf Sur devis
 UKuc16 par heure
 x4SP3i Prix catalogue : 
-kQEzd8 Avec {1} % de remise pilote. Il reste {2} {3} dans cette tranche.
 A3DX8M Travail
 Z-YROh {1} par mois, plus l'hébergement facturé à part
 RpxuYe Le prix dépend de ce qui sera fait. Voici le minimum selon vos réponses.
@@ -831,7 +829,6 @@ hrdZz3 Prix de départ
 Jcrech En cours de configuration
 _PFPgx Configuré
 a0PKWR Pas encore de réponses. Le prix change au fil de vos réponses.
-Pa5IM0 Il manque {1} {2}. Le prix peut encore changer.
 b-y86Y Toutes les questions ont une réponse.
 hkV5NR Pourquoi ce prix ?
 cpQYj9 Compris
@@ -854,7 +851,6 @@ yGlhtH Sur devis : n'entre pas dans le total. J'envoie une proposition écrite.
 wkhvVk Récapitulatif
 odKa_f Total au tarif catalogue
 ne5hsB Aucune remise ne s'applique à cette commande pour le moment.
-1EZgTv Remise ({1})
 qz_qWp Total estimé
 V-FFie Total estimé (à partir de)
 N7dVFD Le combo s'applique parce qu'il y a {1} services combinables. Il porte uniquement sur eux ({2}).
@@ -1067,25 +1063,25 @@ rXA_ws Faire mon devis
 72JeFd Tâches rapides
 tf5LQi Des travaux petits et clairs, pour que vous n'ayez pas à faire la partie ennuyeuse. Le prix est fixé par écrit avant tout paiement.
 g-N5t9 Nettoyer mon tableur
-d6K8j1 Nettoyage de tableur : à partir de 44 US$, prix final fixé par écrit avant de payer
+d6K8j1 Nettoyage de tableur : à partir de 44 US$, prix final fixé par écrit avant de payer
 tTI1S_ Envoyez-moi un tableur désordonné, Excel ou Google Sheets. Je supprime les doublons, corrige les dates et les textes, fusionne les onglets et peux transformer le tableau d'un PDF en tableur.
 Me90Gg Des données propres et au même format
 T0CV0J Vous donnez les règles, je les applique
 WlGYIj Le fichier d'origine reste intact
 SKjULm Corriger un problème sur le site
-303ePU Correction d'un problème sur le site : à partir de 33 US$, prix final fixé par écrit avant de payer
+303ePU Correction d'un problème sur le site : à partir de 33 US$, prix final fixé par écrit avant de payer
 GmzI-3 Quelque chose est cassé et vous n'avez pas le temps de vous en occuper : un formulaire qui ne s'envoie pas, un bouton qui ne fait rien, une page qui s'affiche mal sur téléphone.
 FDC78f Un problème, un prix fixe
 EJnsV8 WordPress, Wix, Shopify ou HTML simple
 GwCV0e Une courte note sur ce que j'ai modifié
 kVDP6p Relier le formulaire à un tableur
-1TGfw3 Formulaire relié à un tableur : à partir de 55 US$, prix final fixé par écrit avant de payer
+1TGfw3 Formulaire relié à un tableur : à partir de 55 US$, prix final fixé par écrit avant de payer
 _excNd Fini le copier-coller. Les réponses du formulaire arrivent dans un tableur, et je peux vous prévenir par e-mail ou par message quand une nouvelle arrive.
 9yJk4r Google Forms, formulaires de site et similaires
 mVGXAS Google Sheets et e-mail
 ajh221 Testé avec une réponse d'exemple avant la livraison
 yTuhFS Extraire des données de PDF ou d'e-mails vers un tableur
-ZgbxF2 Données de PDF ou d'e-mails dans un tableur : à partir de 55 US$, prix final fixé par écrit avant de payer
+ZgbxF2 Données de PDF ou d'e-mails dans un tableur : à partir de 55 US$, prix final fixé par écrit avant de payer
 Got5CP Des factures, commandes ou messages qui s'accumulent ? Je les lis avec l'aide de l'IA et je mets les champs qui comptent dans un seul tableur, puis je vérifie le résultat à la main.
 4bFDkr Vous choisissez les champs
 6SSsOG Je vérifie chaque ligne avant de livrer
@@ -1094,3 +1090,24 @@ gN-Dpu Vous ne savez pas lequel choisir ? Dites-moi en une phrase ce qui vous g�
 Rw4Myw Demander une tâche rapide
 hF3OlA Pour ceux qui paient depuis l'étranger, environ {1} ou {2}, frais d'encaissement, taux de change et taxes inclus. C'est une estimation : le prix final est donné par écrit.
 3PlQNW Indiquez votre WhatsApp avec + et l'indicatif du pays, par exemple +1 212 555 0123.
+h7defi Accessibilité
+69bnNw Déjà inclus : {1}.
+ZrWPOT Déjà inclus : {1}.
+X2dLv3 estimation
+-LOBgx {1} % de remise (pilote)
+GTMWYp Avec {1} % de remise pilote. Il reste {2} place dans cette tranche.
+6-wE_P Avec {1} % de remise pilote. Il reste {2} places dans cette tranche.
+_CzOkm Il manque {1} question. Le prix peut encore changer.
+K_ouuM Il manque {1} questions. Le prix peut encore changer.
+4t1Pvb Remise (combo {1} %)
+XOjcK1 Remise (pilote {1} %)
+nNrHlb {1} : {2} ({3} du total), {4} vente
+QbL1PH {1} : {2} ({3} du total), {4} ventes
+005FQV k
+RLQMAP 3 articles
+70ijS4 répondue
+_4cKKi {1} ({2} en plus)
+rXtp4W  (s'ouvre dans un nouvel onglet)
+I6an9m Autocollant
+O0c4ae R$ 214 k
+mOPpVE R$ 8,4 k

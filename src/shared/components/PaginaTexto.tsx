@@ -11,6 +11,9 @@ import { ContatoRodape, Rodape } from "./Rodape";
 import { TextoRico } from "./TextoRico";
 import { idiomaAtual, rota } from "../i18n/rota";
 
+/** Estes textos só existem em português: nos outros idiomas, o leitor de tela e a direção da escrita precisam saber disso. */
+const emPortugues = idiomaAtual === "pt" ? {} : { lang: "pt-BR", dir: "ltr" };
+
 /**
  * Página de leitura (Termos, privacidade, acessibilidade, perguntas): título, versão, índice e seções com âncora.
  * O conteúdo vem de src/content/textos/ no formato PaginaDeTexto. Guia em docs/DESIGN.md.
@@ -30,32 +33,34 @@ export function PaginaTexto({
       <main className="mx-auto max-w-[72rem] px-margem py-16" id="conteudo">
         <div className="pc:grid pc:grid-cols-[16rem_minmax(0,1fr)] pc:gap-x-16">
           <header className="min-w-0 max-w-leitura pc:col-start-2 pc:row-start-1">
-            <h1 id="topo" className="scroll-mt-24">
+            <h1 id="topo" className="scroll-mt-24" {...emPortugues}>
               {t.titulo}
             </h1>
-            <p className="text-texto-suave">{t.atualizado}</p>
+            <p className="text-texto-suave" {...emPortugues}>
+              {t.atualizado}
+            </p>
             {idiomaAtual !== "pt" && (
               <p
                 role="note"
-                className="border-l-[3px] border-destaque bg-realce px-4 py-3"
+                className="border-s-[3px] border-destaque bg-realce px-4 py-3"
               >
                 {r.avisoIdioma}
               </p>
             )}
             {t.intro.map((p) => (
-              <p key={p}>
+              <p key={p} {...emPortugues}>
                 <TextoRico texto={p} />
               </p>
             ))}
           </header>
           <nav
             aria-label={r.indice}
-            className="mb-8 border-l-[3px] border-destaque bg-realce px-4 py-3 pc:sticky pc:top-24 pc:col-start-1 pc:row-span-2 pc:row-start-1 pc:mb-0 pc:max-h-[calc(100vh-8rem)] pc:self-start pc:overflow-y-auto pc:border-l pc:border-linha pc:bg-transparent pc:py-0 pc:pl-4"
+            className="mb-8 border-s-[3px] border-destaque bg-realce px-4 py-3 pc:sticky pc:top-24 pc:col-start-1 pc:row-span-2 pc:row-start-1 pc:mb-0 pc:max-h-[calc(100vh-8rem)] pc:self-start pc:overflow-y-auto pc:border-s pc:border-linha pc:bg-transparent pc:py-0 pc:ps-4"
           >
             <p className="m-0 text-menor font-semibold text-texto-suave">
               {r.indice}
             </p>
-            <ol className="m-0 list-none p-0">
+            <ol className="m-0 list-none p-0" {...emPortugues}>
               {t.secoes.map((s, i) => (
                 <li key={s.id}>
                   <a
@@ -68,7 +73,7 @@ export function PaginaTexto({
                   >
                     {t.numerada ? (
                       <>
-                        <span className="text-right font-mono tabular-nums text-texto-suave">
+                        <span className="text-end font-mono tabular-nums text-texto-suave">
                           {i + 1}.
                         </span>
                         <span>{s.titulo}</span>
@@ -88,6 +93,7 @@ export function PaginaTexto({
                 className="mt-10 scroll-mt-24 p-0"
                 id={s.id}
                 aria-labelledby={`${s.id}-titulo`}
+                {...emPortugues}
               >
                 <h2 id={`${s.id}-titulo`}>{titulo(i, s.titulo)}</h2>
                 {s.texto?.map((p) => (
@@ -96,7 +102,7 @@ export function PaginaTexto({
                   </p>
                 ))}
                 {s.itens && (
-                  <ul className="m-0 grid list-disc gap-2 pl-[1.2em] marker:text-destaque">
+                  <ul className="m-0 grid list-disc gap-2 ps-[1.2em] marker:text-destaque">
                     {s.itens.map((item) => (
                       <li key={item}>
                         <TextoRico texto={item} />

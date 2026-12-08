@@ -21,8 +21,8 @@ export function reaisParaMoeda(reais: number, moeda: Moeda, p: Parametros = camb
   return valorACobrar(reais / cotacao, p);
 }
 
-/** "US$ 44" ou "€ 41", com os dígitos do idioma da página. */
+/** "US$ 44" ou "€ 41", com os dígitos do idioma da página e espaço que não quebra a linha. */
 export function formatarMoeda(valor: number, moeda: Moeda, formato = "pt-BR"): string {
   const numero = valor.toLocaleString(formato, { maximumFractionDigits: 0 });
-  return moeda === "USD" ? `US$ ${numero}` : `€ ${numero}`;
+  return moeda === "USD" ? `US$\u00a0${numero}` : `€\u00a0${numero}`;
 }

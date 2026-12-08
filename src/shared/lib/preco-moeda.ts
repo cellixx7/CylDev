@@ -7,5 +7,5 @@ import { brl } from "./formato";
 export function brlComMoeda(reais: number): string {
   if (idiomaAtual === "pt" || reais <= 0) return brl(reais);
   const f = dadosIdiomaAtual.formato;
-  return `${brl(reais)} (≈ ${formatarMoeda(reaisParaMoeda(reais, "USD"), "USD", f)} / ${formatarMoeda(reaisParaMoeda(reais, "EUR"), "EUR", f)})`;
+  return `${brl(reais)} (≈\u00a0${formatarMoeda(reaisParaMoeda(reais, "USD"), "USD", f)} / ${formatarMoeda(reaisParaMoeda(reais, "EUR"), "EUR", f)})`;
 }

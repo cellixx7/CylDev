@@ -23,12 +23,12 @@ function ItemCarrinho({ item: i, aoAjustar, aoTirar }: { item: ItemPedido; aoAju
     <li className="border-b border-linha py-3 last:border-b-0">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="m-0 min-w-0 text-medio font-bold [overflow-wrap:anywhere]">{i.nome}</h3>
-        <p className="m-0 text-right font-mono text-base font-bold">{resumoPrecoItem(i)}</p>
+        <p className="m-0 text-end font-mono text-base font-bold">{resumoPrecoItem(i)}</p>
       </div>
       <p className="mt-0.5 mb-0 font-mono text-menor text-texto-suave">{i.prazo}</p>
       {i.estimativa && (
         <p className="mt-1.5 mb-0 text-menor">
-          <span className="mr-2 border border-destaque px-1.5 font-mono text-menor leading-5 text-destaque">estimativa</span>
+          <span className="me-2 border border-destaque px-1.5 font-mono text-menor leading-5 text-destaque">estimativa</span>
           <span className="text-texto-suave">{t.estimativaItem(i.perguntasSemResposta)}</span>
         </p>
       )}
@@ -52,7 +52,7 @@ function ItemCarrinho({ item: i, aoAjustar, aoTirar }: { item: ItemPedido; aoAju
         </dl>
       </details>
 
-      <div className="mt-1 -ml-3 flex flex-wrap gap-x-1">
+      <div className="mt-1 -ms-3 flex flex-wrap gap-x-1">
         <button type="button" className={botaoTexto} onClick={aoAjustar}>
           {t.ajustar}
           <span className="sr-only">: {i.nome}</span>
@@ -173,21 +173,21 @@ export function PainelCarrinho({ aberto, pedido, respostas, aviso, observacoes, 
                   {c.desconto && (
                     <>
                       <dt>{t.soma}</dt>
-                      <dd className="m-0 text-right font-mono">{brl(c.somaTabela)}</dd>
-                      <dt>{t.desconto(c.desconto.rotulo)}</dt>
-                      <dd className="m-0 text-right font-mono text-destaque">- {brl(c.desconto.valor)}</dd>
+                      <dd className="m-0 text-end font-mono">{brl(c.somaTabela)}</dd>
+                      <dt>{t.desconto(c.desconto.tipo === "combo", c.desconto.percentual)}</dt>
+                      <dd className="m-0 text-end font-mono text-destaque"><bdi dir="ltr">- {brl(c.desconto.valor)}</bdi></dd>
                     </>
                   )}
                   {c.prazoCombinaveis && c.itens.filter((i) => i.combinavel).length > 1 && (
                     <>
                       <dt>{t.prazoCombinaveis}</dt>
-                      <dd className="m-0 text-right font-mono">{c.prazoCombinaveis.texto}</dd>
+                      <dd className="m-0 text-end font-mono">{c.prazoCombinaveis.texto}</dd>
                     </>
                   )}
                   {c.mensalidade > 0 && (
                     <>
                       <dt>{t.mensalidade}</dt>
-                      <dd className="m-0 text-right font-mono">{orcamento.estimativa.valorMensalidade(brl(c.mensalidade))}</dd>
+                      <dd className="m-0 text-end font-mono">{orcamento.estimativa.valorMensalidade(brl(c.mensalidade))}</dd>
                     </>
                   )}
                 </dl>
