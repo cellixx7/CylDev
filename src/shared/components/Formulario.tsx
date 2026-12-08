@@ -1,7 +1,7 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "../../content/site";
 import { formulario as t } from "../../content/textos";
-import { enviarContato, pareceSpam, type DadosContato } from "../lib/emailjs";
+import { enviarContato, pareceSpam, TEMPO_MINIMO_MS, type DadosContato } from "../lib/emailjs";
 import { validarTelefone } from "../lib/telefone";
 import { linkContato } from "../lib/whatsapp";
 import { botao, botaoCheio } from "../estilos";
@@ -29,9 +29,17 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
   const [estado, setEstado] = useState<Estado>("pronto");
   const abertoEm = useRef(Date.now());
   const [erroTelefone, setErroTelefone] = useState("");
+  // O botão só habilita depois dos 3 s (como no carrinho): quem usa o site de verdade nunca cai no descarte silencioso.
+  const [liberado, setLiberado] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => setLiberado(true), TEMPO_MINIMO_MS + 150);
+    return () => window.clearTimeout(id);
+  }, []);
 
   async function aoEnviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    // Enter num campo antes da hora (ex.: preenchimento automático): espera, sem descartar a mensagem.
+    if (!liberado) return;
     const f = new FormData(e.currentTarget);
     const valor = (nome: string) => String(f.get(nome) ?? "").trim();
 
@@ -157,7 +165,7 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
           maxLength={2000}
         />
       </label>
-      <button className={`${botaoCheio} cursor-pointer justify-self-start disabled:cursor-wait disabled:opacity-60`} type="submit" disabled={estado === "enviando"}>
+      <button className={`${botaoCheio} cursor-pointer justify-self-start disabled:cursor-wait disabled:opacity-60`} type="submit" disabled={estado === "enviando" || !liberado}>
         {estado === "enviando" ? t.enviando : t.enviar}
       </button>
       <p className="m-0 text-menor text-texto-suave">
