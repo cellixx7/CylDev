@@ -9,5 +9,8 @@ export const botaoCheio =
 export const rotuloFicticio =
   "inline-block border border-dashed border-texto-suave px-2 text-menor text-texto-suave";
 
+/** Rótulo pequeno acima de um bloco (Antes/Depois, nome de canal, legenda de lista). */
+export const rotuloPequeno = "mb-2 text-menor text-texto-suave";
+
 /** Contorno de foco do teclado (só aparece com :focus-visible). */
 export const focoVisivel = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-foco";

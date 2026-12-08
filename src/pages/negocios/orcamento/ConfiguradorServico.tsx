@@ -14,6 +14,7 @@ import {
 } from "../../../shared/lib/orcamento";
 import type { Progresso } from "../../../shared/lib/pedido";
 import { IconeCheck } from "../icones";
+import { rotuloPequeno } from "../../../shared/estilos";
 
 const t = orcamento.painel;
 
@@ -69,7 +70,7 @@ function PerguntaCampo({
         )}
       </legend>
       {orientacao && (
-        <p className="mb-2 text-menor text-texto-suave">{orientacao}</p>
+        <p className={rotuloPequeno}>{orientacao}</p>
       )}
       <div className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-2.5">
         {p.opcoes.map((o) => {

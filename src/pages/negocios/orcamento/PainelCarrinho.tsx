@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, ViewTransition, type FocusEvent } from "react";
 import { orcamento } from "../../../content/textos";
-import { botao, botaoCheio } from "../../../shared/estilos";
+import { botao, botaoCheio, rotuloPequeno } from "../../../shared/estilos";
 import { emailjsConfigurado } from "../../../shared/lib/emailjs";
 import { brl } from "../../../shared/lib/formato";
 import type { Respostas } from "../../../shared/lib/orcamento";
@@ -190,7 +190,7 @@ export function PainelCarrinho({ aberto, pedido, respostas, aviso, observacoes, 
                     </>
                   )}
                 </dl>
-                {c.desconto && <p className="mb-2 text-menor text-texto-suave">{t.descontoNota}</p>}
+                {c.desconto && <p className={rotuloPequeno}>{t.descontoNota}</p>}
 
                 <div className="flex items-baseline justify-between gap-3 border-t-2 border-texto pt-2" aria-live="polite" aria-atomic="true">
                   <p className="m-0 text-base font-semibold">
