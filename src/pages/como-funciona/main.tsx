@@ -7,7 +7,7 @@ import { servicoPorId } from "../../content/servicos";
 import { negocios } from "../../content/textos";
 import { CabecalhoNegocios } from "../../shared/components/cabecalho/CabecalhoNegocios";
 import { ContatoRodape, Rodape } from "../../shared/components/Rodape";
-import { botaoCheio, rotuloFicticio } from "../../shared/estilos";
+import { botaoCheio, rotuloFicticio, rotuloPequeno } from "../../shared/estilos";
 import { linkContato } from "../../shared/lib/whatsapp";
 import { Carrossel } from "../../shared/components/Carrossel";
 import { DemoAutomacao } from "./DemoAutomacao";
@@ -15,7 +15,6 @@ import { DemoPainel } from "./DemoPainel";
 import { DemoPlanilha } from "./DemoPlanilha";
 import { AvisoNovaAba } from "../../shared/components/AvisoNovaAba";
 
-const rotuloLista = "mb-2 text-menor text-texto-suave";
 const celula = "border border-linha px-2 py-1 text-left";
 const listaPassos = "m-0 list-decimal pl-[1.2em] text-base";
 const precoLinha = "flex justify-between border-b border-linha py-2";
@@ -72,7 +71,7 @@ function VisualPlanilha() {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <div>
-        <p className={rotuloLista}>Antes</p>
+        <p className={rotuloPequeno}>Antes</p>
         <table className="w-full border-collapse text-menor">
           <tbody>
             <tr><td className={celula}>maria camisa</td><td className={celula}>2x 40</td><td className={celula}>jan</td></tr>
@@ -83,7 +82,7 @@ function VisualPlanilha() {
         </table>
       </div>
       <div>
-        <p className={rotuloLista}>Depois</p>
+        <p className={rotuloPequeno}>Depois</p>
         <table className="w-full border-collapse text-menor">
           <thead>
             <tr><th className={`${celula} bg-realce`}>Data</th><th className={`${celula} bg-realce`}>Cliente</th><th className={`${celula} bg-realce`}>Item</th><th className={`${celula} bg-realce`}>Valor</th></tr>
@@ -131,7 +130,7 @@ function VisualAutomacao() {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <div>
-        <p className={rotuloLista}>Antes, toda semana</p>
+        <p className={rotuloPequeno}>Antes, toda semana</p>
         <ol className={listaPassos}>
           <li className="mb-2">Abrir os 3 arquivos de vendas</li>
           <li className="mb-2">Copiar e colar numa aba só</li>
@@ -140,7 +139,7 @@ function VisualAutomacao() {
         </ol>
       </div>
       <div>
-        <p className={rotuloLista}>Depois</p>
+        <p className={rotuloPequeno}>Depois</p>
         <p className={botaoFalso} aria-hidden="true">Atualizar relatório</p>
         <p className="text-base text-texto-suave">Um clique faz os quatro passos.</p>
       </div>
@@ -292,7 +291,7 @@ function ComoFunciona() {
           <h2 className="max-w-titulo text-pagina tracking-[-0.01em]">{t.titulo}</h2>
           <p className="text-medio text-texto-suave">{t.intro}</p>
           <nav aria-label={t.indice} className="mt-6">
-            <p className="mb-2 text-menor text-texto-suave">{t.indice}</p>
+            <p className={rotuloPequeno}>{t.indice}</p>
             <ul className="m-0 flex list-none flex-wrap gap-x-3 gap-y-2 p-0">
               {exemplos.map((e) => (
                 <li key={e.id}>
