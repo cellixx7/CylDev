@@ -826,6 +826,7 @@ Rp2M6j + {1} no valor
 d5_8Sq O que significa: {1}
 edHwON Já {1}: {2}.
 CvnCW7 Cada a mais: + {1}.
+hF3OlA Para quem paga de fora, cerca de {1} ou {2}, já com tarifas de recebimento, câmbio e impostos. É uma estimativa: o valor final sai por escrito.
 isr_w2 Estimativa
 HSsGKk Como chegamos a esse valor
 -stZFv a partir de

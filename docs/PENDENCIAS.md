@@ -22,7 +22,7 @@ Decisões em `decisoes/idiomas.md`. Idiomas no ar: `src/shared/i18n/ativos.json`
 
 | | Pendência | Dono | Desde |
 |---|---|---|---|
-| [ ] | Traduzir russo, árabe, hindi, bengali e urdu (cada um só entra em `ativos.json` quando `node --experimental-strip-types scripts/cobertura.ts <idioma>` mostrar tudo traduzido) | dev | 25/11/2026 |
+| [ ] | Russo, árabe, hindi, bengali e urdu já estão traduzidos (08/12/2026, `npm run ver` para ver). Falta revisão e, para entrar em `ativos.json`, o teste do layout da direita para a esquerda (árabe e urdu) | dev e Marcelo | 25/11/2026 |
 | [ ] | Traduzir os textos jurídicos (`pt-juridico.txt`, 212 textos) ou manter só em português com o aviso | dev | 25/11/2026 |
 | [ ] | Preços de referência em dólar e euro (pesquisa de mercado; não inventar valor; rotular como estimativa) | dev e Marcelo | 25/11/2026 |
 | [ ] | Tarefas rápidas: confirmar os valores de partida em dólar mostrados nos idiomas de fora (US$ 29 corrigir problema no site; US$ 39 limpar planilha; US$ 49 ligar formulário e extrair PDF/e-mail), qual contato recebe pedidos de fora e como receber do exterior (Wise, PayPal ou outro) | `src/content/textos/tarefasRapidas.ts` e traduções em `src/content/i18n/*/textos.txt` | 08/12/2026 |

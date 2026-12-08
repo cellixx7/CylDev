@@ -27,3 +27,11 @@
 **Valor.** Em português a seção não mostra valor em reais ("valor fechado por escrito antes de pagar"). Nos outros idiomas a linha de valor de cada card diz "a partir de US$ 39 / 29 / 49 / 49" (limpeza, um problema no site, formulário, PDF ou e-mail), o que abre uma exceção à regra "os valores continuam em reais": é só referência de partida em dólar, e o valor final sai por escrito. A seção "Orçamento" segue em reais e não mudou. Cada card tem uma linha de valor com texto próprio em português justamente para a tradução poder carregar o valor dele.
 
 **Pendente (Marcelo).** Confirmar os US$ 29, 39 e 49, o e-mail ou WhatsApp que recebe pedidos de fora e como o pagamento do exterior será recebido (ver `PENDENCIAS.md`). Hindi, árabe, bengali, russo e urdu ainda não têm essa seção traduzida (nem o resto).
+
+## 08/12/2026: hindi, árabe, bengali, russo e urdu traduzidos (fora do ar); valores em dólar e euro
+
+**Traduções.** Os cinco idiomas têm o site inteiro traduzido (1095/1095, `scripts/cobertura.ts`) e `meta.json`, feitos pelo Claude, sem revisão nativa. Seguem fora de `ativos.json`: faltam revisão e, para árabe e urdu, o teste do layout da direita para a esquerda. Jurídico continua só em português.
+
+**Ver todos os idiomas.** `npm run ver` faz o build de todos os idiomas com tradução (estejam ou não em `ativos.json`) e serve o `dist/` numa porta só (4173). `npm run dev:idioma -- <código>` sobe o dev num idioma só. Os dois usam `IDIOMA_TESTE` (lista de códigos) e não mudam o site publicado.
+
+**Valores em dólar e euro (referência).** Fora do português, o preço do serviço mostra `R$ X (≈ US$ Y / € Z)`, e o carrinho e o modal do orçamento mostram uma linha de estimativa. Fórmula: `(líquido + tarifa fixa) / (1 − tarifa − spread − IOF)`, arredondada para cima ao inteiro. Base: cotação de 08/12/2026 (US$ 1 = R$ 5,60; € 1 = R$ 6,08, já com ~3% de margem abaixo da comercial do dia), PayPal/Stripe no teto da faixa (6,4% + 3,5% + IOF 0,38% + tarifa fixa de 0,30). Tudo em `src/content/cambio.ts`; atualização manual, sem API. Tarefas rápidas: líquido US$ 39/29/49/49, cobrado US$ 44/33/55/55 (as traduções carregam o número; o teste `src/shared/lib/cambio.test.ts` falha se estiver desatualizado). Dados de exemplo, WhatsApp e e-mail do pedido seguem em reais. A tarifa fixa de 0,30 vale igual para dólar e euro (suposição).

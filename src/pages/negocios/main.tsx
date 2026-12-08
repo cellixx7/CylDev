@@ -9,7 +9,7 @@ import { Contatos } from "../../shared/components/Contatos";
 import { ContatoRodape, Rodape } from "../../shared/components/Rodape";
 import { Secao } from "../../shared/components/Secao";
 import { botao, botaoCheio } from "../../shared/estilos";
-import { brl } from "../../shared/lib/formato";
+import { brlComMoeda } from "../../shared/lib/preco-moeda";
 import { precoDePartida } from "../../shared/lib/seo";
 import { linkContato } from "../../shared/lib/whatsapp";
 import { idiomaAtual } from "../../shared/i18n/rota";
@@ -78,7 +78,7 @@ function Negocios() {
             <p style={{ "--atraso": 0.65 } as CSSProperties} className="entra m-0 hidden max-w-leitura text-texto-suave sm:block">{t.apresentacao.texto}</p>
             {/* O que o cliente precisa nos primeiros segundos: o preço de partida e como pedir. */}
             <p style={{ "--atraso": 0.65 } as CSSProperties} className="entra m-0 max-w-leitura text-texto-suave sm:mt-4">
-              {t.apresentacao.partida(partida.nome)} <strong className="font-mono text-texto">{t.apresentacao.aPartirDe(brl(partida.valor))}</strong>. {t.apresentacao.comoPedir}
+              {t.apresentacao.partida(partida.nome)} <strong className="font-mono text-texto">{t.apresentacao.aPartirDe(brlComMoeda(partida.valor))}</strong>. {t.apresentacao.comoPedir}
             </p>
             <div style={{ "--atraso": 0.8 } as CSSProperties} className="entra mt-5 flex flex-col gap-3 sm:mt-7 sm:flex-row">
               <a data-magnetico className={`${botaoCheio} justify-center`} href="#orcamento">

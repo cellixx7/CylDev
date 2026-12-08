@@ -83,3 +83,6 @@ r7QYyP CSV fora do formato esperado
 qTDvGx Situação inválida na linha {1}: {2}
 gNlS4Y Horas e horas por dia precisam ser positivas.
 jf6LWs Nenhum pacote de Negócios com preço.
+V4FM-6 USD
+0G4HMd EUR
+YWrgth US$ {1}

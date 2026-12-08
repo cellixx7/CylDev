@@ -2,7 +2,7 @@ import { servicoOrcamentoPorId } from "../../../content/perguntas";
 import { servicoPorId, type Servico } from "../../../content/servicos";
 import { orcamento } from "../../../content/textos";
 import { textoMensalidade } from "../../../shared/components/Catalogo";
-import { brl } from "../../../shared/lib/formato";
+import { brlComMoeda } from "../../../shared/lib/preco-moeda";
 import { BotaoCarrinho } from "./BotaoCarrinho";
 import { MiniExemplo } from "./MiniExemplo";
 
@@ -13,7 +13,7 @@ export function precoDoCard(s: Servico): string {
   switch (s.preco.tipo) {
     case "fixo":
     case "aPartirDe":
-      return t.aPartirDe(brl(s.preco.valor));
+      return t.aPartirDe(brlComMoeda(s.preco.valor));
     case "sobConsulta":
       return t.sobConsulta;
   }

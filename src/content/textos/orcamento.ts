@@ -126,6 +126,11 @@ export const orcamento = {
     cadaExtra: (valor: string) => `Cada a mais: + ${valor}.`,
     custo: (valor: string) => `+ ${valor}`,
   },
+  /** Referência em dólar e euro para quem paga de fora (só aparece fora do português; ver content/cambio.ts). */
+  moeda: {
+    referencia: (dolar: string, euro: string) =>
+      `Para quem paga de fora, cerca de ${dolar} ou ${euro}, já com tarifas de recebimento, câmbio e impostos. É uma estimativa: o valor final sai por escrito.`,
+  },
   estimativa: {
     titulo: "Estimativa",
     comoChegamos: "Como chegamos a esse valor",
