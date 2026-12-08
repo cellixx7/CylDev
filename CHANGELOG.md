@@ -6,9 +6,16 @@ Formato: `## AAAA-MM-DD: título curto (PR #n)` e, embaixo, só o que o visitant
 
 ## Não publicado
 
+### Revisão antes de publicar (08/12/2026)
+
+- Formulário, carrinho e chat aceitam WhatsApp de outro país (`+` e código do país). Antes o número ganhava um 55 na frente e chegava errado. Fora do português o código do país é obrigatório, com o erro no idioma da página.
+- Páginas traduzidas: sumiu o português que sobrava no orçamento ("0 of 5 perguntas respondidas") e os links do rodapé e das páginas de leitura não saem mais do idioma. Termos, Privacidade, Perguntas e Acessibilidade ficam inteiros em português, sem títulos soltos traduzidos.
+- Chat: nome e WhatsApp não ficam mais guardados no navegador em nenhum caso; um orçamento novo não herda serviços do anterior; "vi seu site" não vira pedido de site; cancelar durante o envio não diz mais que nada foi enviado; se o envio falhar, sempre aparecem os botões de WhatsApp e e-mail.
+- Árabe e urdu (ainda fora do ar): sem rolagem lateral, carrossel, setas, telefone e gráficos na direção certa.
+
 ### Tarefas rápidas na home
 
-- Nova seção "Tarefas rápidas" em Negócios, com quatro serviços pequenos: limpar planilha, consertar um problema no site, ligar formulário a uma planilha e tirar dados de PDF ou e-mail. Em português não mostra valor em reais ("valor fechado por escrito antes de pagar"); nos outros idiomas mostra o valor de partida em dólar (US$ 29, 39 e 49). Veio da página `/en/` avulsa, que não foi mesclada (o sistema de idiomas já gera `/en/`). Texto em `src/content/textos/tarefasRapidas.ts`; decisão em `docs/decisoes/idiomas.md`.
+- Nova seção "Tarefas rápidas" em Negócios, com quatro serviços pequenos: limpar planilha, consertar um problema no site, ligar formulário a uma planilha e tirar dados de PDF ou e-mail. Em português não mostra valor em reais ("valor fechado por escrito antes de pagar"); nos outros idiomas mostra o valor de partida em dólar (US$ 33, 44 e 55, já com as tarifas). Veio da página `/en/` avulsa, que não foi mesclada (o sistema de idiomas já gera `/en/`). Texto em `src/content/textos/tarefasRapidas.ts`; decisão em `docs/decisoes/idiomas.md`.
 
 ### Site em vários idiomas
 

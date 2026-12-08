@@ -132,3 +132,10 @@ Copia a conversa atual como texto (`[hora] Você: ...` / `[hora] Assistente Cyl:
 
 Fechar o convite agora fica guardado no `sessionStorage` (`assistente-convite-fechado`): ele não volta ao recarregar nem ao mudar de página do site, só em uma aba nova. Motivo: o convite aparece no carregamento e cobre um pedaço do canto por 5 s; um clique feito justo nesse instante (inclusive o dos testes de navegador) caía nele e abria o chat em vez do botão pretendido, o que deixava alguns testes de carrinho instáveis. Os testes de navegador começam com o convite já fechado (`e2e/apoio.ts`); só o teste do próprio convite o libera.
 
+### Revisão de 08/12/2026: envio e histórico
+
+- **Dado pessoal no navegador:** a mensagem de confirmação levava o pedido inteiro (`paraEnviar`, com nome e WhatsApp) para o `localStorage`. `semDadosPessoais` agora tira esse campo, e tudo que é digitado durante o envio é tratado como sensível.
+- **Recarregar no meio do envio:** volta com o aviso de que parou (ou de que não dá para saber se chegou, se já estava enviando) e um botão para recomeçar.
+- **Cancelar com o envio em andamento** não promete mais que nada foi enviado. Se o envio falha, WhatsApp e e-mail aparecem também no projeto sob medida, com a descrição já escrita.
+- **Orçamento novo** zera os serviços do anterior. "Seu site", "pelo site" e parecidos falam deste site, não de um pedido (`mencoesAEsteSite` em `src/content/assistente.ts`).
+- **Pendente:** a privacidade ainda diz que a conversa não é enviada (ver `PENDENCIAS.md`).

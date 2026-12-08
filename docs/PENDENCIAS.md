@@ -22,13 +22,15 @@ Decisões em `decisoes/idiomas.md`. Idiomas no ar: `src/shared/i18n/ativos.json`
 
 | | Pendência | Dono | Desde |
 |---|---|---|---|
-| [ ] | Russo, árabe, hindi, bengali e urdu já estão traduzidos (08/12/2026, `npm run ver` para ver). Falta revisão e, para entrar em `ativos.json`, o teste do layout da direita para a esquerda (árabe e urdu) | dev e Marcelo | 25/11/2026 |
-| [ ] | Traduzir os textos jurídicos (`pt-juridico.txt`, 212 textos) ou manter só em português com o aviso | dev | 25/11/2026 |
-| [ ] | Preços de referência em dólar e euro (pesquisa de mercado; não inventar valor; rotular como estimativa) | dev e Marcelo | 25/11/2026 |
-| [ ] | Tarefas rápidas: confirmar os valores de partida em dólar mostrados nos idiomas de fora (US$ 29 corrigir problema no site; US$ 39 limpar planilha; US$ 49 ligar formulário e extrair PDF/e-mail), qual contato recebe pedidos de fora e como receber do exterior (Wise, PayPal ou outro) | `src/content/textos/tarefasRapidas.ts` e traduções em `src/content/i18n/*/textos.txt` | 08/12/2026 |
+| [ ] | Russo, árabe, hindi, bengali e urdu já estão traduzidos (08/12/2026, `npm run ver` para ver). Falta revisão para entrar em `ativos.json` | dev e Marcelo | 25/11/2026 |
+| [ ] | **Antes de publicar:** a privacidade (seção "O que fica no seu navegador") diz que a conversa do chat "não é enviada pela rede nem chega ao Marcelo". Ficou errado: com a confirmação da pessoa, o chat envia nome, WhatsApp, respostas e a descrição pelo EmailJS. Falta citar também o idioma escolhido (`localStorage`) e o convite do chat fechado (`sessionStorage`). Trocar a data em `versoes.ts` e registrar em `juridico.md` | Marcelo | 08/12/2026 |
+| [ ] | Pedido feito em página traduzida chega com serviços, perguntas e respostas no idioma do visitante. Decidir se deve chegar em português ou ao menos dizer o idioma | Marcelo e dev | 08/12/2026 |
+| [ ] | Traduzir os textos jurídicos (`pt-juridico.txt`, 211 textos) ou manter só em português com o aviso | dev | 25/11/2026 |
+| [x] | Preços de referência em dólar e euro: feito em 08/12/2026 (`src/content/cambio.ts`, atualização manual da cotação) | dev e Marcelo | 25/11/2026 |
+| [ ] | Tarefas rápidas: confirmar os valores de partida em dólar mostrados nos idiomas de fora (US$ 33 corrigir problema no site; US$ 44 limpar planilha; US$ 55 ligar formulário e extrair PDF/e-mail), qual contato recebe pedidos de fora e como receber do exterior (Wise, PayPal ou outro) | `src/content/textos/tarefasRapidas.ts` e traduções em `src/content/i18n/*/textos.txt` | 08/12/2026 |
 | [ ] | Revisão por falante nativo: não há revisor. Ler com atenção os textos de preço, desconto, prazo, pagamento e desistência (módulos do orçamento e do formulário) em cada idioma | Marcelo | 25/11/2026 |
 | [ ] | Traduzir o Assistente Cyl (hoje só em português; o botão some nos outros idiomas) | dev | 25/11/2026 |
-| [ ] | Testar o layout da direita para a esquerda (árabe e urdu) e as fontes de escrita não latina quando esses idiomas entrarem | dev | 25/11/2026 |
+| [ ] | Árabe e urdu: layout conferido e corrigido em 08/12/2026 no Chromium (375 e 1280 px). Falta ver em celular de verdade e decidir a fonte das escritas não latinas (hoje é a do aparelho) | dev | 25/11/2026 |
 
 ## Assistente do chat (dev)
 

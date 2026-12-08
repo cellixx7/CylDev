@@ -18,7 +18,7 @@
 
 **Traduções.** Feitas pelo Claude, sem revisão nativa. Nunca traduzir valor nem prazo de forma diferente do texto em português.
 
-**Preços.** Os valores continuam em reais. Referência em dólar e euro está em `PENDENCIAS.md`.
+**Preços.** Os valores continuam em reais. A referência em dólar e euro entrou em 08/12/2026 (seção abaixo).
 
 ## 08/12/2026: tarefas rápidas entram pelo sistema de idiomas
 
@@ -35,3 +35,13 @@
 **Ver todos os idiomas.** `npm run ver` faz o build de todos os idiomas com tradução (estejam ou não em `ativos.json`) e serve o `dist/` numa porta só (4173). `npm run dev:idioma -- <código>` sobe o dev num idioma só. Os dois usam `IDIOMA_TESTE` (lista de códigos) e não mudam o site publicado.
 
 **Valores em dólar e euro (referência).** Fora do português, o preço do serviço mostra `R$ X (≈ US$ Y / € Z)`, e o carrinho e o modal do orçamento mostram uma linha de estimativa. Fórmula: `(líquido + tarifa fixa) / (1 − tarifa − spread − IOF)`, arredondada para cima ao inteiro. Base: cotação de 08/12/2026 (US$ 1 = R$ 5,60; € 1 = R$ 6,08, já com ~3% de margem abaixo da comercial do dia), PayPal/Stripe no teto da faixa (6,4% + 3,5% + IOF 0,38% + tarifa fixa de 0,30). Tudo em `src/content/cambio.ts`; atualização manual, sem API. Tarefas rápidas: líquido US$ 39/29/49/49, cobrado US$ 44/33/55/55 (as traduções carregam o número; o teste `src/shared/lib/cambio.test.ts` falha se estiver desatualizado). Dados de exemplo, WhatsApp e e-mail do pedido seguem em reais. A tarifa fixa de 0,30 vale igual para dólar e euro (suposição).
+
+## 08/12/2026: revisão antes de publicar
+
+**O que entra na lista de tradução.** O texto dentro das expressões de um template também é trocado (antes só o de fora era, e sobrava português). Palavra solta em minúsculas é traduzida no JSX e entre crases (`estimativa`), nunca num literal com aspas, porque ali pode ser um tipo ou id. Para singular e plural, escreva as duas frases inteiras em vez de `${n === 1 ? "vaga" : "vagas"}`.
+
+**Jurídico.** Sem `juridico.txt` do idioma, os quatro arquivos jurídicos não passam pela tradução, nem os títulos que também existem no site. O texto sai com `lang="pt-BR"` e `dir="ltr"`; ao traduzir, tirar isso de `PaginaTexto.tsx` e de `seo.ts`.
+
+**Telefone.** Com `+` ou `00` e outro país, o número vai como foi digitado. Fora do português, sem código do país é recusado: "212 555 0123" viraria um número brasileiro.
+
+**Direita para a esquerda.** Use as classes por direção (`ps-`, `pe-`, `ms-`, `me-`, `text-start`, `text-end`, `border-s`), não `pl-`, `text-left`... Número de telefone, variação e valor negativo vão em `<bdi dir="ltr">`. Elemento escondido fora da tela usa `start`, nunca `left`, senão cria rolagem lateral. O chat ficou de fora: só existe em português.
