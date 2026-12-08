@@ -103,10 +103,31 @@ function seo(): Plugin {
   };
 }
 
+/**
+ * No `npm run dev:idioma -- <código>` o site inteiro sai nesse idioma, e os links internos levam o prefixo (/ru/termos/).
+ * Aqui o prefixo é tirado do endereço, porque no dev não existe uma pasta por idioma (só o build tem).
+ */
+function prefixoNoDev(): Plugin {
+  const prefixo = prefixoDoIdioma(idiomaDoBuild);
+  return {
+    name: "prefixo-no-dev",
+    apply: "serve",
+    configureServer(servidor) {
+      if (!prefixo) return;
+      servidor.middlewares.use((req, _res, next) => {
+        const url = req.url ?? "";
+        if (url === prefixo) req.url = "/";
+        else if (url.startsWith(prefixo + "/") || url.startsWith(prefixo + "?")) req.url = url.slice(prefixo.length) || "/";
+        next();
+      });
+    },
+  };
+}
+
 const raiz = import.meta.dirname;
 
 export default defineConfig({
-  plugins: [idiomasPlugin(idiomaDoBuild, raiz), react(), tailwindcss(), urlAbsoluta(), transicaoDePagina(), seo()],
+  plugins: [prefixoNoDev(), idiomasPlugin(idiomaDoBuild, raiz), react(), tailwindcss(), urlAbsoluta(), transicaoDePagina(), seo()],
   build: {
     rollupOptions: {
       input: {

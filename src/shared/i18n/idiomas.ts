@@ -39,7 +39,22 @@ const todosIdiomas: readonly Idioma[] = [
  * Idiomas no ar: só entram os que têm a tradução completa (ativos.json; ver scripts/cobertura.ts).
  * O botão, o hreflang, o sitemap, a detecção e o build usam esta lista.
  */
-export const idiomas: readonly Idioma[] = todosIdiomas.filter((i) => ativos.includes(i.codigo));
+declare const __IDIOMA_TESTE__: string | undefined;
+
+/**
+ * Idiomas que ainda não estão no ar, mas que `npm run ver` e `npm run dev:idioma -- <código>` querem ver funcionando (scripts/ver-tudo.mjs e dev-idioma.mjs). Códigos separados por vírgula.
+ * Vazio no build: lá só vale o que está em ativos.json. No navegador vem do define do Vite; no Node, da variável de ambiente.
+ */
+const idiomasEmTeste: string =
+  typeof __IDIOMA_TESTE__ === "undefined"
+    ? ((globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.IDIOMA_TESTE ?? "")
+    : __IDIOMA_TESTE__;
+
+/**
+ * Idiomas no ar: só entram os que têm a tradução completa (ativos.json; ver scripts/cobertura.ts).
+ * O botão, o hreflang, o sitemap, a detecção e o build usam esta lista.
+ */
+export const idiomas: readonly Idioma[] = todosIdiomas.filter((i) => ativos.includes(i.codigo) || idiomasEmTeste.split(",").includes(i.codigo));
 
 export const idiomaOriginal: CodigoIdioma = "pt";
 /** Quem pede um idioma que o site não tem recebe este. */

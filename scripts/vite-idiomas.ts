@@ -28,7 +28,7 @@ export function lerMeta(raiz: string, codigo: CodigoIdioma): MetaIdioma | null {
 /** Script do <head> das páginas em português: leva o visitante ao idioma que ele prefere. Sem robôs, sem loop. */
 export function scriptDeteccao(): string {
   const lista = JSON.stringify(codigos.filter((c) => c !== idiomaOriginal));
-  return `<script>(function(){try{var L=${lista};if(/bot|crawl|spider|slurp|bing|yandex|baidu|duckduck|facebookexternalhit|lighthouse|pagespeed|headless/i.test(navigator.userAgent))return;var d=null;try{d=localStorage.getItem("idioma")}catch(e){}if(d!=="${idiomaOriginal}"&&L.indexOf(d)<0){d="${idiomaReserva}";var p=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<p.length;i++){var c=String(p[i]).toLowerCase().split(/[-_]/)[0];if(c==="${idiomaOriginal}"||L.indexOf(c)>-1){d=c;break}}}if(d==="${idiomaOriginal}"||L.indexOf(d)<0)return;location.replace("/"+d+location.pathname+location.search+location.hash)}catch(e){}})();</script>`;
+  return `<script>(function(){try{var L=${lista};if(/bot|crawl|spider|slurp|bing|yandex|baidu|duckduck|facebookexternalhit|lighthouse|pagespeed|headless/i.test(navigator.userAgent))return;if(L.indexOf(location.pathname.split("/")[1])>-1)return;var d=null;try{d=localStorage.getItem("idioma")}catch(e){}if(d!=="${idiomaOriginal}"&&L.indexOf(d)<0){d="${idiomaReserva}";var p=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<p.length;i++){var c=String(p[i]).toLowerCase().split(/[-_]/)[0];if(c==="${idiomaOriginal}"||L.indexOf(c)>-1){d=c;break}}}if(d==="${idiomaOriginal}"||L.indexOf(d)<0)return;location.replace("/"+d+location.pathname+location.search+location.hash)}catch(e){}})();</script>`;
 }
 
 function trocarMeta(html: string, atributo: string, valor: string, novo: string): string {
@@ -48,11 +48,16 @@ export function idiomasPlugin(codigo: CodigoIdioma, raiz: string): Plugin {
     for (const arquivo of ["textos.txt", "juridico.txt"]) for (const l of lerLista(resolve(raiz, "src/content/i18n", codigo, arquivo))) traducoes.set(l.id, l.texto);
   }
 
+  let emDev = false; // no `vite dev` não existe build dos outros idiomas: sem redirecionamento
+
   return {
     name: "idiomas",
     enforce: "pre",
+    configResolved(c) {
+      emDev = c.command === "serve";
+    },
     config: () => ({
-      define: { __IDIOMA__: JSON.stringify(codigo) },
+      define: { __IDIOMA__: JSON.stringify(codigo), __IDIOMA_TESTE__: JSON.stringify(process.env.IDIOMA_TESTE ?? "") },
       // Nos outros idiomas, fontes e imagens continuam sendo servidas da raiz (/fonts/...): não copia /public de novo.
       ...(codigo === idiomaOriginal ? {} : { publicDir: false as const }),
     }),
@@ -104,7 +109,7 @@ export function idiomasPlugin(codigo: CodigoIdioma, raiz: string): Plugin {
           alternativas.push(`    <link rel="alternate" hreflang="x-default" href="__URL__${prefixoDoIdioma(idiomaReserva)}${caminho}" />`);
           h = h.replace("</head>", `${alternativas.join("\n")}\n  </head>`);
         }
-        if (codigo === idiomaOriginal && caminho !== "/404.html") h = h.replace("</head>", `    ${scriptDeteccao()}\n  </head>`);
+        if (codigo === idiomaOriginal && !emDev && caminho !== "/404.html") h = h.replace("</head>", `    ${scriptDeteccao()}\n  </head>`);
         return h;
       },
     },

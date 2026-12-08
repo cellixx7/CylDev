@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:idioma": "node scripts/dev-idioma.mjs",
+    "ver": "node scripts/ver-tudo.mjs",
     "build": "tsc --noEmit && node scripts/build-idiomas.mjs",
     "build:pt": "vite build",
     "preview": "vite preview",

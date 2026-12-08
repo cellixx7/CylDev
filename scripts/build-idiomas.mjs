@@ -9,7 +9,9 @@ import { join, relative, resolve } from "node:path";
 const raiz = resolve(import.meta.dirname, "..");
 const todos = JSON.parse(readFileSync(join(raiz, "src/shared/i18n/ativos.json"), "utf8"));
 const pedidos = process.argv.slice(2);
-const lista = pedidos.length > 0 ? pedidos : todos;
+// IDIOMA_TESTE (códigos separados por vírgula, ver scripts/ver-tudo.mjs) acrescenta idiomas que ainda não estão em ativos.json.
+const emTeste = (process.env.IDIOMA_TESTE ?? "").split(",").filter(Boolean);
+const lista = pedidos.length > 0 ? pedidos : [...new Set([...todos, ...emTeste])];
 const dist = join(raiz, "dist");
 const temporaria = join(raiz, "node_modules", ".cache", "idiomas");
 
