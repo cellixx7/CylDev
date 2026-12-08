@@ -6,6 +6,10 @@ Formato: `## AAAA-MM-DD: título curto (PR #n)` e, embaixo, só o que o visitant
 
 ## Não publicado
 
+### Tarefas rápidas na home
+
+- Nova seção "Tarefas rápidas" em Negócios, com quatro serviços pequenos: limpar planilha, consertar um problema no site, ligar formulário a uma planilha e tirar dados de PDF ou e-mail. Em português não mostra valor em reais ("valor fechado por escrito antes de pagar"); nos outros idiomas mostra o valor de partida em dólar (US$ 29, 39 e 49). Veio da página `/en/` avulsa, que não foi mesclada (o sistema de idiomas já gera `/en/`). Texto em `src/content/textos/tarefasRapidas.ts`; decisão em `docs/decisoes/idiomas.md`.
+
 ### Site em vários idiomas
 
 - Botão de idioma ao lado do botão de tema, com os idiomas no ar (hoje: português, inglês, espanhol, francês e chinês). Cada idioma tem o seu endereço (`/en/`, `/es/`, `/fr/`, `/zh/`); o português fica na raiz, sem prefixo.

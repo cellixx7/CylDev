@@ -17,6 +17,7 @@ function vite(idioma, saida) {
   const r = spawnSync("npx", ["vite", "build", "--outDir", saida, "--emptyOutDir"], {
     cwd: raiz,
     stdio: "inherit",
+    shell: process.platform === "win32", // no Windows o npx é um .cmd
     env: { ...process.env, IDIOMA: idioma },
   });
   if (r.status !== 0) {
@@ -48,7 +49,7 @@ for (const idioma of lista) {
   vite(idioma, saida);
   mkdirSync(dist, { recursive: true });
   for (const arquivo of arquivos(saida)) {
-    const rel = relative(saida, arquivo);
+    const rel = relative(saida, arquivo).replaceAll("\\", "/");
     const destino = rel.startsWith(`assets${"/"}`) ? join(dist, rel) : join(dist, idioma, rel);
     mkdirSync(join(destino, ".."), { recursive: true });
     cpSync(arquivo, destino);

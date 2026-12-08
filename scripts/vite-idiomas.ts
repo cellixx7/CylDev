@@ -67,7 +67,8 @@ export function idiomasPlugin(codigo: CodigoIdioma, raiz: string): Plugin {
       if (codigo === idiomaOriginal || traducoes.size === 0) return null;
       const arquivo = id.split("?")[0];
       const rel = relative(raiz, arquivo).replaceAll("\\", "/");
-      if (!arquivo.startsWith(raiz) || !arquivosTraduzidos(rel)) return null;
+      // No Windows o Vite entrega o id com "/" e a raiz vem com "\\": compara os dois com "/".
+      if (!arquivo.replaceAll("\\", "/").startsWith(raiz.replaceAll("\\", "/")) || !arquivosTraduzidos(rel)) return null;
       const itens = await coletar(codigoFonte, rel.endsWith(".tsx") ? "tsx" : "ts");
       const novo = aplicar(codigoFonte, itens, traducoes);
       return novo === codigoFonte ? null : { code: novo, map: null };

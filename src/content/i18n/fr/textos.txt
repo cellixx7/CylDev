@@ -659,11 +659,9 @@ L08WyJ Écrivez-moi sur WhatsApp
 260cjF Aller à l'espace communauté (Discord et jeux)
 PMUvkW Communauté
 aXf7WX Je transforme votre tableur en désordre en tableau de bord.
-uTubq_ Il montre ce qui se vend, ce qui stagne et ce qui est bientôt épuisé. Je crée aussi la page de votre activité et des systèmes complets sur internet.
 tDn0hU Des tableurs organisés, des tableaux de bord avec vos chiffres, des pages de présentation et des systèmes sur mesure. Tout expliqué en langage clair, sans complication.
 f0Lv27 à partir de {1}
 c7_k9l Montez votre devis ici et envoyez-le par le site ou par WhatsApp.
-sOCi-I Faire mon devis
 v-toFJ Comment ça marche ?
 jYXosg Écrire sur WhatsApp
 WavEH2 Exemple de tableau de bord · magasin fictif
@@ -1064,3 +1062,33 @@ X9TVUZ Tableaux de bord de données
 ix1ixI Création de sites et de landing pages
 Gw4A5y Systèmes sur mesure
 Ag5v0L Ce texte n’est disponible qu’en portugais, et c’est la version en portugais qui fait foi. En cas de doute, écrivez-moi.
+wCIe3w Il montre ce qui se vend, ce qui stagne et ce qui est bientôt épuisé. Je crée aussi la page de votre activité et des systèmes sur mesure.
+rXA_ws Faire mon devis
+72JeFd Tâches rapides
+tf5LQi Des travaux petits et clairs, pour que vous n'ayez pas à faire la partie ennuyeuse. Le prix est fixé par écrit avant tout paiement.
+g-N5t9 Nettoyer mon tableur
+d6K8j1 Nettoyage de tableur : à partir de 39 US$, prix final fixé par écrit avant de payer
+tTI1S_ Envoyez-moi un tableur désordonné, Excel ou Google Sheets. Je supprime les doublons, corrige les dates et les textes, fusionne les onglets et peux transformer le tableau d'un PDF en tableur.
+Me90Gg Des données propres et au même format
+T0CV0J Vous donnez les règles, je les applique
+WlGYIj Le fichier d'origine reste intact
+SKjULm Corriger un problème sur le site
+303ePU Correction d'un problème sur le site : à partir de 29 US$, prix final fixé par écrit avant de payer
+GmzI-3 Quelque chose est cassé et vous n'avez pas le temps de vous en occuper : un formulaire qui ne s'envoie pas, un bouton qui ne fait rien, une page qui s'affiche mal sur téléphone.
+FDC78f Un problème, un prix fixe
+EJnsV8 WordPress, Wix, Shopify ou HTML simple
+GwCV0e Une courte note sur ce que j'ai modifié
+kVDP6p Relier le formulaire à un tableur
+1TGfw3 Formulaire relié à un tableur : à partir de 49 US$, prix final fixé par écrit avant de payer
+_excNd Fini le copier-coller. Les réponses du formulaire arrivent dans un tableur, et je peux vous prévenir par e-mail ou par message quand une nouvelle arrive.
+9yJk4r Google Forms, formulaires de site et similaires
+mVGXAS Google Sheets et e-mail
+ajh221 Testé avec une réponse d'exemple avant la livraison
+yTuhFS Extraire des données de PDF ou d'e-mails vers un tableur
+ZgbxF2 Données de PDF ou d'e-mails dans un tableur : à partir de 49 US$, prix final fixé par écrit avant de payer
+Got5CP Des factures, commandes ou messages qui s'accumulent ? Je les lis avec l'aide de l'IA et je mets les champs qui comptent dans un seul tableur, puis je vérifie le résultat à la main.
+4bFDkr Vous choisissez les champs
+6SSsOG Je vérifie chaque ligne avant de livrer
+cj2RTG Vos fichiers ne servent qu'à votre travail
+gN-Dpu Vous ne savez pas lequel choisir ? Dites-moi en une phrase ce qui vous gêne et je vous dirai honnêtement ce que je ferais. Si ce n'est pas quelque chose que je fais bien, je vous le dis et vous ne payez rien.
+Rw4Myw Demander une tâche rapide

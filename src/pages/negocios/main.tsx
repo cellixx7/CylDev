@@ -16,6 +16,7 @@ import { idiomaAtual } from "../../shared/i18n/rota";
 import { BotaoAssistente } from "./assistente/BotaoAssistente";
 import { ativarMagnetico } from "./magnetico";
 import { Orcamento } from "./orcamento/Orcamento";
+import { TarefasRapidas } from "./TarefasRapidas";
 import { PainelExemplo } from "./exemplo/PainelExemplo";
 import { Sobre } from "./sobre/Sobre";
 import { VejaMais } from "./veja-mais/VejaMais";
@@ -106,6 +107,7 @@ function Negocios() {
             </div>
           </Secao>
         )}
+        <TarefasRapidas />
         <VejaMais />
         <Sobre />
         <Secao id="contato" titulo={t.contato.titulo} intro={t.contato.intro}>
