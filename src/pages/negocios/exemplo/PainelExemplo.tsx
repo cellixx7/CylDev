@@ -122,7 +122,7 @@ function GraficoPizza({ itens, destaque, intro }: { itens: Item[]; destaque: str
   );
 }
 
-const titulo = "mb-3 font-texto text-menor font-semibold tracking-[0.06em] text-texto-suave uppercase";
+const titulo = "mb-3 font-texto text-menor font-semibold text-texto-suave";
 
 function querMenosMovimento() {
   return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;

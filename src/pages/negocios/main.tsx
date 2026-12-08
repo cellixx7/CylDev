@@ -65,9 +65,8 @@ function Negocios() {
           id="apresentacao"
         >
           <div className="hero-sai">
-            <span className="barra mb-5 block h-[3px] w-12 bg-destaque" aria-hidden="true" />
             {/* O nome é o sobretítulo; o h1 é a promessa (o que a pessoa leva). */}
-            <p className="entra mb-3 font-mono text-menor font-bold tracking-[0.08em] text-destaque uppercase">{site.nome}</p>
+            <p className="entra mb-3 font-texto text-medio font-semibold text-texto-suave">{site.nome}</p>
             <h1 className="mb-5 text-hero leading-[1.02] font-extrabold tracking-[-0.03em] pc:text-hero-pc">
               <TituloCinetico texto={t.apresentacao.titulo} />
             </h1>
