@@ -141,7 +141,7 @@ Perguntas (sem efeito no valor):
 
 ## 5. Comportamento da interface
 
-- Estilo: cobalto sobre off-white frio (claro) e azul-noite (escuro, padrão), um só acento. Space Grotesk (títulos e texto) e Space Mono (preços, horas, prazos). Sem degradê, vidro, blur, emoji ou cartões com sombra. Linhas finas e cantos quase retos. Barra de acento 3px x 48px. Animações revela, revela-titulo e revela-barra existentes; respeite `prefers-reduced-motion`.
+- Estilo: cobalto sobre off-white frio (claro) e azul-noite (escuro, padrão), um só acento. Space Grotesk (títulos e texto) e Space Mono (preços, horas, prazos). Sem degradê, vidro, blur, emoji ou cartões com sombra. Linhas finas e cantos quase retos. Animações revela e revela-titulo existentes; respeite `prefers-reduced-motion`.
 - Desktop (a partir de 1024 px): três áreas lado a lado: lista de serviços (320 a 380 px), painel do serviço (perguntas e estimativa) e carrinho (cerca de 340 a 420 px). Ao quebrar linha, o carrinho desce.
 - Celular (mobile primeiro): uma tela por vez. Lista, serviço e carrinho. Cabeçalho com "← Serviços" e botão "Carrinho (n)". Na tela do serviço, barra fixa embaixo com o preço e "Adicionar" ou "Tirar".
 - Lista: número em mono, nome, resumo curto e preço curto. Item selecionado com fundo "realce" e faixa de 3px de acento à esquerda. Itens no carrinho mostram "no carrinho". Card "Precisa de mais de uma coisa?" com o botão "Montar combo".

@@ -301,7 +301,7 @@ function TabelaVendas({ vendas }: { vendas: Venda[] }) {
 function Chips({ rotulo, dimensao, valores, filtros, nome, aoAlternar }: { rotulo: string; dimensao: Dimensao; valores: string[]; filtros: Filtros; nome: (v: string) => string; aoAlternar: (d: Dimensao, v: string) => void }) {
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0">
-      <legend className="mb-2 p-0 text-menor font-bold tracking-[0.06em] text-texto-suave uppercase">{rotulo}</legend>
+      <legend className="mb-2 p-0 text-menor font-bold text-texto-suave">{rotulo}</legend>
       <div className="flex flex-wrap gap-2">
         {valores.map((v) => {
           const ligado = filtros[dimensao].includes(v);
@@ -380,7 +380,7 @@ export default function PainelPlanilha({ vendas }: { vendas: Venda[] }) {
           <Chips rotulo={f.categoria} dimensao="categorias" valores={op.categorias} filtros={filtros} nome={(v) => v} aoAlternar={alterna} />
           <Chips rotulo={f.pagamento} dimensao="pagamentos" valores={op.pagamentos} filtros={filtros} nome={(v) => v} aoAlternar={alterna} />
           <div>
-            <label htmlFor="filtro-cliente" className="mb-2 block text-menor font-bold tracking-[0.06em] text-texto-suave uppercase">{f.cliente}</label>
+            <label htmlFor="filtro-cliente" className="mb-2 block text-menor font-bold text-texto-suave">{f.cliente}</label>
             <select
               id="filtro-cliente"
               value={filtros.clientes.length === 1 ? filtros.clientes[0] : ""}

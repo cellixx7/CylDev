@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from "react";
 import { demoPainel as t, type FiltroDemo } from "../../content/demoPainel";
 import { filtroDoPasso, resumoDoFiltro } from "../../shared/lib/demoPainel";
 import { celulaDemo as celula, DemoMoldura } from "./DemoMoldura";
+import { rotuloPequeno } from "../../shared/estilos";
 
 const ultimo = t.passos.length;
 const filtros: { id: FiltroDemo; nome: string }[] = [{ id: "todos", nome: t.painel.todos }, ...t.meses.map((m) => ({ id: m.id, nome: m.nome }))];
@@ -102,7 +103,7 @@ function Painel({ passo, mesPadrao, aoFiltrar }: { passo: number; mesPadrao?: Fi
         </div>
       </dl>
 
-      <p className="mb-2 text-menor uppercase tracking-[0.06em] text-texto-suave">{p.graficoTitulo}</p>
+      <p className={rotuloPequeno}>{p.graficoTitulo}</p>
       <ul className="m-0 grid list-none gap-2 p-0 text-menor">
         {r.vendas.map((v, i) => {
           const cor = v.nome === r.maisVende.nome ? "bg-destaque" : v.nome === r.menosSai.nome ? "bg-serie-1" : "bg-serie-3";
@@ -127,11 +128,11 @@ function Painel({ passo, mesPadrao, aoFiltrar }: { passo: number; mesPadrao?: Fi
 const estatico = (
   <div className="grid gap-4 sm:grid-cols-2 sm:items-start">
     <div>
-      <p className="mb-2 text-menor uppercase tracking-[0.06em] text-texto-suave">{t.antes}</p>
+      <p className={rotuloPequeno}>{t.antes}</p>
       <TabelaVendas filtro="todos" />
     </div>
     <div>
-      <p className="mb-2 text-menor uppercase tracking-[0.06em] text-texto-suave">{t.depois}</p>
+      <p className={rotuloPequeno}>{t.depois}</p>
       <Painel passo={ultimo} mesPadrao="todos" />
       <p className="mt-2 mb-0 text-texto-suave">{t.usar}</p>
     </div>

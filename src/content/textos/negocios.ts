@@ -24,14 +24,14 @@ export const negocios = {
     /** O `h1` é a promessa; o nome (`site.nome`) vai acima dele, como sobretítulo. Título + subtítulo formam a frase do JSON-LD. */
     titulo: "Transformo a sua planilha bagunçada em um painel.",
     subtitulo:
-      "Ele mostra o que vende, o que encalha e o que está acabando. Também crio a página do seu negócio e sistemas completos na internet.",
+      "Ele mostra o que vende, o que encalha e o que está acabando. Também faço a página do seu negócio e sistemas sob medida.",
     texto:
       "Planilhas organizadas, painéis com os seus números, páginas de apresentação e sistemas sob medida. Tudo explicado em português claro, sem complicação.",
     /** Linha de partida do celular: o menor preço de pacote, direto de servicos.ts. */
     partida: (nome: string) => `${nome},`,
     aPartirDe: (valor: string) => `a partir de ${valor}`,
     comoPedir: "Monte o orçamento aqui e envie pelo site ou pelo WhatsApp.",
-    botaoOrcamento: "Realize seu orçamento",
+    botaoOrcamento: "Montar meu orçamento",
     botaoComoFunciona: "Como funciona?",
     /** Só no celular: atalho direto para a conversa, sem passar pelo orçamento. */
     botaoWhatsapp: "Chamar no WhatsApp",

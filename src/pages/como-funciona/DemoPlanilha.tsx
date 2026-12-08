@@ -1,6 +1,7 @@
 import { demoPlanilha as t } from "../../content/demoPlanilha";
 import { cabecalhoDoPasso, linhasDoPasso, totalDoPasso, ultimoPasso } from "../../shared/lib/demoPassos";
 import { celulaDemo as celula, DemoMoldura } from "./DemoMoldura";
+import { rotuloPequeno } from "../../shared/estilos";
 
 function Tabela({ passo, legenda }: { passo: number; legenda: string }) {
   const linhas = linhasDoPasso(passo);
@@ -55,11 +56,11 @@ function Tabela({ passo, legenda }: { passo: number; legenda: string }) {
 const estatico = (
   <div className="grid gap-4 sm:grid-cols-2">
     <div>
-      <p className="mb-2 text-menor uppercase tracking-[0.06em] text-texto-suave">{t.antes}</p>
+      <p className={rotuloPequeno}>{t.antes}</p>
       <Tabela passo={0} legenda={t.tabelaAntes} />
     </div>
     <div>
-      <p className="mb-2 text-menor uppercase tracking-[0.06em] text-texto-suave">{t.depois}</p>
+      <p className={rotuloPequeno}>{t.depois}</p>
       <Tabela passo={ultimoPasso} legenda={t.tabelaDepois} />
     </div>
   </div>
