@@ -29,7 +29,7 @@ Use sempre os tokens (`bg-fundo`, `text-texto-suave`, `border-linha`...), nunca 
 | `texto` | texto principal | `#0c1226` | `#e9edf8` |
 | `texto-suave` | texto secundário, legendas | `#4b5368` | `#9ba4bd` |
 | `linha` | bordas e divisórias | `#cfd5e2` | `#252c47` |
-| `destaque` | acento (cobalto): botão cheio, barra de título, links | `#1a3fe0` | `#6c8cff` |
+| `destaque` | acento (cobalto): botão cheio, links | `#1a3fe0` | `#6c8cff` |
 | `destaque-texto` | texto sobre `destaque` | `#ffffff` | `#060919` |
 | `realce` | hover e fundo de item ativo | `#e3e8f5` | `#181f3a` |
 | `foco` | contorno de foco do teclado | `#0c1226` | `#e9edf8` |
