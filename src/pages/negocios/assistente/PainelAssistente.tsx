@@ -39,8 +39,8 @@ import { BotaoCyldev } from "./BotaoCyldev";
 import { AlcaRedimensionar, useTamanhoDoPainel } from "./Redimensionar";
 import { rota } from "../../../shared/i18n/rota";
 
-// Painel do chat (carregado sob demanda por BotaoAssistente). Tudo roda neste aparelho: nenhuma mensagem sai daqui
-// (sem rede e sem cookie). A conversa em andamento e as anteriores ficam no localStorage (shared/lib/assistente/historico.ts):
+// Painel do chat (carregado sob demanda por BotaoAssistente). Tudo roda neste aparelho, sem cookie: só o pedido que a pessoa
+// confirma sai daqui (ver `disparar`). A conversa em andamento e as anteriores ficam no localStorage (shared/lib/assistente/historico.ts):
 // voltam depois de recarregar a página e só somem quando a pessoa limpa os dados do site. Fechar só o painel não perde nada.
 //
 // Ritmo de cada resposta: o motor responde na hora, mas o chat mostra primeiro o indicador de estado (três pontinhos com
@@ -254,12 +254,12 @@ export function PainelAssistente({ aberto, aoFechar }: Props) {
   }, [mensagens, aberto, pronta]);
 
   /** Mostra o resultado de uma rodada: a fala da pessoa (quando houve) e a resposta, com o ritmo de digitação. */
-  const registrar = (r: Resultado, rotuloDoUsuario?: string) => {
+  const registrar = (r: Resultado, rotuloDoUsuario?: string, digitado = false) => {
     const estado = r.resposta.estado ?? "digitando";
     const total = tamanhoDosBlocos(r.resposta.blocos);
-    // Nome e WhatsApp digitados no envio do pedido não vão para o histórico guardado no aparelho (ver `semDadosPessoais`).
-    const etapaAntes = conversaRef.current.envio?.etapa;
-    const pessoaSensivel = etapaAntes === "nome" || etapaAntes === "whatsapp";
+    // O que a pessoa digita durante o envio do pedido (nome, WhatsApp, uma correção) não vai para o histórico guardado no aparelho
+    // (ver `semDadosPessoais`). O rótulo de um botão não traz dado pessoal.
+    const pessoaSensivel = digitado && conversaRef.current.envio !== null;
     const etapaDepois = r.conversa.envio?.etapa;
     const botSensivel = etapaDepois === "whatsapp" || etapaDepois === "confirmar";
     conversaRef.current = r.conversa;
@@ -275,7 +275,7 @@ export function PainelAssistente({ aberto, aoFechar }: Props) {
     if (r.resposta.paraEnviar) void disparar(r.resposta.paraEnviar);
   };
 
-  const enviar = (entrada: Entrada, rotuloDoUsuario: string) => registrar(processar(entrada, conversaRef.current), rotuloDoUsuario);
+  const enviar = (entrada: Entrada, rotuloDoUsuario: string) => registrar(processar(entrada, conversaRef.current), rotuloDoUsuario, "texto" in entrada);
 
   /** Envia o pedido confirmado pelo mesmo caminho do carrinho (EmailJS) e conta o resultado ao motor. As regras de spam são as de emailjs.ts. */
   const disparar = async (d: DadosParaEnviar) => {

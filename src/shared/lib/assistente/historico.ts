@@ -1,4 +1,5 @@
-import { conversaNova, textoPlano, type Conversa, type Resposta } from "./motor";
+import { assistente as t } from "../../../content/textos/assistente";
+import { conversaNova, textoPlano, type Conversa, type Entrada, type Resposta } from "./motor";
 
 // Memória do chat no navegador (localStorage, só neste aparelho; nada vai para a rede). Guarda a conversa em andamento
 // (volta igual depois de recarregar ou de fechar só o painel) e as conversas anteriores, que só somem quando a pessoa
@@ -63,13 +64,34 @@ export const TEXTO_DADO_PESSOAL = "(dado pessoal, não guardado neste aparelho)"
 
 /** A conversa como pode ir para o storage: sem o nome e o WhatsApp do envio do pedido (nem o envio em andamento). */
 export function semDadosPessoais(sessao: Sessao): Sessao {
-  return {
-    ...sessao,
-    conversa: { ...sessao.conversa, envio: null },
-    mensagens: sessao.mensagens.map((m) =>
-      m.sensivel ? { id: m.id, autor: m.autor, hora: m.hora, sensivel: true, ...(m.autor === "eu" ? { texto: TEXTO_DADO_PESSOAL } : { resposta: { blocos: [{ tipo: "p" as const, texto: TEXTO_DADO_PESSOAL }], chips: [], acoes: [] } }) } : m,
-    ),
-  };
+  const { envio } = sessao.conversa;
+  const mensagens = sessao.mensagens.map(semDadosNaMensagem);
+  if (!envio) return { ...sessao, mensagens };
+  // Envio em andamento: sem os dados, a pergunta pendente ("como você se chama?") ficaria sem efeito ao recarregar. No lugar vai o aviso, com o recomeço.
+  const entrada: Entrada = { cmd: { t: "enviar", sob: envio.ids.length === 0 } };
+  const ultima = mensagens.at(-1);
+  if (ultima?.autor === "bot") {
+    const texto = envio.etapa === "enviando" ? t.envioIncerto : t.envioInterrompido;
+    mensagens[mensagens.length - 1] = {
+      id: ultima.id,
+      autor: "bot",
+      hora: ultima.hora,
+      resposta: { blocos: [{ tipo: "p", texto }], chips: [{ rotulo: t.envioChips.enviar, entrada }], acoes: [] },
+    };
+  }
+  return { ...sessao, conversa: { ...sessao.conversa, envio: null, proposta: entrada }, mensagens };
+}
+
+function semDadosNaMensagem(m: Mensagem): Mensagem {
+  if (m.sensivel) {
+    const { id, autor, hora } = m;
+    if (autor === "eu") return { id, autor, hora, sensivel: true, texto: TEXTO_DADO_PESSOAL };
+    return { id, autor, hora, sensivel: true, resposta: { blocos: [{ tipo: "p", texto: TEXTO_DADO_PESSOAL }], chips: [], acoes: [] } };
+  }
+  // A confirmação do pedido leva o nome e o WhatsApp para o painel enviar (`paraEnviar`): não vão para o storage.
+  if (!m.resposta?.paraEnviar) return m;
+  const { paraEnviar: _dados, ...resposta } = m.resposta;
+  return { ...m, resposta };
 }
 
 /** A pessoa já escreveu algo? Conversa só com as boas-vindas não vale guardar. */

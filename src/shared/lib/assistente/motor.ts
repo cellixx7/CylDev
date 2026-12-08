@@ -11,6 +11,7 @@ import { emailjsConfigurado } from "../emailjs";
 import { calcularCarrinho, linkWhatsappCarrinho, type Respostas } from "../orcamento";
 import { linkEmailPedido, linkWhatsappPedido, montarPedido, resumoPrecoItem, totalCurto } from "../pedido";
 import { validarTelefone } from "../telefone";
+import { linkContato } from "../whatsapp";
 import { buscarFaq, catalogo, contatos, faqPorTitulo, mensalidadeBase, regrasGerais, servicoDoCatalogo, type Faq, type InfoServico } from "./conhecimento";
 import { limitar, tentaBurlarRegras } from "./guardrails";
 import { casamentosDe, conceitosPontuados, intencaoDe, PREFIXO_TOPICO, semTrecho, servicosCitados, tratamentoDe } from "./intencao";
@@ -680,13 +681,14 @@ function resumoDeVarios(e: EstadoOrcamento, feitos: Record<string, Respostas>): 
   return { ...resp(blocos, chipsDoResumo(e), acoes, "montando"), proposta: envioAtivo() ? { cmd: { t: "enviar" } } : undefined };
 }
 
-function comecarOrcamento(id: string, conversa: Conversa, intro?: string): Resultado {
+/** Começa um orçamento novo. `fila` são os serviços que vêm depois deste; o que sobrou de um orçamento anterior (fila e prontos) sai. */
+function comecarOrcamento(id: string, conversa: Conversa, intro?: string, fila: string[] = []): Resultado {
   const estado = iniciarOrcamento(id);
   const s = servicoDoCatalogo(id);
   if (!estado || !s) return { conversa, resposta: semBase() };
   const r = respostaDoPasso(proximoPasso(estado), estado);
   return {
-    conversa: { ...conversa, orc: estado, guia: null, ultimoServico: id, aguarda: null },
+    conversa: { ...conversa, orc: estado, fila, feitos: {}, guia: null, ultimoServico: id, aguarda: null },
     resposta: { ...r, blocos: [p(intro ?? t.orcarComeco(s.nome)), ...r.blocos] },
   };
 }
@@ -699,7 +701,7 @@ function comecarFila(ids: string[], conversa: Conversa): Resultado {
   if (orcaveis.length === 0) return { conversa, resposta: semBase() };
   const [primeiro, ...resto] = orcaveis;
   const intro = resto.length > 0 ? t.orcarVarios(orcaveis.map(nomeDoServico).join(" e ")) : undefined;
-  return comecarOrcamento(primeiro, { ...conversa, fila: resto, feitos: {}, falados: orcaveis }, intro);
+  return comecarOrcamento(primeiro, { ...conversa, falados: orcaveis }, intro, resto);
 }
 
 /** Depois de cada resposta: se o serviço acabou e ainda há outro na fila, segue para ele; senão mostra a pergunta ou o resumo. */
@@ -730,10 +732,12 @@ const pedirServico = (conversa: Conversa, turno = 0): Resultado => ({
 // Enviar o pedido pela conversa ---------------------------------------------------------------------------------------------------------
 
 const formatarWhatsapp = (digitos: string) => {
-  const d = digitos.replace(/^55/, "");
+  if (!/^55\d{10,11}$/.test(digitos)) return `+${digitos}`;
+  const d = digitos.slice(2);
   return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
 };
 const chipCancelarEnvio = (): Chip => ({ rotulo: t.envioChips.cancelar, entrada: { cmd: { t: "cancelar" } } });
+const jaEnviando = (conversa: Conversa): Resultado => ({ conversa, resposta: fixa(resp([p(t.envioJaEnviando)], [], [], "digitando")) });
 const pedidoDoEnvio = (e: EnvioPedido) => montarPedido(e.ids, e.respostas, e.observacoes);
 
 /** Projeto grande ou sob medida: não há estimativa, mas o pedido pode ir ao Marcelo daqui mesmo, com o que a pessoa contou. */
@@ -781,9 +785,10 @@ const PALAVRAS_CORRIGIR = new Set(["corrigir", "corrige", "errado", "esta errado
 function textoNoEnvio(texto: string, conversa: Conversa): Resultado | null {
   const e = conversa.envio;
   if (!e) return null;
+  // O envio já saiu e não dá para desfazer: nem "cancelar" vale aqui, para o chat não dizer que nada foi enviado.
+  if (e.etapa === "enviando") return jaEnviando(conversa);
   const c = chave(texto);
   if (PALAVRAS_CANCELAR.has(c) || c === "nao" || c === "nao quero") return executar({ t: "cancelar" }, conversa);
-  if (e.etapa === "enviando") return { conversa, resposta: fixa(resp([p(t.envioJaEnviando)], [], [], "digitando")) };
   if (e.etapa === "nome") {
     const nome = texto.trim().replace(/\s+/g, " ");
     if (nome.length < 2 || nome.length > 80 || /\d{4,}/.test(nome) || nome.includes("@")) {
@@ -805,17 +810,21 @@ function textoNoEnvio(texto: string, conversa: Conversa): Resultado | null {
 
 function respostaDoEnvio(ok: boolean, conversa: Conversa): Resultado {
   const e = conversa.envio;
-  if (!e || e.etapa !== "enviando") return { conversa, resposta: fixa(resp([p(t.envioJaEnviando)], [], [], "digitando")) };
+  if (!e || e.etapa !== "enviando") return jaEnviando(conversa);
   if (ok) {
     const limpa: Conversa = { ...conversa, envio: null, orc: null, fila: [], feitos: {}, falados: [], descricao: "", aguarda: null };
     return { conversa: limpa, resposta: fixa(resp([p(t.envioOk), pergunta(t.envioOkPergunta)], chipsInicio(), [], "digitando")) };
   }
   const pedido = pedidoDoEnvio(e);
-  const acoes: Acao[] = [];
-  const whats = linkWhatsappPedido(pedido, t.origemWhatsapp);
-  if (whats) acoes.push({ tipo: "link", rotulo: t.acoes.whatsapp, href: whats, externo: true });
-  const email = linkEmailPedido(pedido, t.origemWhatsapp);
-  if (email) acoes.push({ tipo: "link", rotulo: t.acoes.email, href: email });
+  // Projeto sob medida não tem item, e aí os links do pedido vêm vazios: a descrição vai sozinha.
+  const acoes: Acao[] = [
+    { tipo: "link", rotulo: t.acoes.whatsapp, href: linkWhatsappPedido(pedido, t.origemWhatsapp) ?? linkContato(t.origemWhatsapp, e.observacoes), externo: true },
+    {
+      tipo: "link",
+      rotulo: t.acoes.email,
+      href: linkEmailPedido(pedido, t.origemWhatsapp) ?? `mailto:${site.email}?subject=${encodeURIComponent("Pedido pelo site")}&body=${encodeURIComponent(e.observacoes)}`,
+    },
+  ];
   const volta: EnvioPedido = { ...e, etapa: "confirmar" };
   return {
     conversa: { ...conversa, envio: volta },
@@ -893,12 +902,12 @@ function executar(cmd: Cmd, conversa: Conversa): Resultado {
     case "enviar":
       return iniciarEnvio(conversa, !!cmd.sob);
     case "corrigir": {
-      if (!conversa.envio || conversa.envio.etapa === "enviando") return { conversa, resposta: fixa(resp([p(t.envioJaEnviando)], [], [], "digitando")) };
+      if (!conversa.envio || conversa.envio.etapa === "enviando") return jaEnviando(conversa);
       return { conversa: { ...conversa, envio: { ...conversa.envio, etapa: "nome", nome: "", whatsapp: "" } }, resposta: fixa(resp([pergunta(t.envioNome)], [chipCancelarEnvio()], [], "digitando")) };
     }
     case "confirmar": {
       const e = conversa.envio;
-      if (!e || e.etapa === "enviando") return { conversa, resposta: fixa(resp([p(t.envioJaEnviando)], [], [], "digitando")) };
+      if (!e || e.etapa === "enviando") return jaEnviando(conversa);
       if (e.etapa !== "confirmar") return textoNoEnvio("", conversa) ?? { conversa, resposta: boasVindas() };
       const dados: DadosParaEnviar = { ids: e.ids, respostas: e.respostas, observacoes: e.observacoes, nome: e.nome, whatsapp: e.whatsapp };
       return { conversa: { ...conversa, envio: { ...e, etapa: "enviando" } }, resposta: { ...fixa(resp([p(t.envioEnviando)], [], [], "montando")), paraEnviar: dados } };
@@ -906,6 +915,7 @@ function executar(cmd: Cmd, conversa: Conversa): Resultado {
     case "envio":
       return respostaDoEnvio(cmd.ok, conversa);
     case "cancelar":
+      if (conversa.envio?.etapa === "enviando") return jaEnviando(conversa);
       if (conversa.envio && !conversa.orc) {
         return { conversa: { ...conversa, envio: null, descricao: "" }, resposta: fixa(resp([p(t.envioCancelado), pergunta(t.boasVindasPergunta)], chipsInicio(), [], "digitando")) };
       }
@@ -990,8 +1000,8 @@ function respostaCurta(texto: string, conversa: Conversa): Resultado | null {
 }
 
 function responderTexto(texto: string, conversaEntrada: Conversa): Resultado {
-  // O tópico explicado e a proposta pendente valem só para a mensagem seguinte: quem responde os renova se for o caso.
-  const conversa: Conversa = { ...conversaEntrada, ultimoTopico: null, proposta: null };
+  // O tópico explicado, a proposta pendente e a pergunta "qual serviço?" valem só para a mensagem seguinte: quem responde os renova.
+  const conversa: Conversa = { ...conversaEntrada, ultimoTopico: null, proposta: null, aguarda: null };
   const turno = conversaEntrada.turno;
 
   const curta = respostaCurta(texto, conversaEntrada);
@@ -1036,9 +1046,7 @@ function responderTexto(texto: string, conversaEntrada: Conversa): Resultado {
     return { ...r, resposta: { ...r.resposta, blocos: [p(t.jaDisse), ...r.resposta.blocos] } };
   }
   // A última pergunta foi "para qual serviço?": a mensagem seguinte é a resposta ("um site", "pros dois", "planilha e painel").
-  if (conversaEntrada.aguarda === "servico" && !achados.has("grande") && (!intencao || intencao === "orcar" || intencao === "preco" || intencao === "prazo")) {
-    if (citados.length > 0 && intencao !== "preco" && intencao !== "prazo") return comecarFila(citados, conversa);
-  }
+  if (conversaEntrada.aguarda === "servico" && citados.length > 0 && !achados.has("grande") && (!intencao || intencao === "orcar")) return comecarFila(citados, conversa);
 
   // Saber geral: responde o tópico mais específico e oferece os outros que a mensagem tocou. Palavras como "valor", "pagar" ou
   // "demora" também disparam preço, pagamento e prazo; por isso só conta como pergunta de preço o que SOBRA depois de tirar o
@@ -1060,7 +1068,7 @@ function responderTexto(texto: string, conversaEntrada: Conversa): Resultado {
   if (achados.has("empresaGrande")) return { conversa, resposta: guiaEmpresaGrande() };
   // Pedido maior que a estimativa do chat: formulário ou WhatsApp, sem número.
   const pedeNumero = intencao === null || intencao === "preco" || intencao === "prazo" || intencao === "orcar" || intencao === "incluso" || intencao === "negocio" || intencao === "explicar";
-  if (achados.has("grande") && pedeNumero) return sobMedida({ ...conversa, aguarda: null }, texto);
+  if (achados.has("grande") && pedeNumero) return sobMedida(conversa, texto);
 
   // Dúvida técnica geral (Docker, aprendizado de máquina, "o que é React?") sem tópico pronto e sem serviço citado: o chat diz com
   // franqueza que não tem essa resposta, em vez de explicar o serviço do Marcelo como se fosse a resposta.

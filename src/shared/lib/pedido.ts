@@ -160,6 +160,8 @@ function blocoDoItem(i: ItemPedido): string {
 /** Serviços com respostas, acréscimos, valores e prazos, mais o resumo geral e as observações. */
 export function textoPedidoCompleto(p: Pedido): string {
   const c = p.carrinho;
+  // Projeto sob medida enviado pelo assistente: só a descrição, sem um "Total estimado" vazio.
+  if (p.itens.length === 0) return p.observacoes;
   const partes = p.itens.map(blocoDoItem);
   const resumo: string[] = [];
   if (c.itens.length > 1 || c.desconto) resumo.push(`Soma de tabela: ${brl(c.somaTabela)}`);

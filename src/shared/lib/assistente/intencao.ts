@@ -1,4 +1,4 @@
-import { conceitos, intencoes, type Intencao } from "../../../content/assistente";
+import { conceitos, intencoes, mencoesAEsteSite, type Intencao } from "../../../content/assistente";
 import { topicos } from "../../../content/textos/assistenteSaber";
 import type { Tratamento } from "../../../content/textos/assistente";
 import { chave, contemFrase, distanciaAte1, palavras, radical, textoLimpo } from "./normalizar";
@@ -56,9 +56,11 @@ export function casamentosDe(texto: string): Map<string, Casamento> {
   const c = chave(texto);
   if (!c) return achados;
   const radicais = palavras(texto).map(radical);
+  // "Vi seu site", "orçamento pelo site": a palavra fala deste site, e não de um site que a pessoa quer.
+  const semEsteSite = mencoesAEsteSite.reduce((r, m) => r.replaceAll(` ${chave(m)} `, " "), ` ${c} `).trim();
   for (const f of frases()) {
     let trecho: string | null = null;
-    if (contemFrase(c, f.chave)) trecho = f.chave;
+    if (contemFrase(f.chave === "site" ? semEsteSite : c, f.chave)) trecho = f.chave;
     else if (f.umaPalavra) {
       // Erro de digitação em palavra de 5 letras ou mais ("orcamneto", "planilah"): uma letra de diferença, mesma inicial.
       if (f.chave.length >= 5) trecho = radicais.find((r) => r.length >= 5 && r[0] === f.chave[0] && distanciaAte1(r, f.chave)) ?? null;

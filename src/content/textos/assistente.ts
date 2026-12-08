@@ -34,12 +34,12 @@ export const assistente = {
   novaConversa: "Nova conversa",
   titulo: "Assistente Cyl",
   /**
-   * Aviso fixo na faixa do topo: é um programa, não a pessoa, e nada sai do aparelho. A faixa mostra só o começo (`avisoCurto`);
+   * Aviso fixo na faixa do topo: é um programa, não a pessoa, e só o pedido confirmado sai do aparelho. A faixa mostra só o começo (`avisoCurto`);
    * o resto (`avisoResto`) abre em "Saiba mais" e fica sempre disponível ao leitor de tela. `aviso` é o texto inteiro.
    */
   avisoCurto: "Assistente automático, não o Marcelo.",
-  avisoResto: "A conversa fica guardada só neste aparelho e não é enviada a ninguém.",
-  aviso: "Assistente automático, não o Marcelo. A conversa fica guardada só neste aparelho e não é enviada a ninguém.",
+  avisoResto: "A conversa fica guardada só neste aparelho. Só o pedido que você confirmar é enviado ao Marcelo.",
+  aviso: "Assistente automático, não o Marcelo. A conversa fica guardada só neste aparelho. Só o pedido que você confirmar é enviado ao Marcelo.",
   avisoMais: "Saiba mais",
   avisoMenos: "Mostrar menos",
 
@@ -251,6 +251,9 @@ export const assistente = {
   envioOk: "Pedido enviado! Nada foi cobrado e nada está fechado: o Marcelo costuma responder em até 2 horas, sem garantia, e confirma os detalhes por WhatsApp antes da proposta por escrito.",
   envioOkPergunta: "Posso ajudar em mais alguma coisa?",
   envioFalhou: "Não consegui enviar por aqui agora, e o seu pedido não foi perdido. Os botões abaixo levam o mesmo pedido pelo WhatsApp ou pelo e-mail.",
+  envioInterrompido: "O envio não foi concluído nesta conversa, e o nome e o WhatsApp não ficaram guardados. Se quiser enviar o pedido, é só começar de novo.",
+  envioIncerto:
+    "O pedido estava sendo enviado quando esta conversa foi interrompida, e não dá para saber se ele chegou. Se o Marcelo não responder, envie de novo ou chame no WhatsApp.",
   envioCancelado: "Tudo bem, não enviei nada. O que você escreveu não foi guardado.",
   envioDescricaoTitulo: "Sua descrição vai junto:",
   envioSobMedida:

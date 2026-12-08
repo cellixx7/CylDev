@@ -41,6 +41,11 @@ export const girias: Record<string, string> = {
 };
 
 /** Conceitos: "quanto custa", "valor" e "preço" caem todos em `preco`. */
+/** Jeitos de falar DESTE site: aqui a palavra "site" não é pedido de site novo (ver `casamentosDe`). */
+export const mencoesAEsteSite = [
+  "seu site", "teu site", "site de vocês", "site do marcelo", "este site", "esse site", "deste site", "desse site", "neste site", "nesse site", "no site", "pelo site",
+];
+
 export const conceitos: Record<string, string[]> = {
   // --- Perguntas sobre o negócio ---
   preco: [

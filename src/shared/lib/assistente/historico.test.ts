@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { conversaNova } from "./motor";
+import { assistente as t } from "../../../content/textos/assistente";
+import { conversaNova, processar } from "./motor";
 import {
   MAX_ANTERIORES,
   arquivarAtual,
@@ -74,5 +75,30 @@ describe("histórico do chat", () => {
     expect(JSON.stringify(arquivarAtual({ v: 1, atual: s, anteriores: [] }).anteriores)).not.toContain("Maria");
     expect(s.mensagens[2].texto).toBe("Maria da Silva");
     expect(semDadosPessoais(sessao("b")).mensagens).toEqual([bot, eu]);
+  });
+
+  it("a mensagem de confirmação (paraEnviar) também vai para o storage sem nome e WhatsApp", () => {
+    const enviando: Mensagem = {
+      id: 2,
+      autor: "bot",
+      hora: "10:02",
+      resposta: { blocos: [{ tipo: "p", texto: t.envioEnviando }], chips: [], acoes: [], paraEnviar: { ids: ["planilha"], respostas: {}, observacoes: "", nome: "Maria", whatsapp: "5561999999999" } },
+    };
+    const json = JSON.stringify(registrarAtual(historicoVazio(), sessao("a", [bot, eu, enviando, { ...bot, id: 3 }])));
+    expect(json).toContain(t.envioEnviando);
+    expect(json).not.toMatch(/Maria|99999|paraEnviar/);
+  });
+
+  it("envio interrompido (página recarregada) volta com o aviso e um botão que recomeça, e não com a pergunta do nome", () => {
+    const pergunta: Mensagem = { id: 2, autor: "bot", hora: "10:02", resposta: { blocos: [{ tipo: "pergunta", texto: t.envioNome }], chips: [], acoes: [] } };
+    const envio = { etapa: "nome" as const, ids: [], respostas: {}, observacoes: "x", nome: "", whatsapp: "" };
+    const s = { ...sessao("a", [bot, eu, pergunta]), conversa: { ...conversaNova(), descricao: "site com curso", envio } };
+    const volta = normalizarHistorico(JSON.parse(JSON.stringify(registrarAtual(historicoVazio(), s)))).atual!;
+    const ultima = volta.mensagens.at(-1)!.resposta!;
+    expect(ultima.blocos).toEqual([{ tipo: "p", texto: t.envioInterrompido }]);
+    expect(processar(ultima.chips[0].entrada, volta.conversa).conversa.envio?.etapa).toBe("nome");
+    expect(processar({ texto: "sim" }, volta.conversa).conversa.envio?.etapa).toBe("nome");
+    const enviando = semDadosPessoais({ ...s, conversa: { ...s.conversa, envio: { ...envio, etapa: "enviando" } } });
+    expect(enviando.mensagens.at(-1)!.resposta!.blocos).toEqual([{ tipo: "p", texto: t.envioIncerto }]);
   });
 });
