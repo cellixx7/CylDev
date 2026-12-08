@@ -1,6 +1,7 @@
 import { prazoACombinar, type Preco, type Servico } from "../../content/servicos";
 import { catalogo as t } from "../../content/textos";
 import { brl } from "../lib/formato";
+import { brlComMoeda } from "../lib/preco-moeda";
 import { mensalidadeDe } from "../lib/orcamento";
 import { formatarPrazo, prazoEmDias } from "../lib/prazo";
 import { linkContato } from "../lib/whatsapp";
@@ -12,12 +13,12 @@ type Props = {
   textoPedir: string;
 };
 
-export function textoPreco(preco: Preco): string {
+export function textoPreco(preco: Preco, formatar: (v: number) => string = brl): string {
   switch (preco.tipo) {
     case "fixo":
-      return brl(preco.valor);
+      return formatar(preco.valor);
     case "aPartirDe":
-      return `a partir de ${brl(preco.valor)}`;
+      return `a partir de ${formatar(preco.valor)}`;
     case "sobConsulta":
       return "sob consulta";
   }
@@ -55,7 +56,7 @@ export function Catalogo({ servicos, origem, textoPedir }: Props) {
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 tab:col-span-full">
               <h3 className="m-0 text-grande">{s.nome}</h3>
               <p className={`m-0 font-mono text-medio font-bold ${precoQuebra ? "whitespace-normal" : "whitespace-nowrap"}`}>
-                {textoPreco(s.preco)}
+                {textoPreco(s.preco, brlComMoeda)}
               </p>
             </div>
             <p className="mt-2 mb-3 tab:col-start-1">{s.resultado}</p>

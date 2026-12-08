@@ -9,6 +9,7 @@ import { totalCurto } from "./BarraCarrinho";
 import { AcoesDoPedido, DadosDoPedido, useEnvioPedido } from "./CheckoutPedido";
 import { IconeFechar } from "../icones";
 import { PorQueEsseValor } from "./PorQueEsseValor";
+import { ReferenciaMoeda } from "./ReferenciaMoeda";
 import { comTransicao } from "../transicao";
 import { useTravaRolagem } from "../useTravaRolagem";
 
@@ -199,6 +200,7 @@ export function PainelCarrinho({ aberto, pedido, respostas, aviso, observacoes, 
                   </p>
                   <p className="m-0 font-mono text-maior leading-none font-bold tracking-[-0.02em] [word-spacing:-0.3em]">{brl(c.total)}</p>
                 </div>
+                <ReferenciaMoeda reais={c.total} />
                 <PorQueEsseValor ids={pedido.itens.map((i) => i.id)} respostas={respostas} carrinho={c} />
                 {temEstimativa && <p className="mt-2 mb-0 text-menor font-semibold">{t.avisoEstimativa}</p>}
                 {c.temSobConsulta && (
