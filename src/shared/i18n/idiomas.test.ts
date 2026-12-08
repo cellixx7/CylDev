@@ -46,4 +46,8 @@ describe("endereços", () => {
     expect(separarIdioma("/termos/")).toEqual({ idioma: "pt", caminho: "/termos/" });
     expect(separarIdioma("/zz/termos/")).toEqual({ idioma: "pt", caminho: "/zz/termos/" });
   });
+  it("barra dupla no endereço não vira link para outro site", () => {
+    expect(separarIdioma("/en//outro.com/")).toEqual({ idioma: "en", caminho: "/outro.com/" });
+    expect(separarIdioma("//outro.com/")).toEqual({ idioma: "pt", caminho: "/outro.com/" });
+  });
 });

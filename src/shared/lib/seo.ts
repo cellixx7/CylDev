@@ -3,7 +3,7 @@
 import { servicosDa, type Servico } from "../../content/servicos";
 import { site } from "../../content/site";
 import { dadosDoIdioma, prefixoDoIdioma, type CodigoIdioma } from "../i18n/idiomas";
-import { rota } from "../i18n/rota";
+import { idiomaAtual, rota } from "../i18n/rota";
 import { comum, negocios as t, paginaDeTexto, type PaginaDeTexto } from "../../content/textos";
 import { brl } from "./formato";
 import { identificacaoPrestador } from "./prestador";
@@ -129,7 +129,7 @@ function rodapeSemJs(): string {
 /** Texto com links `[rótulo](endereço)` em HTML escapado. */
 function htmlDoTexto(texto: string): string {
   return partesDoTexto(texto)
-    .map((p) => (p.href ? `<a href="${escaparHtml(p.href)}">${escaparHtml(p.texto)}</a>` : escaparHtml(p.texto)))
+    .map((p) => (p.href ? `<a href="${escaparHtml(rota(p.href))}">${escaparHtml(p.texto)}</a>` : escaparHtml(p.texto)))
     .join("");
 }
 
@@ -146,6 +146,7 @@ export function noscriptPaginaTexto(pagina: PaginaDeTexto): string {
     `<main id="conteudo" class="mx-auto max-w-leitura px-margem py-16">`,
     `<h1>${e(pagina.titulo)}</h1>`,
     `<p class="text-texto-suave">${e(pagina.atualizado)}</p>`,
+    ...(idiomaAtual === "pt" ? [] : [`<p>${e(paginaDeTexto.avisoIdioma)}</p>`]),
     ...paragrafos(pagina.intro),
     ...pagina.secoes.flatMap((s, i) => [
       `<h2 id="${e(s.id)}">${e(pagina.numerada ? `${i + 1}. ${s.titulo}` : s.titulo)}</h2>`,

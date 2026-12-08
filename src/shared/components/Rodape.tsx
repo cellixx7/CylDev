@@ -43,7 +43,7 @@ export function Rodape({ ponte, contatoHref = "/#contato", children }: Props) {
         <a className={link} href={rota("/acessibilidade/")}>
           {comum.rodape.acessibilidade}
         </a>
-        <a className={link} href={contatoHref}>
+        <a className={link} href={rota(contatoHref)}>
           {comum.rodape.contato}
         </a>
       </nav>

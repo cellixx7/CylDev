@@ -40,7 +40,7 @@ describe("valores das tarefas rápidas nas traduções", () => {
       for (const [tarefa, id] of Object.entries(ids) as [keyof typeof ids, string][]) {
         const esperado = String(valorACobrar(tarefasRapidasLiquidoUsd[tarefa]));
         const texto = linhas.get(id) ?? "";
-        expect(texto, `${idioma} ${id}`).toMatch(new RegExp(`(?<!\d)${esperado}(?!\d)`));
+        expect(texto, `${idioma} ${id}`).toMatch(new RegExp(`(?<!\\d)${esperado}(?!\\d)`));
         expect(texto, `${idioma} ${id}: valor antigo`).not.toMatch(/(?<!\d)(39|29|49)(?!\d)/);
       }
     });

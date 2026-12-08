@@ -60,6 +60,8 @@ export const formulario = {
   porWhatsapp: "WhatsApp",
   porEmail: "E-mail",
   whatsapp: "Seu WhatsApp (com DDD)",
+  /** Só aparece fora do português, onde o número precisa do código do país (ver shared/lib/telefone.ts). */
+  erroSemPais: "Informe o WhatsApp com + e o código do país, por exemplo +55 61 99999-9999.",
   email: "Seu e-mail",
   assunto: "Assunto",
   mensagem: "O que você precisa",

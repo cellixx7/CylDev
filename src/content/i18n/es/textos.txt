@@ -620,7 +620,7 @@ JupVO1 El descuento vale sobre el precio de creación.
 pu-UHr Tu nombre
 xf2XAl ¿Cómo prefieres que te responda?
 DQHi6G Correo electrónico
-ofzvtl Tu WhatsApp (con prefijo)
+ofzvtl Tu WhatsApp (con código de país)
 5FVWOT Tu correo electrónico
 XoIEIk Asunto
 OLwMVZ Lo que necesitas
@@ -897,7 +897,7 @@ fZpTQ3 Observaciones (opcional)
 e3oXqC Fechas, plazos, lo que más te importe. Va junto con el pedido. No escribas contraseñas, datos de salud ni datos de otras personas.
 NTkh6i Tus datos para enviar por el sitio
 qAsVLe Indica tu nombre y WhatsApp y te respondo por allí. Para hablar directamente, usa el botón de WhatsApp, sin rellenar nada.
-D1XcfV WhatsApp (con prefijo)
+D1XcfV WhatsApp (con código de país)
 ulnPro Enviar por el sitio
 qL5RH7 Un momento…
 BwKJl2 No pude enviarlo ahora. Escríbeme por WhatsApp o manda un correo electrónico con el mismo pedido.
@@ -1093,3 +1093,4 @@ cj2RTG Tus archivos se usan solo para tu trabajo
 gN-Dpu ¿No sabes cuál elegir? Cuéntame en una frase qué te molesta y te digo con sinceridad qué haría. Si no es algo que yo haga bien, te aviso y no pagas nada.
 Rw4Myw Pedir una tarea rápida
 hF3OlA Para quien paga desde el exterior, unos {1} o {2}, ya con comisiones de cobro, tipo de cambio e impuestos. Es una estimación: el precio final se entrega por escrito.
+3PlQNW Escribe tu WhatsApp con + y el código del país, por ejemplo +1 212 555 0123.

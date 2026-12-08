@@ -94,9 +94,13 @@ export function enderecoNoIdioma(caminho: string, codigo: CodigoIdioma): string 
   return `${prefixoDoIdioma(codigo)}${caminho}`;
 }
 
-/** Tira o prefixo de idioma de um caminho (/en/termos/ vira /termos/) e diz de qual idioma ele era. */
+/**
+ * Tira o prefixo de idioma de um caminho (/en/termos/ vira /termos/) e diz de qual idioma ele era.
+ * O caminho devolvido começa com uma barra só: "/en//outro.com" viraria "//outro.com", que o navegador lê como outro site.
+ */
 export function separarIdioma(caminho: string): { idioma: CodigoIdioma; caminho: string } {
+  const umaBarra = (c: string) => c.replace(/^\/{2,}/, "/");
   const m = /^\/([a-z]{2})(\/.*)?$/.exec(caminho);
-  if (m && m[1] !== idiomaOriginal && eIdioma(m[1])) return { idioma: m[1], caminho: m[2] ?? "/" };
-  return { idioma: idiomaOriginal, caminho };
+  if (m && m[1] !== idiomaOriginal && eIdioma(m[1])) return { idioma: m[1], caminho: umaBarra(m[2] ?? "/") };
+  return { idioma: idiomaOriginal, caminho: umaBarra(caminho) };
 }

@@ -620,7 +620,7 @@ JupVO1 La remise s'applique sur le prix de création.
 pu-UHr Votre nom
 xf2XAl Comment préférez-vous que je réponde ?
 DQHi6G E-mail
-ofzvtl Votre WhatsApp (avec indicatif)
+ofzvtl Votre WhatsApp (avec l'indicatif du pays)
 5FVWOT Votre e-mail
 XoIEIk Objet
 OLwMVZ Ce dont vous avez besoin
@@ -897,7 +897,7 @@ fZpTQ3 Remarques (facultatif)
 e3oXqC Dates, délais, ce qui compte le plus pour vous. Est joint à la commande. N'écrivez ni mots de passe, ni données de santé, ni données d'autres personnes.
 NTkh6i Vos données pour envoyer par le site
 qAsVLe Indiquez votre nom et votre WhatsApp et je réponds là-bas. Pour parler directement, utilisez le bouton WhatsApp, sans rien remplir.
-D1XcfV WhatsApp (avec indicatif)
+D1XcfV WhatsApp (avec l'indicatif du pays)
 ulnPro Envoyer par le site
 qL5RH7 Un instant…
 BwKJl2 Je n'ai pas pu envoyer maintenant. Écrivez-moi sur WhatsApp ou envoyez un e-mail avec la même commande.
@@ -1093,3 +1093,4 @@ cj2RTG Vos fichiers ne servent qu'à votre travail
 gN-Dpu Vous ne savez pas lequel choisir ? Dites-moi en une phrase ce qui vous gêne et je vous dirai honnêtement ce que je ferais. Si ce n'est pas quelque chose que je fais bien, je vous le dis et vous ne payez rien.
 Rw4Myw Demander une tâche rapide
 hF3OlA Pour ceux qui paient depuis l'étranger, environ {1} ou {2}, frais d'encaissement, taux de change et taxes inclus. C'est une estimation : le prix final est donné par écrit.
+3PlQNW Indiquez votre WhatsApp avec + et l'indicatif du pays, par exemple +1 212 555 0123.

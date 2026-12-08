@@ -621,7 +621,7 @@ pu-UHr Your name
 xf2XAl How do you prefer me to reply?
 szb8VY WhatsApp
 DQHi6G E-mail
-ofzvtl Your WhatsApp (with area code)
+ofzvtl Your WhatsApp (with country code)
 5FVWOT Your e-mail
 XoIEIk Subject
 OLwMVZ What you need
@@ -901,7 +901,7 @@ fZpTQ3 Notes (optional)
 e3oXqC Dates, deadlines, whatever matters most to you. It goes along with the order. Do not write passwords, health data or other people's data.
 NTkh6i Your details to send through the site
 qAsVLe Enter your name and WhatsApp and I reply there. To talk directly, use the WhatsApp button, without filling in anything.
-D1XcfV WhatsApp (with area code)
+D1XcfV WhatsApp (with country code)
 ulnPro Send through the site
 qL5RH7 One moment…
 BwKJl2 I couldn't send it right now. Message me on WhatsApp or send an e-mail with the same order.
@@ -1097,3 +1097,4 @@ cj2RTG Your files are used only for your job
 gN-Dpu Not sure which one to pick? Tell me in one sentence what bothers you and I will honestly say what I would do. If it is not something I can do well, I will say so and you pay nothing.
 Rw4Myw Request a quick task
 hF3OlA For those paying from abroad, about {1} or {2}, already including receiving fees, exchange rate and taxes. It is an estimate: the final price is given in writing.
+3PlQNW Enter your WhatsApp with + and the country code, for example +1 212 555 0123.

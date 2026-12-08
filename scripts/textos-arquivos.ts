@@ -23,7 +23,7 @@ export type Linha = { id: string; texto: string };
 export function lerLista(arquivo: string): Linha[] {
   if (!existsSync(arquivo)) return [];
   return readFileSync(arquivo, "utf8")
-    .split("\n")
+    .split(/\r?\n/) // no Windows o git pode entregar o arquivo com CRLF
     .filter((l) => l.trim() !== "" && !l.startsWith("#"))
     .map((l) => {
       const i = l.indexOf(" ");

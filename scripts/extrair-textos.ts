@@ -23,7 +23,7 @@ const linhas: string[] = [];
 const linhasJuridico: string[] = [];
 let total = 0;
 for (const arquivo of arquivos.sort()) {
-  const rel = relative(raiz, arquivo);
+  const rel = relative(raiz, arquivo).replaceAll("\\", "/");
   const codigo = readFileSync(arquivo, "utf8");
   const itens = await coletar(codigo, arquivo.endsWith(".tsx") ? "tsx" : "ts");
   const novos: string[] = [];

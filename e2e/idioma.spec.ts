@@ -35,12 +35,23 @@ test.describe("Idioma", () => {
     void browser;
   });
 
-  test("links internos de /en/ ficam em /en/", async ({ page }) => {
-    await page.goto("/en/");
-    const fora = await page.$$eval("a[href^='/']", (as) =>
-      as.map((a) => a.getAttribute("href")!).filter((h) => !h.startsWith("/en/") && !h.startsWith("/#") && !/\.(svg|png|txt|xml)$/.test(h)),
-    );
-    expect(fora).toEqual([]);
+  for (const caminho of ["/en/", "/en/como-funciona/", "/en/comunidade/", "/en/termos/", "/en/perguntas/", "/en/privacidade/"]) {
+    test(`links internos de ${caminho} ficam em /en/`, async ({ page }) => {
+      await page.goto(caminho);
+      await expect(page.locator("footer")).toBeVisible();
+      const fora = await page.$$eval("a[href^='/']", (as) => as.map((a) => a.getAttribute("href")!).filter((h) => !h.startsWith("/en/") && !/\.(svg|png|txt|xml)$/.test(h)));
+      expect(fora).toEqual([]);
+    });
+  }
+
+  test("fora do português, o formulário pede o código do país no idioma da página", async ({ page }) => {
+    await page.goto("/en/#contato");
+    const form = page.locator("#contato form");
+    await form.locator("[name=nome]").fill("Ana");
+    await form.locator("input[type=tel]").fill("212 555 0123");
+    await form.locator("textarea").fill("Hello");
+    await form.locator("button[type=submit]").click();
+    await expect(form.getByRole("alert")).toContainText("country code");
   });
 
   test("página de leitura em outro idioma avisa que só vale o português", async ({ page }) => {
