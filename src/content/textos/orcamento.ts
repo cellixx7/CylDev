@@ -2,6 +2,8 @@
 // Faz parte de src/content/textos/ (ver index.ts). Preços nunca são escritos à mão aqui: saem de servicos.ts e orcamento.ts.
 import { COMBO_2, COMBO_3 } from "../orcamento";
 
+const linhaDesconto = (combo: boolean, percentual: number) => (combo ? `Desconto (combo ${percentual}%)` : `Desconto (piloto ${percentual}%)`);
+
 /** Seção #orcamento (Negócios): lista, painel com perguntas e carrinho. Valores saem de servicos.ts, perguntas.ts e orcamento.ts. */
 export const orcamento = {
   titulo: "Monte o seu orçamento",
@@ -208,7 +210,7 @@ export const orcamento = {
       fechamento: "Fechamento",
       somaTabela: "Soma de tabela",
       semDesconto: "Nenhum desconto vale para este pedido agora.",
-      descontoLinha: (combo: boolean, percentual: number) => (combo ? `Desconto (combo ${percentual}%)` : `Desconto (piloto ${percentual}%)`),
+      descontoLinha: linhaDesconto,
       total: "Total estimado",
       totalAPartirDe: "Total estimado (a partir de)",
       comboPorque: (qtd: number, base: string) =>
@@ -249,7 +251,7 @@ export const orcamento = {
     valor: "Valor",
     prazo: "Prazo",
     soma: "Soma de tabela",
-    desconto: (combo: boolean, percentual: number) => (combo ? `Desconto (combo ${percentual}%)` : `Desconto (piloto ${percentual}%)`),
+    desconto: linhaDesconto,
     descontoNota: "Combo e piloto não se somam: vale o maior.",
     prazoCombinaveis: "Prazo dos combináveis, juntos",
     mensalidade: "Mensalidade dos bots",

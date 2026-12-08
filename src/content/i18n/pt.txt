@@ -751,6 +751,8 @@ IywOUH Formulário
 eGrtaP Tem um servidor de Discord ou uma comunidade de jogo?
 Laim8_ Veja a área CylDev
 # src/content/textos/orcamento.ts
+4t1Pvb Desconto (combo {1}%)
+XOjcK1 Desconto (piloto {1}%)
 2BJ0MD Monte o seu orçamento
 bO__mw Escolha o serviço, responda às perguntas e revise o pedido. A estimativa muda na hora. O valor final vai na proposta por escrito.
 boKYy8 Serviços
@@ -883,8 +885,6 @@ yGlhtH Sob consulta: não entra no total. Eu mando uma proposta por escrito.
 wkhvVk Fechamento
 odKa_f Soma de tabela
 ne5hsB Nenhum desconto vale para este pedido agora.
-4t1Pvb Desconto (combo {1}%)
-XOjcK1 Desconto (piloto {1}%)
 qz_qWp Total estimado
 V-FFie Total estimado (a partir de)
 N7dVFD O combo vale porque há {1} serviços combináveis. Ele incide só sobre eles ({2}).

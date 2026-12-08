@@ -1,6 +1,6 @@
 // Textos da seção "Tarefas rápidas" (home de Negócios): quatro serviços pequenos, de valor fechado por escrito antes de pagar.
 // Faz parte de src/content/textos/ (ver index.ts). Nenhum valor em reais aqui: o valor sai da conversa (WhatsApp) e vai por escrito.
-// Nos outros idiomas, a linha `valor` de cada card é traduzida com o valor de partida em dólar (US$ 29, 39 e 49); ver docs/decisoes/idiomas.md.
+// Nos outros idiomas, a linha `valor` de cada card é traduzida com o valor de partida em dólar (US$ 33, 44 e 55); ver docs/decisoes/idiomas.md.
 // Honestidade: sem prazo, métrica ou depoimento inventado.
 
 export const tarefasRapidas = {

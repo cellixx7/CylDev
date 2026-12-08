@@ -12,6 +12,12 @@ export function soDigitos(texto: string): string {
   return texto.replace(/\D/g, "");
 }
 
+/** "5561999999999" vira "(61) 99999-9999"; número de outro país vira "+12125550123". */
+export function formatarTelefone(digitos: string): string {
+  const m = /^55(\d{2})(\d{4,5})(\d{4})$/.exec(digitos);
+  return m ? `(${m[1]}) ${m[2]}-${m[3]}` : `+${digitos}`;
+}
+
 /**
  * Valida e normaliza. Aceita formatação livre (parênteses, espaços, hífen, +55).
  * `digitos` volta sempre com o código do país (55 no Brasil), pronto para o envio.

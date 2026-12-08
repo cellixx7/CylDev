@@ -10,7 +10,7 @@ import { passoDoGuia } from "../guia";
 import { emailjsConfigurado } from "../emailjs";
 import { calcularCarrinho, linkWhatsappCarrinho, type Respostas } from "../orcamento";
 import { linkEmailPedido, linkWhatsappPedido, montarPedido, resumoPrecoItem, totalCurto } from "../pedido";
-import { validarTelefone } from "../telefone";
+import { formatarTelefone, validarTelefone } from "../telefone";
 import { linkContato } from "../whatsapp";
 import { buscarFaq, catalogo, contatos, faqPorTitulo, mensalidadeBase, regrasGerais, servicoDoCatalogo, type Faq, type InfoServico } from "./conhecimento";
 import { limitar, tentaBurlarRegras } from "./guardrails";
@@ -731,11 +731,7 @@ const pedirServico = (conversa: Conversa, turno = 0): Resultado => ({
 
 // Enviar o pedido pela conversa ---------------------------------------------------------------------------------------------------------
 
-const formatarWhatsapp = (digitos: string) => {
-  if (!/^55\d{10,11}$/.test(digitos)) return `+${digitos}`;
-  const d = digitos.slice(2);
-  return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
-};
+
 const chipCancelarEnvio = (): Chip => ({ rotulo: t.envioChips.cancelar, entrada: { cmd: { t: "cancelar" } } });
 const jaEnviando = (conversa: Conversa): Resultado => ({ conversa, resposta: fixa(resp([p(t.envioJaEnviando)], [], [], "digitando")) });
 const pedidoDoEnvio = (e: EnvioPedido) => montarPedido(e.ids, e.respostas, e.observacoes);
@@ -766,7 +762,7 @@ function iniciarEnvio(conversa: Conversa, sob: boolean): Resultado {
 
 function respostaDeConfirmar(e: EnvioPedido): Resposta {
   const pedido = pedidoDoEnvio(e);
-  const blocos: Bloco[] = [p(t.envioConfirma(e.nome, formatarWhatsapp(e.whatsapp)))];
+  const blocos: Bloco[] = [p(t.envioConfirma(e.nome, formatarTelefone(e.whatsapp)))];
   if (pedido.itens.length > 0) blocos.push(lista(pedido.itens.map((i) => t.orcarLinha(i.nome, resumoPrecoItem(i)))));
   if (e.observacoes) blocos.push(p(e.observacoes));
   blocos.push(p(t.envioPrivacidade), p(t.envioAceite));
