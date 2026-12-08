@@ -15,7 +15,7 @@ import { DemoPainel } from "./DemoPainel";
 import { DemoPlanilha } from "./DemoPlanilha";
 import { AvisoNovaAba } from "../../shared/components/AvisoNovaAba";
 
-const rotuloLista = "mb-2 text-menor uppercase tracking-[0.06em] text-texto-suave";
+const rotuloLista = "mb-2 text-menor text-texto-suave";
 const celula = "border border-linha px-2 py-1 text-left";
 const listaPassos = "m-0 list-decimal pl-[1.2em] text-base";
 const precoLinha = "flex justify-between border-b border-linha py-2";
@@ -215,9 +215,9 @@ function Bloco({ e }: { e: Exemplo }) {
       <CopiarLink id={e.id} />
       <div className="grid gap-9 tab:grid-cols-2 tab:items-start">
         <div>
-          <h3 className="mt-0 mb-2 font-texto text-menor uppercase tracking-[0.06em] text-texto-suave first:mt-0">{t.problemaRotulo}</h3>
+          <h3 className="mt-0 mb-2 font-texto text-menor text-texto-suave first:mt-0">{t.problemaRotulo}</h3>
           <p>{e.problema}</p>
-          <h3 className="mt-4 mb-2 font-texto text-menor uppercase tracking-[0.06em] text-texto-suave first:mt-0">{t.colaboraRotulo}</h3>
+          <h3 className="mt-4 mb-2 font-texto text-menor text-texto-suave first:mt-0">{t.colaboraRotulo}</h3>
           <ul className="my-[1em] list-disc pl-[40px]">
             {e.colabora.map((c) => (
               <li key={c}>{c}</li>
@@ -292,7 +292,7 @@ function ComoFunciona() {
           <h2 className="max-w-titulo text-pagina tracking-[-0.01em]">{t.titulo}</h2>
           <p className="text-medio text-texto-suave">{t.intro}</p>
           <nav aria-label={t.indice} className="mt-6">
-            <p className="mb-2 text-menor uppercase tracking-[0.06em] text-texto-suave">{t.indice}</p>
+            <p className="mb-2 text-menor text-texto-suave">{t.indice}</p>
             <ul className="m-0 flex list-none flex-wrap gap-x-3 gap-y-2 p-0">
               {exemplos.map((e) => (
                 <li key={e.id}>

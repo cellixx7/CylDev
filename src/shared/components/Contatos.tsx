@@ -10,7 +10,7 @@ import { AvisoNovaAba } from "./AvisoNovaAba";
 type Props = { origem: string; comFormulario?: boolean };
 
 const t = negocios.contato;
-const nomeCanal = "mb-2 font-texto text-menor uppercase tracking-[0.06em] text-texto-suave";
+const nomeCanal = "mb-2 font-texto text-menor text-texto-suave";
 
 /** WhatsApp, e-mail e formulário com o mesmo peso. */
 export function Contatos({ origem, comFormulario = true }: Props) {
