@@ -99,11 +99,11 @@ function Visual({ passo }: { passo: number }) {
 const estatico = (
   <div className="grid gap-4 sm:grid-cols-2 sm:items-start">
     <div>
-      <p className="mb-2 text-menor uppercase tracking-[0.06em] text-texto-suave">{t.antes}</p>
+      <p className="mb-2 text-menor text-texto-suave">{t.antes}</p>
       <Arquivos />
     </div>
     <div>
-      <p className="mb-2 text-menor uppercase tracking-[0.06em] text-texto-suave">{t.depois}</p>
+      <p className="mb-2 text-menor text-texto-suave">{t.depois}</p>
       <Botao clicado />
       <Relatorio passo={ultimo} legenda={t.tabelaDepois} />
     </div>

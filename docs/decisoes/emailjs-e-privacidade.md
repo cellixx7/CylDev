@@ -42,3 +42,13 @@ Envio do formulário e do pedido pelo EmailJS e a política de privacidade. Seç
 - **Formulário de contato:** ganhou a linha "Uso o seu nome e o seu contato só para responder. A mensagem passa pelo EmailJS." com link para a política.
 - **Rodapé:** além de "Site sem rastreadores.", traz a identificação do prestador e os links Termos, Privacidade, Perguntas, Acessibilidade e Contato.
 - Regras de spam (isca e 3 s) sem mudança.
+
+## Revisão de segurança (08/12/2026)
+
+Auditoria do formulário de contato, do Assistente Cyl e da LGPD. `npm audit` sem vulnerabilidades; a única chamada de rede do site é o `fetch` do EmailJS (o chat roda 100% no navegador). O que mudou:
+
+- **Formulário de contato (`Formulario.tsx`):** o botão só habilita depois dos 3 s, como no carrinho. Antes, quem enviasse em menos de 3 s (preenchimento automático + Enter) caía no descarte silencioso e perdia a mensagem. As regras de spam (isca e 3 s) continuam as mesmas.
+- **`hrefSeguro` (texto das páginas de leitura):** passou a recusar `/\endereco`, que o navegador lê como `//endereco` (outro site).
+- **Cabeçalhos (`netlify.toml`):** `X-Frame-Options: DENY` (o site não pode ser colocado em iframe de terceiros) e `Cross-Origin-Opener-Policy: same-origin`.
+- **Não mudou:** a CSP segue em Report-Only; endurecer exige tirar o `'unsafe-inline'` do script de tema (hash) e fica como pendência.
+- **Para o Marcelo (fora do código):** no painel do EmailJS, restringir as origens permitidas ao domínio do site e ligar o limite de envios; a chave pública do EmailJS é pública por natureza, então esse limite é a defesa real contra abuso.
