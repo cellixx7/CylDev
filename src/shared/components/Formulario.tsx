@@ -81,7 +81,7 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
 
   return (
     <form className="grid gap-4" onSubmit={aoEnviar}>
-      <p className="absolute -left-[9999px]" aria-hidden="true">
+      <p className="absolute -start-[9999px]" aria-hidden="true">
         <label>
           {t.isca} <input name="site_empresa" tabIndex={-1} autoComplete="off" />
         </label>
@@ -149,7 +149,7 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
         </>
       )}
       {resumo && (
-        <div className="border-l-[3px] border-destaque bg-realce px-3 py-2 text-base">
+        <div className="border-s-[3px] border-destaque bg-realce px-3 py-2 text-base">
           <p className="m-0 font-semibold">{t.resumo}</p>
           <p className="m-0 text-texto-suave" aria-live="polite">
             {resumo}
@@ -176,7 +176,7 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
         </a>
       </p>
       {estado === "falhou" && (
-        <div className="border-l-[3px] border-destaque bg-realce p-3" role="alert">
+        <div className="border-s-[3px] border-destaque bg-realce p-3" role="alert">
           <p>{t.falhou}</p>
           <p className="mt-2 flex flex-wrap gap-3">
             <a className={botao} href={linkContato(origem, resumo)} target="_blank" rel="noopener">

@@ -200,7 +200,7 @@ export function VejaMais() {
       <ModalVejaMais aberto={aberto === "depois"} titulo={t.depois.modalTitulo} aoFechar={() => setAberto(null)}>
         <p className="m-0 mb-4 text-texto-suave">{t.depois.modalIntro} <span className={rotuloFicticio}>{comum.dadosFicticios}</span></p>
         <h3 className="m-0 mb-2 text-medio">{t.depois.arrumadoTitulo}</h3>
-        <ul className="m-0 mb-4 list-disc pl-5 text-texto-suave">
+        <ul className="m-0 mb-4 list-disc ps-5 text-texto-suave">
           {t.depois.arrumado.map((item) => (
             <li key={item} className="mb-1">{item}</li>
           ))}

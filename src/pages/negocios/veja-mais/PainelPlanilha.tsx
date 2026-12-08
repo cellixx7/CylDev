@@ -101,13 +101,13 @@ function BarrasHorizontais({ titulo, pontos, total, nome, selecionados, aoAltern
                 onMouseLeave={() => setDica("")}
                 onFocus={() => setDica(texto)}
                 onBlur={() => setDica("")}
-                className={`grid min-h-alvo w-full cursor-pointer grid-cols-[minmax(4.5rem,7rem)_minmax(0,1fr)_auto] items-center gap-3 rounded-pequeno border-0 bg-transparent p-0 text-left text-base text-texto hover:bg-realce ${focoVisivel} ${apagado ? "opacity-50" : ""}`}
+                className={`grid min-h-alvo w-full cursor-pointer grid-cols-[minmax(4.5rem,7rem)_minmax(0,1fr)_auto] items-center gap-3 rounded-pequeno border-0 bg-transparent p-0 text-start text-base text-texto hover:bg-realce ${focoVisivel} ${apagado ? "opacity-50" : ""}`}
               >
-                <span className="truncate pl-1">{nome(p.chave)}</span>
+                <span className="truncate ps-1">{nome(p.chave)}</span>
                 <span className={`block h-[1.1rem] rounded-pequeno bg-realce ${ligado ? "outline-2 outline-offset-1 outline-texto" : ""}`} aria-hidden="true">
                   <span className="block h-full rounded-pequeno bg-serie-1 motion-safe:transition-[width] motion-safe:duration-300" style={{ width: `${(p.valor / maior) * 100}%` }} />
                 </span>
-                <span className="pr-1 text-right font-mono text-menor">{brl(p.valor)}</span>
+                <span className="pe-1 text-end font-mono text-menor">{brl(p.valor)}</span>
               </button>
             </li>
           );
@@ -252,7 +252,7 @@ function TabelaVendas({ vendas }: { vendas: Venda[] }) {
                 const ativa = ordem.coluna === col;
                 const numerica = col === "qtd" || col === "valorTotal";
                 return (
-                  <th key={col} scope="col" aria-sort={ativa ? (ordem.decrescente ? "descending" : "ascending") : "none"} className={`border-b border-linha p-0 ${numerica ? "text-right" : "text-left"}`}>
+                  <th key={col} scope="col" aria-sort={ativa ? (ordem.decrescente ? "descending" : "ascending") : "none"} className={`border-b border-linha p-0 ${numerica ? "text-end" : "text-start"}`}>
                     <button
                       type="button"
                       aria-label={c.ordenarPor(c.colunas[col])}
@@ -276,8 +276,8 @@ function TabelaVendas({ vendas }: { vendas: Venda[] }) {
                 <td className="border-b border-linha px-2 py-2 font-mono whitespace-nowrap">{formatarDia(v.data)}</td>
                 <td className="border-b border-linha px-2 py-2">{v.cliente}</td>
                 <td className="border-b border-linha px-2 py-2">{v.produto}</td>
-                <td className="border-b border-linha px-2 py-2 text-right font-mono">{v.qtd}</td>
-                <td className="border-b border-linha px-2 py-2 text-right font-mono whitespace-nowrap">{brl(v.valorTotal)}</td>
+                <td className="border-b border-linha px-2 py-2 text-end font-mono">{v.qtd}</td>
+                <td className="border-b border-linha px-2 py-2 text-end font-mono whitespace-nowrap">{brl(v.valorTotal)}</td>
                 <td className="border-b border-linha px-2 py-2">{v.pagamento}</td>
                 <td className="border-b border-linha px-2 py-2 font-semibold">{vejaMais.painel.filtros.situacoes[v.situacao]}</td>
               </tr>
@@ -397,7 +397,7 @@ export default function PainelPlanilha({ vendas }: { vendas: Venda[] }) {
       </details>
 
       <div className="mb-4 flex flex-wrap items-center gap-2" aria-label={f.ativos}>
-        <p className="m-0 mr-2 font-mono text-menor text-texto-suave" data-testid="painel-contador">{f.contador(filtradas.length, vendas.length)}</p>
+        <p className="m-0 me-2 font-mono text-menor text-texto-suave" data-testid="painel-contador">{f.contador(filtradas.length, vendas.length)}</p>
         {ativos.map(({ d, v }) => (
           <button
             key={`${d}:${v}`}
@@ -406,7 +406,7 @@ export default function PainelPlanilha({ vendas }: { vendas: Venda[] }) {
             onClick={() => alterna(d, v)}
             className={`${chip} border-destaque bg-realce text-texto hover:bg-superficie`}
           >
-            {rotuloDimensao[d]}: {nomeDoFiltro(d, v)} <span aria-hidden="true" className="ml-2">×</span>
+            {rotuloDimensao[d]}: {nomeDoFiltro(d, v)} <span aria-hidden="true" className="ms-2">×</span>
           </button>
         ))}
         {temFiltro(filtros) && (

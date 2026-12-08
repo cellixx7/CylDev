@@ -77,7 +77,7 @@ function PerguntaCampo({
           const custo = custoDaOpcao(p, o.id);
           return (
             <div key={o.id} className="relative">
-              <label className={`${opcaoBase} ${o.ajuda ? "pr-12" : ""}`}>
+              <label className={`${opcaoBase} ${o.ajuda ? "pe-12" : ""}`}>
                 <input
                   className={escondido}
                   type={multipla ? "checkbox" : "radio"}
@@ -96,13 +96,13 @@ function PerguntaCampo({
                   {o.rotulo}
                 </span>
                 {custo && (
-                  <span className="shrink-0 pl-2 font-mono text-menor whitespace-nowrap text-texto-suave">
+                  <span className="shrink-0 ps-2 font-mono text-menor whitespace-nowrap text-texto-suave">
                     {custo}
                   </span>
                 )}
               </label>
               {o.ajuda && (
-                <span className="absolute top-0 right-0">
+                <span className="absolute top-0 end-0">
                   <Dica texto={o.ajuda} rotulo={t.ajudaRotulo(o.rotulo)} />
                 </span>
               )}
@@ -200,7 +200,7 @@ export function ConfiguradorServico({
         {visiveis.map(({ pergunta: p, nivel }) => (
           <div
             key={p.id}
-            className={`${nivel > 0 ? "ml-2 border-l-[3px] border-linha pl-3 md:ml-4 md:pl-4" : ""} ${novas.has(p.id) ? "pergunta-nova" : ""}`}
+            className={`${nivel > 0 ? "ms-2 border-s-[3px] border-linha ps-3 md:ms-4 md:ps-4" : ""} ${novas.has(p.id) ? "pergunta-nova" : ""}`}
           >
             <PerguntaCampo
               servicoId={modelo.id}

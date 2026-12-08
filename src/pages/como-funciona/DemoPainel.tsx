@@ -35,7 +35,7 @@ function TabelaVendas({ filtro, animar }: { filtro: FiltroDemo; animar?: string 
           <tr key={`${p.nome}-${animar}`} style={atraso(i * passoLinha)}>
             <td className={`${celula}${acende}`}>{p.nome}</td>
             {t.meses.map((m) => (
-              <td key={m.id} className={`${celula} text-right font-mono${destaque(m.id)}${acende}`}>
+              <td key={m.id} className={`${celula} text-end font-mono${destaque(m.id)}${acende}`}>
                 {p.vendas[m.id]}
               </td>
             ))}
@@ -44,7 +44,7 @@ function TabelaVendas({ filtro, animar }: { filtro: FiltroDemo; animar?: string 
         <tr className="font-bold" key={`total-${animar}`} style={atraso(t.produtos.length * passoLinha)}>
           <td className={`${celula}${acende}`}>{t.tabela.total}</td>
           {t.meses.map((m) => (
-            <td key={m.id} className={`${celula} text-right font-mono${destaque(m.id)}${acende}`}>
+            <td key={m.id} className={`${celula} text-end font-mono${destaque(m.id)}${acende}`}>
               {t.produtos.reduce((s, p) => s + p.vendas[m.id], 0)}
             </td>
           ))}
@@ -116,7 +116,7 @@ function Painel({ passo, mesPadrao, aoFiltrar }: { passo: number; mesPadrao?: Fi
                   style={{ transform: `scaleX(${v.valor / r.maximo})`, ...atraso(i * passoLinha) }}
                 />
               </span>
-              <span className="text-right font-mono font-bold">{v.valor}</span>
+              <span className="text-end font-mono font-bold">{v.valor}</span>
             </li>
           );
         })}

@@ -28,7 +28,7 @@ function Cabecalho({ comArquivo }: { comArquivo: boolean }) {
       <tr>
         {comArquivo && <th className={`${celula} bg-realce`}>{t.cabecalho.arquivo}</th>}
         <th className={`${celula} bg-realce`}>{t.cabecalho.item}</th>
-        <th className={`${celula} bg-realce text-right`}>{t.cabecalho.valor}</th>
+        <th className={`${celula} bg-realce text-end`}>{t.cabecalho.valor}</th>
         <th className={`${celula} bg-realce`}>{t.cabecalho.situacao}</th>
       </tr>
     </thead>
@@ -40,13 +40,13 @@ function Arquivos() {
     <div className="grid gap-3">
       {t.arquivos.map((a) => (
         <table key={a.id} className="w-full table-fixed border-collapse text-menor" aria-label={t.tabelaArquivo(a.nome)}>
-          <caption className="mb-1 text-left font-mono text-menor text-texto-suave">{a.nome}</caption>
+          <caption className="mb-1 text-start font-mono text-menor text-texto-suave">{a.nome}</caption>
           <Cabecalho comArquivo={false} />
           <tbody>
             {a.linhas.map((l) => (
               <tr key={l.item + l.valor}>
                 <td className={celula}>{l.item}</td>
-                <td className={`${celula} text-right font-mono`}>{l.valor}</td>
+                <td className={`${celula} text-end font-mono`}>{l.valor}</td>
                 <td className={celula}>{t.situacao[l.situacao]}</td>
               </tr>
             ))}
@@ -69,7 +69,7 @@ function Relatorio({ passo, legenda }: { passo: number; legenda: string }) {
               <span className="demo-entra block">{l.arquivo.replace("vendas-", "")}</span>
             </td>
             <td className={celula}>{l.item}</td>
-            <td className={`${celula} text-right font-mono`}>{l.valor}</td>
+            <td className={`${celula} text-end font-mono`}>{l.valor}</td>
             <td className={celula}>{t.situacao[l.situacao]}</td>
           </tr>
         ))}

@@ -97,7 +97,7 @@ describe("card: botões e ícone de carrinho", () => {
   });
 
   it("o título reserva espaço para o ícone", () => {
-    expect(card("painel", false)).toMatch(/<h3[^>]*class="[^"]*pr-11/);
+    expect(card("painel", false)).toMatch(/<h3[^>]*class="[^"]*pe-11/);
   });
 
   it("a dica não traz número de desconto e só menciona o combo para quem entra nele", () => {

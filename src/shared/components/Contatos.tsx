@@ -19,7 +19,7 @@ export function Contatos({ origem, comFormulario = true }: Props) {
       <div>
         <h3 className={rotuloPequeno}>{t.whatsapp}</h3>
         <a className={botao} href={linkContato(origem)} target="_blank" rel="noopener">
-          {formatarTelefone(site.whatsapp)}
+          <bdi dir="ltr">{formatarTelefone(site.whatsapp)}</bdi>
           <AvisoNovaAba />
         </a>
       </div>

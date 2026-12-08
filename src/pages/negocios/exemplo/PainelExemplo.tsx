@@ -73,7 +73,7 @@ function GraficoPizza({ itens, destaque, intro }: { itens: Item[]; destaque: str
   const apaga = (nome: string) => (destaque && nome !== destaque ? "opacity-30" : "");
   const resumo = `${painel.categoriasTitulo}: ${fatias.map((f) => `${f.nome} ${f.rotulo}`).join(", ")}`;
   return (
-    <svg className="mx-auto block w-full max-w-[19rem] pc:max-w-[min(19rem,36svh)]" viewBox={`0 0 ${L} ${A}`} role="img" aria-label={resumo}>
+    <svg className="mx-auto block w-full max-w-[19rem] overflow-visible pc:max-w-[min(19rem,36svh)]" viewBox={`0 0 ${L} ${A}`} role="img" aria-label={resumo}>
       {fatias.map((f) => (
         <circle
           key={f.nome}
@@ -269,7 +269,7 @@ export function PainelExemplo({ nivel }: { nivel: 2 | 3 }) {
   const chave = (tipo: Foco["tipo"]) => `${visto}-${filtradoPor(tipo) ?? "todos"}`;
   const etiqueta = (tipo: Foco["tipo"]) => {
     const nome = filtradoPor(tipo);
-    return nome ? <span className="ml-1.5 text-destaque">· {txt.so(nome)}</span> : null;
+    return nome ? <span className="ms-1.5 text-destaque">· {txt.so(nome)}</span> : null;
   };
 
   const maiorMes = maior(visao.meses).nome;
@@ -290,7 +290,7 @@ export function PainelExemplo({ nivel }: { nivel: 2 | 3 }) {
             {painel.selo}
           </span>
           <Titulo className="m-0 font-titulo text-medio font-bold">{painel.titulo}</Titulo>
-          <span className="ml-auto font-mono text-menor text-texto-suave">{painel.periodo}</span>
+          <span className="ms-auto font-mono text-menor text-texto-suave">{painel.periodo}</span>
         </div>
         <p className="mt-1.5 mb-0 max-w-none text-base leading-[1.45] text-texto-suave">{painel.descricao}</p>
       </figcaption>
@@ -308,7 +308,7 @@ export function PainelExemplo({ nivel }: { nivel: 2 | 3 }) {
                 <dd className={`m-0 font-mono text-grande leading-[1.2] font-bold whitespace-nowrap tabular-nums xl:text-medio ${segue ? "text-destaque" : ""}`}>
                   {segue ? <span key={foco.nome}>R$ {fmt(visao.total)} mil</span> : <ValorAnimado key={String(visto)} valor={i.valor} variacao={i.variacao} atrasoMs={350 + idx * 100} />}
                 </dd>
-                <dd className="m-0 font-mono text-menor text-texto-suave">{segue ? txt.doAno(pct) : i.variacao}</dd>
+                <dd className="m-0 font-mono text-menor text-texto-suave">{segue ? txt.doAno(pct) : <bdi dir="ltr">{i.variacao}</bdi>}</dd>
               </div>
             </div>
           );
@@ -362,7 +362,7 @@ export function PainelExemplo({ nivel }: { nivel: 2 | 3 }) {
         <ol className="m-0 mt-1 grid list-none grid-cols-[repeat(12,1fr)] gap-[3px] p-0 sm:gap-1.5" aria-hidden="true">
           {painel.meses.map((m) => (
             <li className={`text-center font-mono text-menor ${foco?.tipo === "mes" && m.nome === foco.nome ? "font-bold text-texto" : "text-texto-suave"}`} key={m.nome}>
-              <span className="sm:hidden">{m.nome[0]}</span>
+              <span className="sm:hidden">{/^(\d+|.)/u.exec(m.nome)?.[0]}</span>
               <span className="hidden sm:inline">{m.nome}</span>
             </li>
           ))}
@@ -398,7 +398,7 @@ export function PainelExemplo({ nivel }: { nivel: 2 | 3 }) {
                       style={{ width: `${(v / maxRegiao) * 100}%`, ...atraso(base(i, 0.08, 1.5, 0.1)) }}
                     />
                   </span>
-                  <span className="text-right font-mono font-bold">{fmt(v)}</span>
+                  <span className="text-end font-mono font-bold">{fmt(v)}</span>
                 </li>
               );
             })}

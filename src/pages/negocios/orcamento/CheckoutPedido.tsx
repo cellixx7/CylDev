@@ -103,7 +103,7 @@ export function DadosDoPedido({ pedido, estado, aoEnviar, envioAtivo = emailjsCo
       </h3>
       <p className="mb-3 text-base text-texto-suave">{t.dadosNota}</p>
       <form id={ID_FORM_PEDIDO} className="grid gap-3" onSubmit={aoEnviar}>
-        <p className="absolute -left-[9999px]" aria-hidden="true">
+        <p className="absolute -start-[9999px]" aria-hidden="true">
           <label>
             {tf.isca} <input name="site_empresa" tabIndex={-1} autoComplete="off" />
           </label>
@@ -139,7 +139,7 @@ export function DadosDoPedido({ pedido, estado, aoEnviar, envioAtivo = emailjsCo
           </p>
         )}
         {estado === "falhou" && (
-          <div className="border-l-[3px] border-destaque bg-realce p-3" role="alert">
+          <div className="border-s-[3px] border-destaque bg-realce p-3" role="alert">
             <p className="mb-2">{t.falhou}</p>
             <p className="m-0 flex flex-wrap gap-3">
               <a className={botao} href={linkWhatsappPedido(pedido, origem) ?? "#"} target="_blank" rel="noopener">

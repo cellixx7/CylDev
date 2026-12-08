@@ -90,7 +90,7 @@ function Automacao() {
               {i + 1}
             </span>
             {p}
-            <span className="ml-auto">{check}</span>
+            <span className="ms-auto">{check}</span>
           </li>
         ))}
       </ol>
@@ -106,7 +106,7 @@ function Landing() {
         <span className="h-1.5 w-1.5 rounded-full bg-linha" />
         <span className="h-1.5 w-1.5 rounded-full bg-linha" />
         <span className="h-1.5 w-1.5 rounded-full bg-linha" />
-        <span className="ml-1 truncate font-mono text-menor text-texto-suave">{d.endereco}</span>
+        <span className="ms-1 truncate font-mono text-menor text-texto-suave">{d.endereco}</span>
       </div>
       <div className="grid gap-1.5 p-2.5">
         <span className="text-base leading-tight font-bold">{d.titulo}</span>
@@ -166,7 +166,7 @@ function Sistema() {
           <li key={c.nome} className="contents">
             <span className={`${caixa} flex items-baseline justify-between gap-2 !py-1.5 text-menor`}>
               <span className="font-semibold">{c.nome}</span>
-              <span className="text-right text-menor text-texto-suave">{c.detalhe}</span>
+              <span className="text-end text-menor text-texto-suave">{c.detalhe}</span>
             </span>
             {i < d.camadas.length - 1 && (
               <span className="flex justify-center text-texto-suave" aria-hidden="true">

@@ -28,10 +28,12 @@ export function Carrossel({ children, as: Lista = "ul", rotulo, gradeMd }: Props
   const ler = useCallback(() => {
     const el = faixa.current;
     if (!el || el.children.length < 2) return;
-    const passo = (el.children[1] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft;
-    if (passo <= 0) return;
-    const fim = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
-    setAtual(fim ? el.children.length - 1 : Math.round(el.scrollLeft / passo));
+    // Da direita para a esquerda (árabe, urdu) as duas medidas são negativas: vale a distância.
+    const passo = Math.abs((el.children[1] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft);
+    if (passo === 0) return;
+    const andou = Math.abs(el.scrollLeft);
+    const fim = andou + el.clientWidth >= el.scrollWidth - 2;
+    setAtual(fim ? el.children.length - 1 : Math.round(andou / passo));
   }, []);
 
   useEffect(() => {
@@ -60,7 +62,7 @@ export function Carrossel({ children, as: Lista = "ul", rotulo, gradeMd }: Props
       </Lista>
       <div className="mt-3 flex items-center justify-between md:hidden">
         <button type="button" className={setaBase} onClick={() => ir(atual - 1)} disabled={atual <= 0} aria-label={t.anterior}>
-          <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M10 3L5 8l5 5" />
           </svg>
         </button>
@@ -68,7 +70,7 @@ export function Carrossel({ children, as: Lista = "ul", rotulo, gradeMd }: Props
           {t.posicao(atual + 1, total)}
         </p>
         <button type="button" className={setaBase} onClick={() => ir(atual + 1)} disabled={atual >= total - 1} aria-label={t.proximo}>
-          <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M6 3l5 5-5 5" />
           </svg>
         </button>

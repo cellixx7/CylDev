@@ -58,7 +58,7 @@ export function DestaqueSobre({ texto, dica, aoAbrir }: Props) {
         {inicio}
         <span className="whitespace-nowrap">
           {fim}
-          <IconeMais className="ml-1 inline-block size-[0.8em] align-[-0.05em] text-destaque" />
+          <IconeMais className="ms-1 inline-block size-[0.8em] align-[-0.05em] text-destaque" />
         </span>
       </span>
       <span
@@ -67,7 +67,7 @@ export function DestaqueSobre({ texto, dica, aoAbrir }: Props) {
         role="tooltip"
         hidden={!aberta}
         style={estiloBalao}
-        className="pointer-events-none fixed z-50 rounded-pequeno border border-linha bg-superficie px-3 py-2 text-left text-base leading-snug font-normal text-texto"
+        className="pointer-events-none fixed z-50 rounded-pequeno border border-linha bg-superficie px-3 py-2 text-start text-base leading-snug font-normal text-texto"
       >
         {dica}
       </span>

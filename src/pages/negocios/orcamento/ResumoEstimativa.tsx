@@ -97,15 +97,15 @@ export function ResumoEstimativa({ nome, calculo: c, respostas, progresso, estad
         {c.horas !== null && (
           <>
             <dt className="font-semibold">{e.horas}</dt>
-            <dd className="m-0 text-right font-mono">{horasTexto(c.horas)}</dd>
+            <dd className="m-0 text-end font-mono">{horasTexto(c.horas)}</dd>
           </>
         )}
         <dt className="font-semibold">{e.prazo}</dt>
-        <dd className="m-0 text-right font-mono">{c.prazo}</dd>
+        <dd className="m-0 text-end font-mono">{c.prazo}</dd>
         {c.mensalidade !== null && (
           <>
             <dt className="font-semibold">{e.mensalidade}</dt>
-            <dd className="m-0 text-right font-mono">{e.valorMensalidade(brl(c.mensalidade))}</dd>
+            <dd className="m-0 text-end font-mono">{e.valorMensalidade(brl(c.mensalidade))}</dd>
           </>
         )}
       </dl>
@@ -146,13 +146,13 @@ export function PrecoRodape({ c, progresso }: { c: CalculoServico; progresso: Pr
     <>
       {prefixo && <span className="text-texto-suave">{prefixo} </span>}
       {comPiloto && (
-        <s className="mr-2 font-mono text-texto-suave">
+        <s className="me-2 inline-block font-mono text-texto-suave">
           <span className="sr-only">{e.tabela}</span>
           {brl(c.preco)}
         </s>
       )}
-      <span className="font-mono font-bold">{brl(final)}</span>
-      {comPiloto && <span className="ml-2 text-menor text-texto-suave">{e.pilotoCurto(comPiloto.percentual)}</span>}
+      <span className="inline-block font-mono font-bold">{brl(final)}</span>
+      {comPiloto && <span className="ms-2 text-menor text-texto-suave">{e.pilotoCurto(comPiloto.percentual)}</span>}
     </>
   );
 }

@@ -41,13 +41,14 @@ export function GradePlanilha({ linhas, nome, cabecalho = false, maxLinhas, altu
 
   return (
     <div
+      dir="ltr" // os dados da planilha são em português, em qualquer idioma da página
       className={`overflow-auto rounded-pequeno border border-linha bg-superficie ${previa ? "" : altura}`}
       {...(previa ? {} : { tabIndex: 0, role: "region", "aria-label": t.grade.regiao(nome) })}
     >
       <table className="w-max min-w-full border-collapse font-mono text-menor" aria-label={nome}>
         <thead>
           <tr>
-            <th scope="col" className="sticky top-0 left-0 z-20 border border-linha bg-realce px-2 py-1">
+            <th scope="col" className="sticky top-0 start-0 z-20 border border-linha bg-realce px-2 py-1">
               <span className="sr-only">Linha</span>
             </th>
             {Array.from({ length: colunas }, (_, i) => (
@@ -63,7 +64,7 @@ export function GradePlanilha({ linhas, nome, cabecalho = false, maxLinhas, altu
             const titulo = cabecalho && r === 0;
             return (
               <tr key={r} className={fiado ? "bg-fiado text-fiado-texto" : ""} {...(fiado ? { "data-fiado": "1" } : {})}>
-                <th scope="row" className="sticky left-0 z-10 border border-linha bg-realce px-2 py-1 text-right font-normal text-texto-suave">
+                <th scope="row" className="sticky start-0 z-10 border border-linha bg-realce px-2 py-1 text-end font-normal text-texto-suave">
                   {r + 1}
                 </th>
                 {Array.from({ length: colunas }, (_, c) => (

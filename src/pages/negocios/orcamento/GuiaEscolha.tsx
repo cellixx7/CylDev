@@ -8,7 +8,7 @@ import { escolher, passoDoGuia, voltar } from "../../../shared/lib/guia";
 import { rota } from "../../../shared/i18n/rota";
 
 const foco = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-foco";
-const opcaoClasse = `flex min-h-alvo w-full cursor-pointer items-center rounded-pequeno border border-texto bg-transparent px-4 py-3 text-left font-[inherit] text-base text-texto hover:bg-realce active:bg-realce ${foco}`;
+const opcaoClasse = `flex min-h-alvo w-full cursor-pointer items-center rounded-pequeno border border-texto bg-transparent px-4 py-3 text-start font-[inherit] text-base text-texto hover:bg-realce active:bg-realce ${foco}`;
 const textoClasse = `min-h-alvo cursor-pointer border-0 bg-transparent px-1 font-[inherit] text-base font-semibold text-destaque underline underline-offset-4 ${foco}`;
 
 type Props = {
@@ -88,7 +88,7 @@ export function GuiaEscolha({ aoVerDetalhes, aoFazerOrcamento }: Props) {
         {guia.botao}
       </button>
 
-      <section id={idPainel} hidden={!aberto} aria-label={guia.titulo} className="mt-3 max-w-leitura border-l-[3px] border-destaque bg-realce px-4 py-4">
+      <section id={idPainel} hidden={!aberto} aria-label={guia.titulo} className="mt-3 max-w-leitura border-s-[3px] border-destaque bg-realce px-4 py-4">
         {aberto && (
           <>
             <p className="m-0 text-base text-texto-suave">{passo.pergunta ? guia.intro : guia.titulo}</p>

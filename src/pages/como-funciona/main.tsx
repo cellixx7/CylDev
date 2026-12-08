@@ -16,8 +16,8 @@ import { DemoPlanilha } from "./DemoPlanilha";
 import { AvisoNovaAba } from "../../shared/components/AvisoNovaAba";
 import { rota } from "../../shared/i18n/rota";
 
-const celula = "border border-linha px-2 py-1 text-left";
-const listaPassos = "m-0 list-decimal pl-[1.2em] text-base";
+const celula = "border border-linha px-2 py-1 text-start";
+const listaPassos = "m-0 list-decimal ps-[1.2em] text-base";
 const precoLinha = "flex justify-between border-b border-linha py-2";
 const botaoFalso = "mb-2 inline-block rounded-pequeno bg-destaque px-4 py-2 font-semibold text-destaque-texto";
 
@@ -218,7 +218,7 @@ function Bloco({ e }: { e: Exemplo }) {
           <h3 className="mt-0 mb-2 font-texto text-menor text-texto-suave first:mt-0">{t.problemaRotulo}</h3>
           <p>{e.problema}</p>
           <h3 className="mt-4 mb-2 font-texto text-menor text-texto-suave first:mt-0">{t.colaboraRotulo}</h3>
-          <ul className="my-[1em] list-disc pl-[40px]">
+          <ul className="my-[1em] list-disc ps-[40px]">
             {e.colabora.map((c) => (
               <li key={c}>{c}</li>
             ))}

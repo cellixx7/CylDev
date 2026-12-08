@@ -80,7 +80,7 @@ export function ModalSobre({ aberto, telas, destino, aoFechar, aoFalar }: Props)
                   </p>
                 ))}
                 {s.itens && (
-                  <ul className="m-0 list-disc pl-5 text-texto-suave">
+                  <ul className="m-0 list-disc ps-5 text-texto-suave">
                     {s.itens.map((item) => (
                       <li key={item} className="mb-1">
                         {item}

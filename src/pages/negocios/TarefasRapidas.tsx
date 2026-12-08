@@ -12,9 +12,9 @@ export function TarefasRapidas() {
         {t.itens.map((o) => (
           <li key={o.id} className="rounded-padrao border border-linha bg-superficie p-5">
             <h3 className="mt-0">{o.nome}</h3>
-            <p className="m-0 font-mono text-menor text-texto-suave">{o.valor}</p>
+            <p className="mt-0 mb-3 font-mono text-menor text-texto-suave">{o.valor}</p>
             <p>{o.texto}</p>
-            <ul className="m-0 list-disc pl-5 text-texto-suave">
+            <ul className="m-0 list-disc ps-5 text-texto-suave">
               {o.pontos.map((p) => (
                 <li key={p}>{p}</li>
               ))}
@@ -22,7 +22,7 @@ export function TarefasRapidas() {
           </li>
         ))}
       </ul>
-      <p className="max-w-leitura text-texto-suave">{t.nota}</p>
+      <p className="mt-6 max-w-leitura text-texto-suave">{t.nota}</p>
       <p>
         <a className={botaoCheio} href={linkContato("negocios-tarefas-rapidas")} target="_blank" rel="noopener">
           {t.botao}

@@ -6,7 +6,7 @@ import { estadoInicialDemo, reduzirPassos, type AcaoDemo, type EstadoDemo } from
 // Moldura comum das demonstrações de Como funciona: controles, relógio, texto de cada passo, lista de passos,
 // pausa automática e versão sem movimento. Cada demonstração só entrega o desenho (`visual` e `estatico`).
 
-export const celulaDemo = "border border-linha px-1.5 py-1.5 text-left align-top [overflow-wrap:anywhere] sm:px-2";
+export const celulaDemo = "border border-linha px-1.5 py-1.5 text-start align-top [overflow-wrap:anywhere] sm:px-2";
 const botao =
   "min-h-alvo min-w-alvo cursor-pointer rounded-pequeno border border-texto bg-transparent px-4 font-semibold text-texto hover:bg-realce active:bg-realce aria-disabled:cursor-default aria-disabled:opacity-50";
 const botaoPrincipal =

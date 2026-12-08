@@ -22,7 +22,7 @@ export function AbaDetalhes({ modelo }: { modelo: ServicoOrcamento }) {
       <p className="m-0 max-w-leitura">{modelo.resumo}</p>
 
       <h3 className={titulo}>{t.voceRecebe}</h3>
-      <ul className="m-0 list-disc pl-5">
+      <ul className="m-0 list-disc ps-5">
         {modelo.inclui.map((item) => (
           <li key={item}>{item}</li>
         ))}

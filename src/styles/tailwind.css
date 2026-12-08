@@ -188,6 +188,11 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Árabe e urdu: as coordenadas do SVG não espelham, então text-anchor continua contando da esquerda. */
+  [dir="rtl"] svg {
+    direction: ltr;
+  }
+
   /* Toque: sem espera de 300 ms nem zoom por toque duplo nos controles. */
   a,
   button,

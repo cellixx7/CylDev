@@ -50,7 +50,7 @@ export function CardServico({ servicoId, noCarrinho, aoVerDetalhes, aoFazerOrcam
     >
       <BotaoCarrinho nome={s.nome} dentro={noCarrinho} combinavel={combinavel} aoAlternar={() => aoAlternarCarrinho(s.id)} />
       {/* pr-11: o ícone de carrinho ocupa o canto, o título nunca fica por baixo dele. */}
-      <h3 id={titulo} className="m-0 pr-11 text-grande leading-tight">
+      <h3 id={titulo} className="m-0 pe-11 text-grande leading-tight">
         {s.nome}
       </h3>
       <p className="mt-2 mb-4 text-texto-suave">{t.linhas[s.id]}</p>

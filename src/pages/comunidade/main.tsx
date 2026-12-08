@@ -61,7 +61,7 @@ function Comunidade() {
         <section id="bots" aria-labelledby="bots-titulo">
           <h2 id="bots-titulo">{t.bots.titulo}</h2>
           {desconto && (
-            <p className="mt-2 mb-6 inline-block border-l-[3px] border-destaque bg-realce px-3 py-2 font-semibold">
+            <p className="mt-2 mb-6 inline-block border-s-[3px] border-destaque bg-realce px-3 py-2 font-semibold">
               {piloto(desconto.restam, desconto.percentual, desconto.percentual === 10)}
               <span className="block text-base font-normal">{pilotoNota}</span>
             </p>

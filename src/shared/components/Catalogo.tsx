@@ -63,7 +63,7 @@ export function Catalogo({ servicos, origem, textoPedir }: Props) {
             <dl className="mb-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-base text-texto-suave tab:col-start-2 tab:row-[2/span_2] tab:mt-2">
               <dt className="font-semibold text-texto">{t.inclui}</dt>
               <dd className="m-0">
-                <ul className="m-0 list-disc pl-[1.1em]">
+                <ul className="m-0 list-disc ps-[1.1em]">
                   {s.inclui.map((i) => (
                     <li key={i}>{i}</li>
                   ))}

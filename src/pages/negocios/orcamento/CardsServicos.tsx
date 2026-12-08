@@ -33,7 +33,7 @@ export function CardsServicos({ ids, aoVerDetalhes, aoFazerOrcamento, aoAlternar
         {t.comboTexto}{" "}
         <button
           type="button"
-          className="inline min-h-alvo cursor-pointer border-0 bg-transparent p-0 font-[inherit] font-semibold text-destaque underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-foco"
+          className="inline min-h-alvo cursor-pointer border-0 bg-transparent p-0 text-start font-[inherit] font-semibold text-destaque underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-foco"
           onClick={aoMontarCombo}
         >
           {t.comboBotao}
