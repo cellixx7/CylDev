@@ -1,13 +1,18 @@
 [build]
   command = "npm run build"
   publish = "dist"
-  # Economia de créditos: só a produção (branch main) é construída. Código de saída 0 = a Netlify pula o build.
-  # Deploy preview (PR) e branch deploy (develop, commit_*) ficam de fora; o GitHub Actions já testa tudo.
+  # Economia de créditos: só a produção (branch main) e a develop (preview para conferir antes da main) são construídas.
+  # Código de saída 0 = a Netlify pula o build. Deploy preview (PR) e as outras branches ficam de fora; o GitHub Actions já testa tudo.
   # Ver docs/decisoes/fluxo-de-branches.md.
-  ignore = '[ "$CONTEXT" != "production" ]'
+  ignore = '[ "$CONTEXT" != "production" ] && [ "$BRANCH" != "develop" ]'
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Preview da develop: mostra também os idiomas que ainda não estão em src/shared/i18n/ativos.json (só aqui; a produção usa ativos.json).
+# Lista de códigos com src/content/i18n/<código>/textos.txt e meta.json; tire um daqui para escondê-lo no preview.
+[context.develop.environment]
+  IDIOMA_TESTE = "hi,ar,bn,ru,ur"
 
 [[headers]]
   for = "/assets/*"
