@@ -1,11 +1,15 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { assistente as t } from "../../../content/textos/assistente";
-import { focoVisivel } from "../../../shared/estilos";
+import { AvisoNovaAba } from "../../../shared/components/AvisoNovaAba";
+import { Protecao } from "../../../shared/components/Protecao";
+import { botao as estiloBotao, focoVisivel } from "../../../shared/estilos";
 import { CHAVE_CONVITE_FECHADO } from "../../../shared/lib/assistente/eventos";
+import { linkContato } from "../../../shared/lib/whatsapp";
 
 // Só este arquivo (o botão) vai no JavaScript da home. O painel do chat, o motor e a base de conhecimento ficam em outro
 // pedaço, baixado na primeira vez que a pessoa abre o assistente.
-const PainelAssistente = lazy(() => import("./PainelAssistente").then((m) => ({ default: m.PainelAssistente })));
+// Função, e não constante: o lazy guarda a falha para sempre, então cada nova tentativa precisa de um novo.
+const carregarPainel = () => lazy(() => import("./PainelAssistente").then((m) => ({ default: m.PainelAssistente })));
 
 function conviteJaFechado(): boolean {
   try {
@@ -39,6 +43,8 @@ function IconeChat() {
 export function BotaoAssistente() {
   const [aberto, setAberto] = useState(false);
   const [carregou, setCarregou] = useState(false);
+  const [{ PainelAssistente, tentativa }, setPainel] = useState(() => ({ PainelAssistente: carregarPainel(), tentativa: 0 }));
+  const [naoAbriu, setNaoAbriu] = useState(false);
   const botao = useRef<HTMLButtonElement>(null);
   const jaAbriu = useRef(false);
 
@@ -84,21 +90,38 @@ export function BotaoAssistente() {
     setConvite(false);
   };
 
+  const aoFalhar = () => {
+    setPainel((p) => ({ PainelAssistente: carregarPainel(), tentativa: p.tentativa + 1 }));
+    setCarregou(false);
+    setAberto(false);
+    setNaoAbriu(true);
+  };
+
   const abrir = () => {
+    setNaoAbriu(false);
     setCarregou(true);
     setAberto(true);
   };
 
   return (
     <>
-      {!aberto && convite && (
+      {naoAbriu && (
+        <div role="alert" className="fixed right-4 bottom-[calc(var(--altura-barra,0px)+4.75rem)] z-40 grid max-w-[min(20rem,calc(100vw-2rem))] gap-2 rounded-pequeno border border-linha bg-fundo p-3 text-base text-texto shadow-lg sm:right-5">
+          <p className="m-0">{t.naoAbriu}</p>
+          <a className={`${estiloBotao} justify-self-start`} href={linkContato("negocios-assistente")} target="_blank" rel="noopener">
+            WhatsApp
+            <AvisoNovaAba />
+          </a>
+        </div>
+      )}
+      {!aberto && convite && !naoAbriu && (
         <div
           data-testid="convite-assistente"
           onMouseEnter={() => setPausado(true)}
           onMouseLeave={() => setPausado(false)}
           onFocus={() => setPausado(true)}
           onBlur={() => setPausado(false)}
-          className="fixed right-4 bottom-19 z-40 flex max-w-[min(18rem,calc(100vw-2rem))] items-start gap-2 rounded-pequeno border border-linha bg-texto py-2 pr-2 pl-3 text-menor font-semibold text-fundo shadow-lg sm:right-5"
+          className="fixed right-4 bottom-[calc(var(--altura-barra,0px)+4.75rem)] z-40 flex max-w-[min(18rem,calc(100vw-2rem))] items-start gap-2 rounded-pequeno border border-linha bg-texto py-2 pr-2 pl-3 text-menor font-semibold text-fundo shadow-lg sm:right-5"
         >
           <button type="button" onClick={abrir} className={`cursor-pointer border-0 bg-transparent p-0 py-1 text-left text-menor font-semibold text-fundo ${focoVisivel}`}>
             {t.convite}
@@ -125,7 +148,7 @@ export function BotaoAssistente() {
           aria-label={t.botaoAbrir}
           onClick={abrir}
           // Aquece o pedaço do chat quando a pessoa chega perto, para abrir sem espera.
-          onPointerEnter={() => void import("./PainelAssistente")}
+          onPointerEnter={() => void import("./PainelAssistente").catch(() => {})}
           className={`botao-assistente group fixed right-4 bottom-5 z-40 inline-flex size-12 cursor-pointer items-center justify-center rounded-full border border-linha bg-fundo p-0 text-texto shadow-lg hover:bg-realce sm:right-5 ${focoVisivel}`}
         >
           <IconeChat />
@@ -138,9 +161,11 @@ export function BotaoAssistente() {
         </button>
       )}
       {carregou && (
-        <Suspense fallback={null}>
-          <PainelAssistente aberto={aberto} aoFechar={() => setAberto(false)} />
-        </Suspense>
+        <Protecao key={tentativa} aoFalhar={aoFalhar}>
+          <Suspense fallback={null}>
+            <PainelAssistente aberto={aberto} aoFechar={() => setAberto(false)} />
+          </Suspense>
+        </Protecao>
       )}
     </>
   );

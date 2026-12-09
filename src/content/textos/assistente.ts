@@ -65,6 +65,8 @@ export const assistente = {
   voce: "Você",
   assistente: "Assistente Cyl",
   maximoCaracteres: 400,
+  /** O arquivo do chat não carregou (rede, ou versão nova do site com a página aberta). */
+  naoAbriu: "O assistente não abriu. Tente de novo, recarregue a página ou fale comigo:",
   conversaLog: "Conversa com o Assistente Cyl",
   digitando: "Assistente Cyl respondendo",
   pular: "Mostrar a resposta toda",
@@ -245,6 +247,8 @@ export const assistente = {
   envioOk: "Pedido enviado! Nada foi cobrado e nada está fechado: o Marcelo costuma responder em até 2 horas, sem garantia, e confirma os detalhes por WhatsApp antes da proposta por escrito.",
   envioOkPergunta: "Posso ajudar em mais alguma coisa?",
   envioFalhou: "Não consegui enviar por aqui agora, e o seu pedido não foi perdido. Os botões abaixo levam o mesmo pedido pelo WhatsApp ou pelo e-mail.",
+  envioSemResposta:
+    "Não recebi a confirmação do envio, e o pedido pode ter chegado ou não. Dá para confirmar de novo aqui ou levar o mesmo pedido pelo WhatsApp ou pelo e-mail.",
   envioInterrompido: "O envio não foi concluído nesta conversa, e o nome e o WhatsApp não ficaram guardados. Se quiser enviar o pedido, é só começar de novo.",
   envioIncerto:
     "O pedido estava sendo enviado quando esta conversa foi interrompida, e não dá para saber se ele chegou. Se o Marcelo não responder, envie de novo ou chame no WhatsApp.",

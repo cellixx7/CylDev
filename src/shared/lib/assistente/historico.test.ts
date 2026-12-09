@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { assistente as t } from "../../../content/textos/assistente";
 import { conversaNova, processar } from "./motor";
 import {
@@ -7,6 +7,7 @@ import {
   historicoVazio,
   normalizarHistorico,
   registrarAtual,
+  salvarHistorico,
   semDadosPessoais,
   TEXTO_DADO_PESSOAL,
   type Mensagem,
@@ -18,6 +19,55 @@ const eu: Mensagem = { id: 1, autor: "eu", hora: "10:01", texto: "quanto custa?"
 const sessao = (id: string, mensagens: Mensagem[] = [bot, eu]): Sessao => ({ id, iniciadaEm: 1, atualizadaEm: 2, conversa: conversaNova(), mensagens });
 
 describe("histórico do chat", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("mensagem com formato estragado descarta a sessão, em vez de quebrar a tela", () => {
+    for (const blocos of [[null], [{ tipo: "lista" }], [{ tipo: "p", texto: { a: 1 } }]]) {
+      const ruim = { ...sessao("a"), mensagens: [eu, { ...bot, resposta: { blocos, chips: [], acoes: [] } }] };
+      expect(normalizarHistorico({ v: 1, atual: ruim, anteriores: [] }).atual, JSON.stringify(blocos)).toBeNull();
+    }
+  });
+
+  it("conversa com campos de outro formato ou serviço que saiu do site volta ao valor inicial", () => {
+    for (const conversa of [
+      { orc: { servicoId: "planilha" } },
+      { orc: 7, falados: null, fila: 3, feitos: null, guia: 1, turno: "x" },
+      { orc: { servicoId: "sumiu", respostas: {}, concluidas: [], pilha: [] }, ultimoServico: "sumiu", falados: ["sumiu"] },
+      { envio: { etapa: "confirmar" } },
+    ]) {
+      const h = normalizarHistorico({ v: 1, atual: { ...sessao("a"), conversa }, anteriores: [] });
+      expect(h.atual?.conversa, JSON.stringify(conversa)).toEqual(conversaNova());
+      expect(() => processar({ texto: "sim" }, h.atual!.conversa)).not.toThrow();
+    }
+  });
+
+  it("orçamento em andamento volta inteiro", () => {
+    let c = processar({ texto: "quero fazer o orçamento de uma planilha" }, conversaNova());
+    c = processar(c.resposta.chips[0].entrada, c.conversa);
+    c = processar({ texto: "o senhor pode explicar?" }, c.conversa);
+    expect(c.conversa.orc).not.toBeNull();
+    const salvo = JSON.parse(JSON.stringify({ v: 1, atual: { ...sessao("a"), conversa: c.conversa }, anteriores: [] }));
+    expect(normalizarHistorico(salvo).atual?.conversa).toEqual(c.conversa);
+  });
+
+  it("armazenamento cheio: saem as conversas mais antigas e a de agora é guardada", () => {
+    let guardado = "";
+    vi.stubGlobal("localStorage", {
+      setItem: (_: string, v: string) => {
+        if (v.length > 4000) throw new Error("cheio");
+        guardado = v;
+      },
+      removeItem: () => {},
+      getItem: () => null,
+    });
+    let h = historicoVazio();
+    for (let i = 0; i < 20; i++) h = arquivarAtual(registrarAtual(h, sessao(`s${i}`)));
+    salvarHistorico(registrarAtual(h, sessao("agora")));
+    const lido = normalizarHistorico(JSON.parse(guardado));
+    expect(lido.atual?.id).toBe("agora");
+    expect(lido.anteriores[0].id).toBe("s19");
+  });
+
   it("conversa só com as boas-vindas não é guardada", () => {
     expect(registrarAtual(historicoVazio(), sessao("a", [bot])).atual).toBeNull();
     expect(registrarAtual(historicoVazio(), sessao("a")).atual?.id).toBe("a");
@@ -95,5 +145,8 @@ describe("histórico do chat", () => {
     expect(processar({ texto: "sim" }, volta.conversa).conversa.envio?.etapa).toBe("nome");
     const enviando = semDadosPessoais({ ...s, conversa: { ...s.conversa, envio: { ...envio, etapa: "enviando" } } });
     expect(enviando.mensagens.at(-1)!.resposta!.blocos).toEqual([{ tipo: "p", texto: t.envioIncerto }]);
+    // Recarregar no Firefox: a chamada cai antes de a página sair.
+    const caiu = semDadosPessoais({ ...s, conversa: { ...s.conversa, envio: { ...envio, etapa: "confirmar", duvida: true } } });
+    expect(caiu.mensagens.at(-1)!.resposta!.blocos).toEqual([{ tipo: "p", texto: t.envioIncerto }]);
   });
 });

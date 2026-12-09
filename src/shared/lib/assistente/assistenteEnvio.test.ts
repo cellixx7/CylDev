@@ -152,6 +152,17 @@ describe("enviar o pedido pelo chat", () => {
     expect(seguir(falhou, { cmd: { t: "confirmar" } }).resposta.paraEnviar).toBeDefined();
   });
 
+  it("sem resposta: não garante que falhou, deixa repetir e marca a repetição", () => {
+    const confirmado = seguir(ate(), { cmd: { t: "enviar" } }, "Ana", "61988887777", { cmd: { t: "confirmar" } });
+    expect(confirmado.resposta.paraEnviar?.reenvio).toBeUndefined();
+    const duvida = seguir(confirmado, { cmd: { t: "envio", ok: false, incerto: true } });
+    expect(duvida.texto).toContain(t.envioSemResposta);
+    const denovo = seguir(duvida, { cmd: { t: "confirmar" } });
+    expect(denovo.resposta.paraEnviar?.reenvio).toBe(true);
+    // Uma falha certa depois não apaga a dúvida da primeira.
+    expect(seguir(denovo, { cmd: { t: "envio", ok: false } }, { cmd: { t: "confirmar" } }).resposta.paraEnviar?.reenvio).toBe(true);
+  });
+
   it("cancelar no meio não envia nada e mantém o orçamento", () => {
     const r = seguir(ate(), { cmd: { t: "enviar" } }, "Ana", "cancelar");
     expect(r.conversa.envio).toBeNull();

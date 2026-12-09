@@ -28,7 +28,7 @@ import {
 } from "../../../shared/lib/assistente/historico";
 import { atrasoMs, horaCurta, passoDigitacao, recortarBlocos, tamanhoDosBlocos } from "../../../shared/lib/assistente/ritmo";
 import { dadosEmailPedido, montarPedido } from "../../../shared/lib/pedido";
-import { enviarContato, pareceSpam, TEMPO_MINIMO_MS } from "../../../shared/lib/emailjs";
+import { avisarAoSair, EnvioIncerto, enviarContato, pareceSpam, TEMPO_MINIMO_MS } from "../../../shared/lib/emailjs";
 import { montarHash } from "../../../shared/lib/hashServico";
 import { IconeFechar } from "../icones";
 import { ConversasAnteriores } from "./ConversasAnteriores";
@@ -246,19 +246,26 @@ export function PainelAssistente({ aberto, aoFechar }: Props) {
   /** Envia o pedido confirmado pelo mesmo caminho do carrinho (EmailJS) e conta o resultado ao motor. As regras de spam são as de emailjs.ts. */
   const disparar = async (d: DadosParaEnviar) => {
     let ok = true;
+    let incerto = false;
+    const sessao = sessaoId.current;
+    const pararDeAvisar = avisarAoSair();
     try {
       // Como no carrinho: o envio só sai depois dos 3 s mínimos de emailjs.ts (quem escreve nome e telefone passa disso de longe;
       // se não passou, espera em vez de descartar um pedido de verdade).
       const falta = TEMPO_MINIMO_MS + 150 - (Date.now() - abertoEm.current);
       if (falta > 0) await new Promise((r) => window.setTimeout(r, falta));
-      if (!pareceSpam("", abertoEm.current)) {
-        await enviarContato(dadosEmailPedido(montarPedido(d.ids, d.respostas, d.observacoes), { nome: d.nome, whatsapp: d.whatsapp }, t.origemWhatsapp));
-      }
-    } catch {
+      // Aqui não há isca nem robô: se a regra barrar, o pedido não saiu, e a conversa não pode dizer que saiu.
+      if (pareceSpam("", abertoEm.current)) throw new Error("Cedo demais.");
+      const dados = dadosEmailPedido(montarPedido(d.ids, d.respostas, d.observacoes), { nome: d.nome, whatsapp: d.whatsapp }, t.origemWhatsapp);
+      await enviarContato({ ...dados, reenvio: d.reenvio });
+    } catch (e) {
       ok = false;
+      incerto = e instanceof EnvioIncerto;
+    } finally {
+      pararDeAvisar();
     }
-    // A pessoa pode ter começado uma conversa nova enquanto o envio terminava: nesse caso não há o que contar.
-    if (conversaRef.current.envio?.etapa === "enviando") registrar(processar({ cmd: { t: "envio", ok } }, conversaRef.current));
+    // A pessoa pode ter começado uma conversa nova enquanto o envio terminava, e até outro pedido: o resultado só vale na conversa que enviou.
+    if (sessao === sessaoId.current && conversaRef.current.envio?.etapa === "enviando") registrar(processar({ cmd: { t: "envio", ok, incerto } }, conversaRef.current));
   };
 
   const aoEnviar = (e: FormEvent) => {

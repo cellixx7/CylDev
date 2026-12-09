@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { exemploPlanilha } from "../../../content/exemploPlanilha";
 import { comum, vejaMais as t } from "../../../content/textos";
 import { Carrossel } from "../../../shared/components/Carrossel";
+import { Protecao } from "../../../shared/components/Protecao";
 import { Secao } from "../../../shared/components/Secao";
 import { botao, focoVisivel, rotuloFicticio } from "../../../shared/estilos";
 import { brl, formatarMes } from "../../../shared/lib/formato";
@@ -211,9 +212,11 @@ export function VejaMais() {
       <ModalVejaMais aberto={aberto === "painel"} titulo={t.painelCard.modalTitulo} aoFechar={() => setAberto(null)} largo>
         <p className="m-0 mb-4"><span className={rotuloFicticio}>{comum.dadosFicticios}</span></p>
         {dados ? (
-          <Suspense fallback={<p className="m-0 text-texto-suave">{t.carregando}</p>}>
-            <PainelPlanilha vendas={dados.vendas} />
-          </Suspense>
+          <Protecao reserva={<p className="m-0 text-texto-suave" role="status">{t.falhou}</p>}>
+            <Suspense fallback={<p className="m-0 text-texto-suave">{t.carregando}</p>}>
+              <PainelPlanilha vendas={dados.vendas} />
+            </Suspense>
+          </Protecao>
         ) : (
           <p className="m-0 text-texto-suave" role="status">{avisoEstado}</p>
         )}

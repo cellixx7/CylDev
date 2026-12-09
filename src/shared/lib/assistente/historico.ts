@@ -1,5 +1,7 @@
 import { assistente as t } from "../../../content/textos/assistente";
+import { servicoDoCatalogo } from "./conhecimento";
 import { conversaNova, type Conversa, type Entrada, type Resposta } from "./motor";
+import { iniciarOrcamento, type EstadoOrcamento } from "./orcamentoConversa";
 
 // Memória do chat no navegador (localStorage, só neste aparelho; daqui nada vai para a rede). Guarda a conversa em andamento
 // (volta igual depois de recarregar ou de fechar só o painel) e as conversas anteriores, que só somem quando a pessoa
@@ -36,21 +38,60 @@ export const historicoVazio = (): Historico => ({ v: 1, atual: null, anteriores:
 
 const ehObjeto = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
 
+const ehTextos = (x: unknown): x is string[] => Array.isArray(x) && x.every((i) => typeof i === "string");
+const ehEntrada = (x: unknown): x is Entrada => ehObjeto(x) && (typeof x.texto === "string" || (ehObjeto(x.cmd) && typeof x.cmd.t === "string"));
+
+function respostaValida(r: unknown): r is Resposta {
+  if (!ehObjeto(r) || !Array.isArray(r.blocos) || !Array.isArray(r.chips) || !Array.isArray(r.acoes)) return false;
+  return (
+    r.blocos.every((b) => ehObjeto(b) && (b.tipo === "lista" ? ehTextos(b.itens) : typeof b.texto === "string")) &&
+    r.chips.every((c) => ehObjeto(c) && typeof c.rotulo === "string" && ehEntrada(c.entrada)) &&
+    r.acoes.every((a) => ehObjeto(a) && typeof a.rotulo === "string" && (a.tipo === "link" ? typeof a.href === "string" : typeof a.servicoId === "string"))
+  );
+}
+
+function orcamentoValido(o: unknown): EstadoOrcamento | null {
+  if (!ehObjeto(o) || typeof o.servicoId !== "string" || !iniciarOrcamento(o.servicoId) || !servicoDoCatalogo(o.servicoId)) return null;
+  const passo = (x: unknown) => ehObjeto(x) && ehObjeto(x.respostas) && ehTextos(x.concluidas);
+  return passo(o) && Array.isArray(o.pilha) && o.pilha.every(passo) ? (o as unknown as EstadoOrcamento) : null;
+}
+
+/** A conversa guardada, campo a campo: o que tem outro formato, ou fala de um serviço que saiu do site, volta ao valor inicial. */
+function conversaValida(c: Record<string, unknown>): Conversa {
+  const nova = conversaNova();
+  const servicos = (x: unknown) => (ehTextos(x) ? x.filter((id) => servicoDoCatalogo(id)) : []);
+  const orc = orcamentoValido(c.orc);
+  return {
+    ...nova,
+    orc,
+    guia: ehTextos(c.guia) ? c.guia : null,
+    ultimoServico: servicos([c.ultimoServico])[0] ?? null,
+    tratamento: c.tratamento === "o senhor" || c.tratamento === "a senhora" ? c.tratamento : null,
+    turno: Number.isSafeInteger(c.turno) && (c.turno as number) >= 0 ? (c.turno as number) : 0,
+    ultimoTopico: typeof c.ultimoTopico === "string" ? c.ultimoTopico : null,
+    proposta: ehEntrada(c.proposta) ? c.proposta : null,
+    ultimaIntencao: typeof c.ultimaIntencao === "string" ? (c.ultimaIntencao as Conversa["ultimaIntencao"]) : null,
+    aguarda: c.aguarda === "servico" ? "servico" : null,
+    falados: servicos(c.falados),
+    fila: orc ? servicos(c.fila) : [],
+    feitos: orc && ehObjeto(c.feitos) ? Object.fromEntries(Object.entries(c.feitos).filter(([id, r]) => servicoDoCatalogo(id) && ehObjeto(r))) as Conversa["feitos"] : {},
+    descricao: typeof c.descricao === "string" ? c.descricao : "",
+    // O envio em andamento nunca é guardado (traz nome e WhatsApp): fica o null da conversa nova.
+  };
+}
+
 function mensagemValida(m: unknown): m is Mensagem {
   if (!ehObjeto(m)) return false;
   if (typeof m.id !== "number" || (m.autor !== "eu" && m.autor !== "bot") || typeof m.hora !== "string") return false;
   if (m.texto !== undefined && typeof m.texto !== "string") return false;
-  if (m.resposta !== undefined) {
-    if (!ehObjeto(m.resposta) || !Array.isArray(m.resposta.blocos) || !Array.isArray(m.resposta.chips) || !Array.isArray(m.resposta.acoes)) return false;
-  }
+  if (m.resposta !== undefined && !respostaValida(m.resposta)) return false;
   return m.texto !== undefined || m.resposta !== undefined;
 }
 
 function sessaoValida(s: unknown): Sessao | null {
   if (!ehObjeto(s) || typeof s.id !== "string" || typeof s.iniciadaEm !== "number" || typeof s.atualizadaEm !== "number") return null;
-  if (!ehObjeto(s.conversa) || !Array.isArray(s.mensagens) || !s.mensagens.every(mensagemValida)) return null;
-  // Campos novos da conversa que a versão gravada não conhecia ficam com o valor inicial.
-  return { ...(s as unknown as Sessao), conversa: { ...conversaNova(), ...(s.conversa as Partial<Conversa>) } };
+  if (!ehObjeto(s.conversa) || !Array.isArray(s.mensagens) || s.mensagens.length === 0 || !s.mensagens.every(mensagemValida)) return null;
+  return { ...(s as unknown as Sessao), conversa: conversaValida(s.conversa) };
 }
 
 /** Aceita o que veio do storage (qualquer coisa) e devolve um histórico válido; o que estiver estragado é descartado. */
@@ -71,7 +112,8 @@ export function semDadosPessoais(sessao: Sessao): Sessao {
   const entrada: Entrada = { cmd: { t: "enviar", sob: envio.ids.length === 0 } };
   const ultima = mensagens.at(-1);
   if (ultima?.autor === "bot") {
-    const texto = envio.etapa === "enviando" ? t.envioIncerto : t.envioInterrompido;
+    // `duvida`: o Firefox derruba a chamada ao recarregar, antes de a página sair, e o envio já volta como "sem resposta".
+    const texto = envio.etapa === "enviando" || envio.duvida ? t.envioIncerto : t.envioInterrompido;
     mensagens[mensagens.length - 1] = {
       id: ultima.id,
       autor: "bot",
@@ -127,6 +169,7 @@ export function salvarHistorico(h: Historico): void {
     }
     localStorage.setItem(CHAVE_HISTORICO, JSON.stringify(h));
   } catch {
-    // Storage bloqueado ou cheio: o chat segue funcionando só na memória da aba.
+    // Cheio: saem as conversas mais antigas, para a de agora continuar sendo guardada. Bloqueado: o chat segue só na memória da aba.
+    if (h.anteriores.length > 0) salvarHistorico({ ...h, anteriores: h.anteriores.slice(0, Math.floor(h.anteriores.length / 2)) });
   }
 }

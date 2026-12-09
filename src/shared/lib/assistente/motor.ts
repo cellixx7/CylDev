@@ -11,7 +11,7 @@ import { emailjsConfigurado } from "../emailjs";
 import { calcularCarrinho, linkWhatsappCarrinho, type Respostas } from "../orcamento";
 import { linkEmailPedido, linkWhatsappPedido, montarPedido, resumoPrecoItem, totalCurto } from "../pedido";
 import { formatarTelefone, validarTelefone } from "../telefone";
-import { linkContato } from "../whatsapp";
+import { linkContato, mailtoLink } from "../whatsapp";
 import { buscarFaq, catalogo, contatos, faqPorTitulo, mensalidadeBase, regrasGerais, servicoDoCatalogo, type Faq, type InfoServico } from "./conhecimento";
 import { limitar, tentaBurlarRegras } from "./guardrails";
 import { casamentosDe, conceitosPontuados, intencaoDe, PREFIXO_TOPICO, semTrecho, servicosCitados, tratamentoDe } from "./intencao";
@@ -63,7 +63,7 @@ export type Cmd =
   | { t: "enviar"; sob?: boolean }
   | { t: "confirmar" }
   | { t: "corrigir" }
-  | { t: "envio"; ok: boolean };
+  | { t: "envio"; ok: boolean; incerto?: boolean };
 
 export type Entrada = { texto: string } | { cmd: Cmd };
 
@@ -88,7 +88,7 @@ export type Resposta = {
   paraEnviar?: DadosParaEnviar;
 };
 
-export type DadosParaEnviar = { ids: string[]; respostas: Record<string, Respostas>; observacoes: string; nome: string; whatsapp: string };
+export type DadosParaEnviar = { ids: string[]; respostas: Record<string, Respostas>; observacoes: string; nome: string; whatsapp: string; reenvio?: boolean };
 
 /** Pedido sendo enviado pela conversa: nome, WhatsApp, conferência e envio. */
 export type EnvioPedido = {
@@ -98,6 +98,8 @@ export type EnvioPedido = {
   observacoes: string;
   nome: string;
   whatsapp: string;
+  /** Uma tentativa ficou sem resposta: a próxima avisa que pode ser repetida. */
+  duvida?: boolean;
 };
 
 export type Conversa = {
@@ -804,7 +806,7 @@ function textoNoEnvio(texto: string, conversa: Conversa): Resultado | null {
   return { conversa, resposta: respostaDeConfirmar(e) };
 }
 
-function respostaDoEnvio(ok: boolean, conversa: Conversa): Resultado {
+function respostaDoEnvio(ok: boolean, incerto: boolean, conversa: Conversa): Resultado {
   const e = conversa.envio;
   if (!e || e.etapa !== "enviando") return jaEnviando(conversa);
   if (ok) {
@@ -818,13 +820,13 @@ function respostaDoEnvio(ok: boolean, conversa: Conversa): Resultado {
     {
       tipo: "link",
       rotulo: t.acoes.email,
-      href: linkEmailPedido(pedido, t.origemWhatsapp) ?? `mailto:${site.email}?subject=${encodeURIComponent("Pedido pelo site")}&body=${encodeURIComponent(e.observacoes)}`,
+      href: linkEmailPedido(pedido, t.origemWhatsapp) ?? mailtoLink(site.email, "Pedido pelo site", [e.observacoes]),
     },
   ];
-  const volta: EnvioPedido = { ...e, etapa: "confirmar" };
+  const volta: EnvioPedido = { ...e, etapa: "confirmar", duvida: e.duvida || incerto };
   return {
     conversa: { ...conversa, envio: volta },
-    resposta: fixa(resp([p(t.envioFalhou)], [{ rotulo: t.envioChips.confirmar, entrada: { cmd: { t: "confirmar" } } }, chipCancelarEnvio()], acoes, "digitando")),
+    resposta: fixa(resp([p(incerto ? t.envioSemResposta : t.envioFalhou)], [{ rotulo: t.envioChips.confirmar, entrada: { cmd: { t: "confirmar" } } }, chipCancelarEnvio()], acoes, "digitando")),
   };
 }
 
@@ -905,11 +907,11 @@ function executar(cmd: Cmd, conversa: Conversa): Resultado {
       const e = conversa.envio;
       if (!e || e.etapa === "enviando") return jaEnviando(conversa);
       if (e.etapa !== "confirmar") return textoNoEnvio("", conversa) ?? { conversa, resposta: boasVindas() };
-      const dados: DadosParaEnviar = { ids: e.ids, respostas: e.respostas, observacoes: e.observacoes, nome: e.nome, whatsapp: e.whatsapp };
+      const dados: DadosParaEnviar = { ids: e.ids, respostas: e.respostas, observacoes: e.observacoes, nome: e.nome, whatsapp: e.whatsapp, ...(e.duvida ? { reenvio: true } : {}) };
       return { conversa: { ...conversa, envio: { ...e, etapa: "enviando" } }, resposta: { ...fixa(resp([p(t.envioEnviando)], [], [], "montando")), paraEnviar: dados } };
     }
     case "envio":
-      return respostaDoEnvio(cmd.ok, conversa);
+      return respostaDoEnvio(cmd.ok, !!cmd.incerto, conversa);
     case "cancelar":
       if (conversa.envio?.etapa === "enviando") return jaEnviando(conversa);
       if (conversa.envio && !conversa.orc) {

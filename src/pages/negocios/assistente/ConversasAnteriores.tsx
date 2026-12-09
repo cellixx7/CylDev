@@ -49,7 +49,7 @@ export function ConversasAnteriores({ sessoes, aoVoltar }: Props) {
         </button>
         {sessao && <span className="px-3 text-menor text-texto-suave">{quando(sessao.iniciadaEm)}</span>}
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">
+      <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">
         {sessao ? (
           <Leitura sessao={sessao} />
         ) : sessoes.length === 0 ? (
