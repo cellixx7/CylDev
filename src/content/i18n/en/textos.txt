@@ -183,7 +183,6 @@ etx0Sp Close the guide
 NePr0K Where to start
 1i16FZ See details
 kS6p8G Get a quote
-z9ILhK I don't know which service to choose and I'd like to talk.
 cR7lLE It's only a suggestion. You can see the price and deadline in the details and in each service's estimate.
 eT9Fa1 What do you want to solve?
 L1YnL5 Take care of my business numbers
@@ -892,7 +891,6 @@ oWTHjV Deadline for combinable services, together
 IHcARE Bots' monthly fee
 V2m_3Z On request, outside the total: 
 0TZ6oS Estimate, confirmed in our conversation.
-pWV6rY Price estimated by the site. The final price goes in the written proposal.
 fZpTQ3 Notes (optional)
 e3oXqC Dates, deadlines, whatever matters most to you. It goes along with the order. Do not write passwords, health data or other people's data.
 NTkh6i Your details to send through the site
@@ -908,7 +906,6 @@ x68CHY and to the
 6hAmqm The order is not yet a contract: the final price goes in the written proposal.
 jxeQd3 About withdrawing, see the
 s5HpGJ 7-day withdrawal
-yH8kSA Order sent with the notice of agreement to the Terms of service (version of {1}) and the Privacy policy (version of {2}).
 PzbnZH Back to the site
 GF86jb On this page
 p0D1uD Back to top
@@ -1046,7 +1043,6 @@ AZzput A spreadsheet or finished report.
 -GKFTE Base quote on the site
 qa0v7B Conversation and written proposal
 py7F8E 50% down payment
-ic-s4f I want something like the example "{1}"{2}.
 j8dVLw Service
 hUZsm0 Row
 j7K7Gs Day

@@ -2,7 +2,7 @@ import { site } from "../../content/site";
 import { emailjsConfigurado } from "../lib/emailjs";
 import { comum, negocios } from "../../content/textos";
 import { formatarTelefone } from "../lib/telefone";
-import { linkContato } from "../lib/whatsapp";
+import { linkContato, linkEmailContato } from "../lib/whatsapp";
 import { botao, rotuloPequeno } from "../estilos";
 import { Formulario } from "./Formulario";
 import { AvisoNovaAba } from "./AvisoNovaAba";
@@ -14,7 +14,6 @@ const t = negocios.contato;
 
 /** WhatsApp, e-mail e formulário com o mesmo peso. */
 export function Contatos({ origem, comFormulario = true }: Props) {
-  const assunto = encodeURIComponent(`Contato pelo site (origem: ${origem})`);
   return (
     <div className="mt-6 grid gap-6 md:grid-cols-2 md:gap-x-9">
       <div>
@@ -26,7 +25,7 @@ export function Contatos({ origem, comFormulario = true }: Props) {
       </div>
       <div>
         <h3 className={rotuloPequeno}>{t.email}</h3>
-        <a className={botao} href={`mailto:${site.email}?subject=${assunto}`}>
+        <a className={botao} href={linkEmailContato(origem)}>
           {site.email}
         </a>
       </div>

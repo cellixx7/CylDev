@@ -14,6 +14,7 @@ import { botao, botaoCheio } from "../../shared/estilos";
 import { brlComMoeda } from "../../shared/lib/preco-moeda";
 import { descontoPilotoAtual } from "../../shared/lib/orcamento";
 import { linkContato } from "../../shared/lib/whatsapp";
+import { mensagemServico } from "../../shared/lib/mensagens?original";
 import { AvisoNovaAba } from "../../shared/components/AvisoNovaAba";
 
 const desconto = descontoPilotoAtual();
@@ -70,6 +71,7 @@ function Comunidade() {
             servicos={servicosDa("comunidade")}
             origem="comunidade"
             textoPedir={t.bots.pedir}
+            mensagem={mensagemServico}
           />
           <p className="mt-6 text-texto-suave">
             {t.bots.mensalidade(

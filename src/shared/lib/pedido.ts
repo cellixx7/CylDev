@@ -16,7 +16,7 @@ import {
   type OpcoesCarrinho,
   type Respostas,
 } from "./orcamento";
-import { mensagemComOrigem, whatsappLink } from "./whatsapp";
+import { mensagemComOrigem, origemComIdioma, whatsappLink } from "./whatsapp";
 
 // Pedido estruturado ---------------------------------------------------------------------
 // Uma só estrutura alimenta a tela de revisão, o WhatsApp e o e-mail, para os três nunca divergirem.
@@ -205,7 +205,7 @@ export function linkEmailPedido(p: Pedido, origem = "negocios-carrinho", email: 
   if (p.itens.length === 0 || !emailReal(email)) return null;
   const corpo = `${textoPedidoCompleto(p)}
 
-(Estimativa, confirmada na conversa. Origem: ${origem})`;
+(Estimativa, confirmada na conversa. Origem: ${origemComIdioma(origem)})`;
   return `mailto:${email}?subject=${encodeURIComponent("Pedido pelo site")}&body=${encodeURIComponent(corpo)}`;
 }
 

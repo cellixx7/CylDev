@@ -192,7 +192,6 @@ etx0Sp Fechar o guia
 NePr0K Por onde começar
 1i16FZ Ver detalhes
 kS6p8G Fazer orçamento
-z9ILhK Não sei qual serviço escolher e queria conversar.
 cR7lLE É só uma sugestão. O valor e o prazo você vê nos detalhes e na estimativa de cada serviço.
 eT9Fa1 O que você quer resolver?
 L1YnL5 Cuidar dos números do meu negócio
@@ -922,7 +921,6 @@ oWTHjV Prazo dos combináveis, juntos
 IHcARE Mensalidade dos bots
 V2m_3Z Sob consulta, fora do total: 
 0TZ6oS Estimativa, confirmada na conversa.
-pWV6rY Valor estimado pelo site. O valor final vai na proposta por escrito.
 fZpTQ3 Observações (opcional)
 e3oXqC Datas, prazos, o que mais importa para você. Vai junto com o pedido. Não escreva senhas, dados de saúde nem dados de outras pessoas.
 NTkh6i Seus dados para enviar pelo site
@@ -938,7 +936,6 @@ x68CHY e com a
 6hAmqm O pedido ainda não é contrato: o valor final vai na proposta por escrito.
 jxeQd3 Sobre desistir, veja a
 s5HpGJ desistência em 7 dias
-yH8kSA Pedido enviado com o aviso de concordância com os Termos de contratação (versão de {1}) e com a Política de privacidade (versão de {2}).
 # src/content/textos/paginas.ts
 PzbnZH Voltar para o site
 GF86jb Nesta página
@@ -1116,7 +1113,6 @@ AZzput Uma planilha ou relatório pronto.
 -GKFTE Orçamento base no site
 qa0v7B Conversa e proposta escrita
 py7F8E Entrada de 50%
-ic-s4f Quero algo como o exemplo "{1}"{2}.
 # src/pages/negocios/orcamento/ConfiguradorServico.tsx
 70ijS4 respondida
 # src/pages/negocios/orcamento/Orcamento.tsx

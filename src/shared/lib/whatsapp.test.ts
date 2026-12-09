@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mensagemComOrigem, whatsappLink } from "./whatsapp";
+import { mensagemComOrigem, origemComIdioma, whatsappLink } from "./whatsapp";
 
 describe("whatsappLink", () => {
   it("monta o link com a mensagem codificada", () => {
@@ -39,5 +39,13 @@ describe("mensagemComOrigem", () => {
     expect(mensagemComOrigem("negocios-painel", "Quero um painel.")).toBe(
       "Oi, Marcelo! Vim pelo site (origem: negocios-painel).\nQuero um painel.",
     );
+  });
+});
+
+describe("origemComIdioma", () => {
+  it("em português fica só a origem; nos outros idiomas, o nome do idioma em português vai junto", () => {
+    expect(origemComIdioma("negocios")).toBe("negocios");
+    expect(origemComIdioma("negocios", "en")).toBe("negocios, idioma: inglês");
+    expect(origemComIdioma("negocios", "zh")).toBe("negocios, idioma: chinês");
   });
 });

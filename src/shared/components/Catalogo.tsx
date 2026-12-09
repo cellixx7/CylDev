@@ -1,9 +1,10 @@
-import { prazoACombinar, type Preco, type Servico } from "../../content/servicos";
+import { prazoACombinar, type Servico } from "../../content/servicos";
 import { catalogo as t } from "../../content/textos";
 import { brl } from "../lib/formato";
 import { brlComMoeda } from "../lib/preco-moeda";
 import { mensalidadeDe } from "../lib/orcamento";
 import { formatarPrazo, prazoEmDias } from "../lib/prazo";
+import { textoPreco } from "../lib/textoPreco";
 import { linkContato } from "../lib/whatsapp";
 import { AvisoNovaAba } from "./AvisoNovaAba";
 
@@ -11,18 +12,9 @@ type Props = {
   servicos: Servico[];
   origem: string;
   textoPedir: string;
+  /** Mensagem do WhatsApp para cada serviço, sempre em português (lib/mensagens.ts). */
+  mensagem: (id: string) => string;
 };
-
-export function textoPreco(preco: Preco, formatar: (v: number) => string = brl): string {
-  switch (preco.tipo) {
-    case "fixo":
-      return formatar(preco.valor);
-    case "aPartirDe":
-      return `a partir de ${formatar(preco.valor)}`;
-    case "sobConsulta":
-      return "sob consulta";
-  }
-}
 
 export function textoPrazo(s: Servico): string | null {
   if (s.horasProvisorias) return prazoACombinar;
@@ -35,13 +27,12 @@ export function textoMensalidade(s: Servico): string | null {
   return t.valorMensalidade(brl(mensalidadeDe(s.preco.valor)), s.preco.tipo === "aPartirDe");
 }
 
-export function Catalogo({ servicos, origem, textoPedir }: Props) {
+export function Catalogo({ servicos, origem, textoPedir, mensagem }: Props) {
   return (
     <ol className="mt-6 list-none p-0 border-t-2 border-texto xl:grid xl:grid-cols-2 xl:gap-x-14">
       {servicos.map((s) => {
         const prazo = textoPrazo(s);
         const mensalidade = textoMensalidade(s);
-        const mensagem = `Quero um orçamento de: ${s.nome} (${textoPreco(s.preco)}).`;
         const consulta = s.preco.tipo === "sobConsulta";
         const precoQuebra = s.preco.tipo === "aPartirDe";
         return (
@@ -85,7 +76,7 @@ export function Catalogo({ servicos, origem, textoPedir }: Props) {
             {s.nota && <p className="my-3 text-base text-texto-suave tab:col-start-1">{s.nota}</p>}
             <a
               className="inline-flex min-h-alvo items-center font-semibold text-destaque tab:col-start-1"
-              href={linkContato(`${origem}-${s.id}`, mensagem)}
+              href={linkContato(`${origem}-${s.id}`, mensagem(s.id))}
               target="_blank"
               rel="noopener"
             >

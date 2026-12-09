@@ -1,4 +1,5 @@
 import { site } from "../../content/site";
+import { origemComIdioma } from "./whatsapp";
 
 const ENDPOINT = "https://api.emailjs.com/api/v1.0/email/send";
 
@@ -72,7 +73,8 @@ export async function enviarContato(dados: DadosContato, cfg = site.emailjs): Pr
         // Com itens, o pedido já vai separado em `itens`, `total` e `observacoes`: repetir tudo aqui duplicaria o e-mail.
         // Sem itens (Comunidade, contato simples), a mensagem continua sendo o conteúdo.
         mensagem: (dados.itens ?? []).length > 0 ? "" : dados.mensagem,
-        origem: dados.origem,
+        // O idioma do visitante vai junto da origem: um campo novo exigiria mudar o template no painel do EmailJS.
+        origem: origemComIdioma(dados.origem),
         pacote: dados.pacote || SEM_DADO,
         tamanho: dados.tamanho || SEM_DADO,
         estimativa: dados.estimativa || SEM_DADO,

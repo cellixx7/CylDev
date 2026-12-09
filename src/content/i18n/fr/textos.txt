@@ -183,7 +183,6 @@ etx0Sp Fermer le guide
 NePr0K Par où commencer
 1i16FZ Voir les détails
 kS6p8G Faire un devis
-z9ILhK Je ne sais pas quel service choisir et je voudrais en discuter.
 cR7lLE Ce n'est qu'une suggestion. Le prix et le délai se trouvent dans les détails et dans l'estimation de chaque service.
 eT9Fa1 Que voulez-vous résoudre ?
 L1YnL5 Gérer les chiffres de mon activité
@@ -888,7 +887,6 @@ oWTHjV Délai des services combinables, ensemble
 IHcARE Abonnement mensuel des bots
 V2m_3Z Sur devis, hors du total : 
 0TZ6oS Estimation, confirmée lors de l'échange.
-pWV6rY Prix estimé par le site. Le prix final figure dans la proposition écrite.
 fZpTQ3 Remarques (facultatif)
 e3oXqC Dates, délais, ce qui compte le plus pour vous. Est joint à la commande. N'écrivez ni mots de passe, ni données de santé, ni données d'autres personnes.
 NTkh6i Vos données pour envoyer par le site
@@ -904,7 +902,6 @@ x68CHY et la
 6hAmqm La commande n'est pas encore un contrat : le prix final figure dans la proposition écrite.
 jxeQd3 Pour vous rétracter, voir la
 s5HpGJ rétractation sous 7 jours
-yH8kSA Commande envoyée avec l'avis d'acceptation des Conditions de contrat (version du {1}) et de la Politique de confidentialité (version du {2}).
 PzbnZH Retour au site
 GF86jb Sur cette page
 p0D1uD Retour en haut
@@ -1042,7 +1039,6 @@ AZzput Un tableur ou un rapport prêt.
 -GKFTE Devis de base sur le site
 qa0v7B Échange et proposition écrite
 py7F8E Acompte de 50 %
-ic-s4f Je veux quelque chose comme l'exemple « {1} »{2}.
 j8dVLw Service
 hUZsm0 Ligne
 j7K7Gs Jour

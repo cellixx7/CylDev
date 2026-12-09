@@ -6,7 +6,9 @@
 //      (sem a tradução, o arquivo original em português continua valendo);
 //   2. define __IDIOMA__ (lido por src/shared/i18n/rota.ts);
 //   3. acerta o HTML: lang, dir, og:locale, título e descrição traduzidos, canonical e hreflang;
-//   4. no português, injeta o script que leva o visitante ao idioma do navegador (robôs ficam de fora).
+//   4. deixa em português o que é importado com "?original", e tudo o que esse módulo importa de src/ (uma segunda cópia,
+//      num arquivo à parte): é com ela que o pedido e as mensagens chegam ao Marcelo em português;
+//   5. no português, injeta o script que leva o visitante ao idioma do navegador (robôs ficam de fora).
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, relative, sep } from "node:path";
 import type { Plugin } from "vite";
@@ -36,6 +38,8 @@ function trocarMeta(html: string, atributo: string, valor: string, novo: string)
   return html.replace(new RegExp(`(<meta ${atributo}="${valor}" content=")[^"]*(")`), (_m, a: string, b: string) => `${a}${e(novo)}${b}`);
 }
 
+const ORIGINAL = "?original";
+
 export function idiomasPlugin(codigo: CodigoIdioma, raiz: string): Plugin {
   const dados = dadosDoIdioma(codigo);
   const meta = codigo === idiomaOriginal ? null : lerMeta(raiz, codigo);
@@ -62,14 +66,23 @@ export function idiomasPlugin(codigo: CodigoIdioma, raiz: string): Plugin {
       ...(codigo === idiomaOriginal ? {} : { publicDir: false as const }),
     }),
     async resolveId(source, importer, opcoes) {
-      if (codigo === idiomaOriginal || !importer || source.startsWith("\0")) return null;
+      if (!importer || source.startsWith("\0")) return null;
+      const pedeOriginal = source.endsWith(ORIGINAL);
+      if (codigo === idiomaOriginal) {
+        // No português as duas versões são a mesma: um módulo só, sem cópia.
+        return pedeOriginal ? this.resolve(source.slice(0, -ORIGINAL.length), importer, { ...opcoes, skipSelf: true }) : null;
+      }
+      if (pedeOriginal || importer.endsWith(ORIGINAL)) {
+        const alvo = await this.resolve(pedeOriginal ? source.slice(0, -ORIGINAL.length) : source, importer.replace(ORIGINAL, ""), { ...opcoes, skipSelf: true });
+        return alvo && !alvo.external && /\/src\/.*\.tsx?$/.test(alvo.id.replaceAll("\\", "/")) ? alvo.id + ORIGINAL : alvo;
+      }
       const r = await this.resolve(source, importer, { ...opcoes, skipSelf: true });
       if (!r || r.external || !r.id.startsWith(pastaContent) || r.id.startsWith(pastaTraducao)) return null;
       const outro = resolve(pastaTraducao, codigo, relative(pastaContent, r.id));
       return existsSync(outro) ? outro : null;
     },
     async transform(codigoFonte, id) {
-      if (codigo === idiomaOriginal || traducoes.size === 0) return null;
+      if (codigo === idiomaOriginal || traducoes.size === 0 || id.endsWith(ORIGINAL)) return null;
       const arquivo = id.split("?")[0];
       const rel = relative(raiz, arquivo).replaceAll("\\", "/");
       // No Windows o Vite entrega o id com "/" e a raiz vem com "\\": compara os dois com "/".

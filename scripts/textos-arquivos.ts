@@ -13,7 +13,7 @@ export function arquivosTraduzidos(rel: string): boolean {
   if (r.startsWith("src/shared/lib/assistente/") || r.startsWith("src/pages/negocios/assistente/")) return false;
   if (/^src\/content\/(assistente\.ts|textos\/assistente[A-Za-z]*\.ts)$/.test(r)) return false;
   if (r === "src/shared/components/cyl/cylSvg.ts" || r === "src/shared/i18n/idiomas.ts") return false;
-  if (/^src\/shared\/lib\/(whatsapp|pedido|emailjs|telefone|csv|prestador)\.ts$/.test(r)) return false;
+  if (/^src\/shared\/lib\/(whatsapp|mensagens|pedido|emailjs|telefone|csv|prestador)\.ts$/.test(r)) return false;
   return true;
 }
 

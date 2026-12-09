@@ -5,12 +5,12 @@ import { botao, botaoCheio } from "../../../shared/estilos";
 import { limparCarrinho } from "../../../shared/lib/carrinho-persistencia";
 import { emailjsConfigurado, enviarContato, pareceSpam, TEMPO_MINIMO_MS } from "../../../shared/lib/emailjs";
 import { validarTelefone } from "../../../shared/lib/telefone";
-import { dadosEmailPedido, linkEmailPedido, linkWhatsappPedido, type Pedido } from "../../../shared/lib/pedido";
+import type { Pedido } from "../../../shared/lib/pedido";
 import { AvisoNovaAba } from "../../../shared/components/AvisoNovaAba";
 import { rota } from "../../../shared/i18n/rota";
+import { envioDoPedido, type Envio } from "./useEnvioEmPortugues";
 
 const t = orcamento.carrinho;
-const origem = "negocios-carrinho";
 
 /** O botão "Enviar pelo site" fica no rodapé do painel e envia este formulário pelo atributo `form`. */
 export const ID_FORM_PEDIDO = "form-pedido";
@@ -32,7 +32,7 @@ export function envioLiberado(abertoEm: number, agora = Date.now()): boolean {
 }
 
 /** Envio pelo site (EmailJS). As regras de spam (campo isca e 3 s mínimos) ficam em emailjs.ts, sem mudança. */
-export function useEnvioPedido(pedido: Pedido) {
+export function useEnvioPedido(pedido: Pedido, envio: Envio | null) {
   const [estado, setEstado] = useState<EstadoEnvio>("pronto");
   const abertoEm = useRef(Date.now());
   const vazio = pedido.itens.length === 0;
@@ -46,7 +46,7 @@ export function useEnvioPedido(pedido: Pedido) {
 
   async function aoEnviar(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
-    if (vazio) return;
+    if (vazio || !envio) return;
     // Enter num campo antes da hora: espera, sem descartar nada.
     if (!liberado || !envioLiberado(abertoEm.current)) return;
     const f = new FormData(ev.currentTarget);
@@ -68,7 +68,7 @@ export function useEnvioPedido(pedido: Pedido) {
 
     setEstado("enviando");
     try {
-      await enviarContato(dadosEmailPedido(pedido, { nome: valor("nome"), whatsapp: tel.digitos }, origem));
+      await enviarContato(envio.dadosEmail({ nome: valor("nome"), whatsapp: tel.digitos }));
       // Envio confirmado: o pedido guardado sai, para a próxima visita começar vazia.
       limparCarrinho();
       window.location.assign(rota("/obrigado/"));
@@ -82,6 +82,8 @@ export function useEnvioPedido(pedido: Pedido) {
 
 type DadosProps = {
   pedido: Pedido;
+  /** O pedido como chega ao Marcelo, em português. `null` enquanto os textos em português não carregam. */
+  envio?: Envio | null;
   estado: EstadoEnvio;
   aoEnviar: (ev: FormEvent<HTMLFormElement>) => void;
   /** Envio pelo site disponível. Sem EmailJS configurado, o formulário nem aparece. */
@@ -94,7 +96,7 @@ type DadosProps = {
 };
 
 /** Dados de contato para o envio pelo site. Nome e WhatsApp com tipo, autocomplete e teclado certos. */
-export function DadosDoPedido({ pedido, estado, aoEnviar, envioAtivo = emailjsConfigurado(), liberado = true, erroTelefone = "", aoEditarTelefone }: DadosProps) {
+export function DadosDoPedido({ pedido, envio = envioDoPedido(pedido), estado, aoEnviar, envioAtivo = emailjsConfigurado(), liberado = true, erroTelefone = "", aoEditarTelefone }: DadosProps) {
   if (!envioAtivo) return null;
   return (
     <section aria-labelledby="orc-dados-titulo">
@@ -142,11 +144,11 @@ export function DadosDoPedido({ pedido, estado, aoEnviar, envioAtivo = emailjsCo
           <div className="border-s-[3px] border-destaque bg-realce p-3" role="alert">
             <p className="mb-2">{t.falhou}</p>
             <p className="m-0 flex flex-wrap gap-3">
-              <a className={botao} href={linkWhatsappPedido(pedido, origem) ?? "#"} target="_blank" rel="noopener">
+              <a className={botao} href={envio?.linkWhatsapp ?? "#"} target="_blank" rel="noopener">
                 WhatsApp
                 <AvisoNovaAba />
               </a>
-              <a className={botao} href={linkEmailPedido(pedido, origem) ?? `mailto:${site.email}`}>
+              <a className={botao} href={envio?.linkEmail ?? `mailto:${site.email}`}>
                 {site.email}
               </a>
             </p>
@@ -175,6 +177,8 @@ export function DadosDoPedido({ pedido, estado, aoEnviar, envioAtivo = emailjsCo
 
 type AcoesProps = {
   pedido: Pedido;
+  /** Como em DadosProps. Com `null`, os botões esperam. */
+  envio?: Envio | null;
   estado: EstadoEnvio;
   /** Teclado aberto no celular: só o botão de enviar fica, para não tomar a tela. */
   compacto?: boolean;
@@ -187,15 +191,15 @@ type AcoesProps = {
  * As duas formas de fechar, com o mesmo peso visual (mesmo botão cheio, mesma largura e altura):
  * pelo site e direto no WhatsApp (link wa.me, que abre o app no celular).
  */
-export function AcoesDoPedido({ pedido, estado, compacto = false, envioAtivo = emailjsConfigurado(), liberado = true }: AcoesProps) {
-  const link = linkWhatsappPedido(pedido, origem);
-  const linkEmail = envioAtivo ? null : linkEmailPedido(pedido, origem);
+export function AcoesDoPedido({ pedido, envio = envioDoPedido(pedido), estado, compacto = false, envioAtivo = emailjsConfigurado(), liberado = true }: AcoesProps) {
+  const link = envio?.linkWhatsapp;
+  const linkEmail = envioAtivo ? null : envio?.linkEmail;
   const vazio = pedido.itens.length === 0;
   const base = `${botaoCheio} w-full cursor-pointer justify-center text-center font-[inherit] ${focoVisivel} disabled:cursor-not-allowed disabled:opacity-50`;
   return (
     <div className="grid gap-2 min-[26rem]:grid-cols-2">
       {envioAtivo && (
-        <button className={base} type="submit" form={ID_FORM_PEDIDO} disabled={vazio || !liberado || estado === "enviando"}>
+        <button className={base} type="submit" form={ID_FORM_PEDIDO} disabled={vazio || !envio || !liberado || estado === "enviando"}>
           {estado === "enviando" ? t.enviando : t.enviar}
         </button>
       )}

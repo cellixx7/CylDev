@@ -183,7 +183,6 @@ etx0Sp Cerrar la guía
 NePr0K Por dónde empezar
 1i16FZ Ver detalles
 kS6p8G Hacer presupuesto
-z9ILhK No sé qué servicio elegir y me gustaría conversar.
 cR7lLE Es solo una sugerencia. El valor y el plazo los ves en los detalles y en la estimación de cada servicio.
 eT9Fa1 ¿Qué quieres resolver?
 L1YnL5 Cuidar los números de mi negocio
@@ -888,7 +887,6 @@ oWTHjV Plazo de los combinables, juntos
 IHcARE Mensualidad de los bots
 V2m_3Z A consultar, fuera del total: 
 0TZ6oS Estimación, confirmada en la conversación.
-pWV6rY Valor estimado por el sitio. El valor final va en la propuesta por escrito.
 fZpTQ3 Observaciones (opcional)
 e3oXqC Fechas, plazos, lo que más te importe. Va junto con el pedido. No escribas contraseñas, datos de salud ni datos de otras personas.
 NTkh6i Tus datos para enviar por el sitio
@@ -904,7 +902,6 @@ x68CHY y la
 6hAmqm El pedido todavía no es un contrato: el valor final va en la propuesta por escrito.
 jxeQd3 Sobre el desistimiento, consulta el
 s5HpGJ desistimiento en 7 días
-yH8kSA Pedido enviado con el aviso de conformidad con los Términos de contratación (versión del {1}) y con la Política de privacidad (versión del {2}).
 PzbnZH Volver al sitio
 GF86jb En esta página
 p0D1uD Volver arriba
@@ -1042,7 +1039,6 @@ AZzput Una hoja de cálculo o un informe listo.
 -GKFTE Presupuesto base en el sitio
 qa0v7B Conversación y propuesta escrita
 py7F8E Entrada del 50 %
-ic-s4f Quiero algo como el ejemplo "{1}"{2}.
 j8dVLw Servicio
 hUZsm0 Fila
 j7K7Gs Día

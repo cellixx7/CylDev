@@ -96,3 +96,6 @@ Czox9Z translate({1} {2}) scale({3})
 bxo-pN calc({1} * {2})
 NAHa9i translate({1}px, {2}px) rotate({3}deg) translate({4}px, {5}px)
 Ohxsco translate(0px, {1}px)
+z9ILhK Não sei qual serviço escolher e queria conversar.
+pWV6rY Valor estimado pelo site. O valor final vai na proposta por escrito.
+yH8kSA Pedido enviado com o aviso de concordância com os Termos de contratação (versão de {1}) e com a Política de privacidade (versão de {2}).

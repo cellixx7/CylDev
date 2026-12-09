@@ -13,6 +13,8 @@ export type Idioma = {
   og: string;
   /** Nome do idioma escrito no próprio idioma (é o que aparece na lista do botão). */
   nome: string;
+  /** Nome do idioma em português: vai nas mensagens que chegam ao Marcelo. */
+  nomePt: string;
   /** Sigla curta mostrada no botão. */
   sigla: string;
   /** Escrita da direita para a esquerda. */
@@ -23,16 +25,16 @@ export type Idioma = {
 
 /** Os 10 idiomas mais falados do mundo. A ordem é a da lista do botão. */
 const todosIdiomas: readonly Idioma[] = [
-  { codigo: "pt", bcp47: "pt-BR", og: "pt_BR", nome: "Português", sigla: "PT", rtl: false, formato: "pt-BR" },
-  { codigo: "en", bcp47: "en", og: "en_US", nome: "English", sigla: "EN", rtl: false, formato: "en-US" },
-  { codigo: "es", bcp47: "es", og: "es_ES", nome: "Español", sigla: "ES", rtl: false, formato: "es-ES" },
-  { codigo: "fr", bcp47: "fr", og: "fr_FR", nome: "Français", sigla: "FR", rtl: false, formato: "fr-FR" },
-  { codigo: "zh", bcp47: "zh-Hans", og: "zh_CN", nome: "中文", sigla: "ZH", rtl: false, formato: "zh-CN" },
-  { codigo: "hi", bcp47: "hi", og: "hi_IN", nome: "हिन्दी", sigla: "HI", rtl: false, formato: "hi-IN" },
-  { codigo: "ar", bcp47: "ar", og: "ar_AR", nome: "العربية", sigla: "AR", rtl: true, formato: "ar" },
-  { codigo: "bn", bcp47: "bn", og: "bn_BD", nome: "বাংলা", sigla: "BN", rtl: false, formato: "bn-BD" },
-  { codigo: "ru", bcp47: "ru", og: "ru_RU", nome: "Русский", sigla: "RU", rtl: false, formato: "ru-RU" },
-  { codigo: "ur", bcp47: "ur", og: "ur_PK", nome: "اردو", sigla: "UR", rtl: true, formato: "ur-PK" },
+  { codigo: "pt", bcp47: "pt-BR", og: "pt_BR", nome: "Português", nomePt: "português", sigla: "PT", rtl: false, formato: "pt-BR" },
+  { codigo: "en", bcp47: "en", og: "en_US", nome: "English", nomePt: "inglês", sigla: "EN", rtl: false, formato: "en-US" },
+  { codigo: "es", bcp47: "es", og: "es_ES", nome: "Español", nomePt: "espanhol", sigla: "ES", rtl: false, formato: "es-ES" },
+  { codigo: "fr", bcp47: "fr", og: "fr_FR", nome: "Français", nomePt: "francês", sigla: "FR", rtl: false, formato: "fr-FR" },
+  { codigo: "zh", bcp47: "zh-Hans", og: "zh_CN", nome: "中文", nomePt: "chinês", sigla: "ZH", rtl: false, formato: "zh-CN" },
+  { codigo: "hi", bcp47: "hi", og: "hi_IN", nome: "हिन्दी", nomePt: "hindi", sigla: "HI", rtl: false, formato: "hi-IN" },
+  { codigo: "ar", bcp47: "ar", og: "ar_AR", nome: "العربية", nomePt: "árabe", sigla: "AR", rtl: true, formato: "ar" },
+  { codigo: "bn", bcp47: "bn", og: "bn_BD", nome: "বাংলা", nomePt: "bengali", sigla: "BN", rtl: false, formato: "bn-BD" },
+  { codigo: "ru", bcp47: "ru", og: "ru_RU", nome: "Русский", nomePt: "russo", sigla: "RU", rtl: false, formato: "ru-RU" },
+  { codigo: "ur", bcp47: "ur", og: "ur_PK", nome: "اردو", nomePt: "urdu", sigla: "UR", rtl: true, formato: "ur-PK" },
 ];
 
 /**

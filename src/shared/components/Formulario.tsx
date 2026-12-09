@@ -3,7 +3,7 @@ import { site } from "../../content/site";
 import { formulario as t } from "../../content/textos";
 import { enviarContato, pareceSpam, TEMPO_MINIMO_MS, type DadosContato } from "../lib/emailjs";
 import { validarTelefone } from "../lib/telefone";
-import { linkContato } from "../lib/whatsapp";
+import { linkContato, linkEmailContato } from "../lib/whatsapp";
 import { botao, botaoCheio } from "../estilos";
 import { AvisoNovaAba } from "./AvisoNovaAba";
 import { rota } from "../i18n/rota";
@@ -183,7 +183,7 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
               WhatsApp
               <AvisoNovaAba />
             </a>
-            <a className={botao} href={`mailto:${site.email}`}>
+            <a className={botao} href={linkEmailContato(origem)}>
               {site.email}
             </a>
           </p>

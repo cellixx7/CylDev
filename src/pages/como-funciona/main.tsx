@@ -3,12 +3,12 @@ import { createRoot } from "react-dom/client";
 import "../../styles/tailwind.css";
 import "../../styles/tema-negocios.css";
 import { comoFunciona as t, exemplos, type Exemplo } from "../../content/exemplos";
-import { servicoPorId } from "../../content/servicos";
 import { negocios } from "../../content/textos";
 import { CabecalhoNegocios } from "../../shared/components/cabecalho/CabecalhoNegocios";
 import { ContatoRodape, Rodape } from "../../shared/components/Rodape";
 import { botaoCheio, rotuloFicticio, rotuloPequeno } from "../../shared/estilos";
 import { linkContato } from "../../shared/lib/whatsapp";
+import { mensagemExemplo } from "../../shared/lib/mensagens?original";
 import { Carrossel } from "../../shared/components/Carrossel";
 import { DemoAutomacao } from "./DemoAutomacao";
 import { DemoPainel } from "./DemoPainel";
@@ -206,8 +206,6 @@ const demos: Record<string, () => ReactNode> = {
 function Bloco({ e }: { e: Exemplo }) {
   const Visual = visuais[e.id];
   const Demo = demos[e.id];
-  const servico = servicoPorId(e.servicoId);
-  const mensagem = `Quero algo como o exemplo "${e.rotulo}"${servico && servico.nome !== e.rotulo ? ` (${servico.nome})` : ""}.`;
   return (
     <section className="border-t border-linha target:bg-realce" id={e.id} aria-labelledby={`${e.id}-titulo`}>
       <p className="mb-2 font-mono text-menor font-bold text-destaque">{e.rotulo}</p>
@@ -226,7 +224,7 @@ function Bloco({ e }: { e: Exemplo }) {
           <p>
             <a
               className={botaoCheio}
-              href={linkContato(`como-funciona-${e.id}`, mensagem)}
+              href={linkContato(`como-funciona-${e.id}`, mensagemExemplo(e.id))}
               target="_blank"
               rel="noopener"
             >
