@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { comum } from "../../../content/textos";
-import { enderecoNoIdioma, idiomas, separarIdioma, type CodigoIdioma } from "../../i18n/idiomas";
-import { dadosIdiomaAtual, idiomaAtual } from "../../i18n/rota";
+import { enderecoNoIdioma, idiomaOriginal, idiomas, separarIdioma, type CodigoIdioma } from "../../i18n/idiomas";
+import { dadosIdiomaAtual, enderecoDoOriginal, idiomaAtual } from "../../i18n/rota";
 import { salvarIdioma } from "../../i18n/preferencia";
 
 /** Endereço da página que está aberta, no idioma pedido (mesma página, mesma âncora). */
@@ -66,8 +66,10 @@ export function SeletorIdioma() {
                 aria-current={i.codigo === idiomaAtual ? "true" : undefined}
                 onClick={(e) => {
                   e.preventDefault();
-                  salvarIdioma(i.codigo);
-                  window.location.assign(enderecoDaPagina(i.codigo));
+                  const guardou = salvarIdioma(i.codigo);
+                  // Sem guardar a escolha, a detecção devolveria a pessoa ao idioma do navegador: "?original" segura no português.
+                  const segurar = !guardou && i.codigo === idiomaOriginal;
+                  window.location.assign(segurar ? `${enderecoDoOriginal(separarIdioma(window.location.pathname).caminho)}${window.location.hash}` : enderecoDaPagina(i.codigo));
                 }}
               >
                 <span>{i.nome}</span>

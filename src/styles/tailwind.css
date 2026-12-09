@@ -234,6 +234,8 @@
     font-weight: 700;
     margin: 0 0 1rem;
     text-wrap: balance;
+    /* Palavra maior que a tela (ex.: "конфиденциальности" em 320 px) quebra, em vez de alargar a página. */
+    overflow-wrap: break-word;
   }
 
   h1 {

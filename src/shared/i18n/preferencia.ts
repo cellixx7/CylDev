@@ -4,10 +4,12 @@ import type { CodigoIdioma } from "./idiomas";
 
 const chaveIdioma = "idioma";
 
-export function salvarIdioma(codigo: CodigoIdioma): void {
+/** Devolve `false` quando não deu para guardar (armazenamento bloqueado ou cheio). */
+export function salvarIdioma(codigo: CodigoIdioma): boolean {
   try {
     localStorage.setItem(chaveIdioma, codigo);
+    return true;
   } catch {
-    // Sem armazenamento, a escolha vale só nesta visita.
+    return false;
   }
 }

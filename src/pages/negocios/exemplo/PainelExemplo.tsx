@@ -305,7 +305,7 @@ export function PainelExemplo({ nivel }: { nivel: 2 | 3 }) {
             <div className={`${entra("animate-painel-item")} border-t-2 pt-2 ${segue ? "border-destaque" : "border-texto"}`} style={atraso(0.35 + idx * 0.1)} key={i.nome}>
               <div className={`${transicao} ${fora ? "opacity-40" : ""}`}>
                 <dt className={`text-menor ${segue ? "font-bold text-destaque" : "text-texto-suave"}`}>{segue ? txt.vendas(foco.nome) : i.nome}</dt>
-                <dd className={`m-0 font-mono text-grande leading-[1.2] font-bold whitespace-nowrap tabular-nums xl:text-medio ${segue ? "text-destaque" : ""}`}>
+                <dd className={`m-0 font-mono text-grande leading-[1.2] font-bold whitespace-nowrap max-[359px]:whitespace-normal tabular-nums xl:text-medio ${segue ? "text-destaque" : ""}`}>
                   {segue ? <span key={foco.nome}>R$ {fmt(visao.total)} mil</span> : <ValorAnimado key={String(visto)} valor={i.valor} variacao={i.variacao} atrasoMs={350 + idx * 100} />}
                 </dd>
                 <dd className="m-0 font-mono text-menor text-texto-suave">{segue ? txt.doAno(pct) : <bdi dir="ltr">{i.variacao}</bdi>}</dd>
