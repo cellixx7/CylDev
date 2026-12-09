@@ -39,6 +39,7 @@ Como usar: copie, troque o que está entre colchetes e apague as linhas que não
 - Entrada de 50% (R$ [valor]) por Pix, para começar.
 - Saldo de 50% (R$ [valor]) por Pix, antes da entrega dos arquivos finais [ou da publicação].
 - Chave Pix: [chave]. Depois de cada pagamento eu envio o recibo.
+- [Cliente de fora do Brasil: trocar as três linhas acima por "por PayPal" ou "por Stripe", dizer a moeda e o valor, e enviar o link de pagamento depois do aceite.]
 
 **6. Prazo**
 

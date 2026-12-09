@@ -134,4 +134,6 @@ Fechar o convite agora fica guardado no `sessionStorage` (`assistente-convite-fe
 - **Recarregar no meio do envio:** volta com o aviso de que parou (ou de que não dá para saber se chegou, se já estava enviando) e um botão para recomeçar.
 - **Cancelar com o envio em andamento** não promete mais que nada foi enviado. Se o envio falha, WhatsApp e e-mail aparecem também no projeto sob medida, com a descrição já escrita.
 - **Orçamento novo** zera os serviços do anterior. "Seu site", "pelo site" e parecidos falam deste site, não de um pedido (`mencoesAEsteSite` em `src/content/assistente.ts`).
-- **Pendente:** a privacidade ainda diz que a conversa não é enviada (ver `PENDENCIAS.md`).
+- **Privacidade:** a frase de que a conversa não era enviada foi corrigida no mesmo dia (ver `juridico.md`).
+- **Botão "Copiar conversa (temporário)"** removido, com os textos, a função `transcricao` e os testes dele.
+- **Pagamento de fora do Brasil:** o guia de pagamento diz PayPal ou Stripe, com o meio na proposta.

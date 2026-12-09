@@ -23,11 +23,15 @@ Decisões em `decisoes/idiomas.md`. Idiomas no ar: `src/shared/i18n/ativos.json`
 | | Pendência | Dono | Desde |
 |---|---|---|---|
 | [ ] | Russo, árabe, hindi, bengali e urdu já estão traduzidos (08/12/2026, `npm run ver` para ver). Falta revisão para entrar em `ativos.json` | dev e Marcelo | 25/11/2026 |
-| [ ] | **Antes de publicar:** a privacidade (seção "O que fica no seu navegador") diz que a conversa do chat "não é enviada pela rede nem chega ao Marcelo". Ficou errado: com a confirmação da pessoa, o chat envia nome, WhatsApp, respostas e a descrição pelo EmailJS. Falta citar também o idioma escolhido (`localStorage`) e o convite do chat fechado (`sessionStorage`). Trocar a data em `versoes.ts` e registrar em `juridico.md` | Marcelo | 08/12/2026 |
-| [ ] | Pedido feito em página traduzida chega com serviços, perguntas e respostas no idioma do visitante. Decidir se deve chegar em português ou ao menos dizer o idioma | Marcelo e dev | 08/12/2026 |
+| [x] | Privacidade corrigida (conversa do chat, idioma escolhido, convite fechado): 08/12/2026, ver `decisoes/juridico.md` | dev | 08/12/2026 |
+| [x] | Pedido feito em página traduzida chega em português, com o idioma do visitante na origem: 08/12/2026, ver `decisoes/idiomas.md` | dev | 08/12/2026 |
 | [ ] | Traduzir os textos jurídicos (`pt-juridico.txt`, 211 textos) ou manter só em português com o aviso | dev | 25/11/2026 |
 | [x] | Preços de referência em dólar e euro: feito em 08/12/2026 (`src/content/cambio.ts`, atualização manual da cotação) | dev e Marcelo | 25/11/2026 |
-| [ ] | Tarefas rápidas: confirmar os valores de partida em dólar mostrados nos idiomas de fora (US$ 33 corrigir problema no site; US$ 44 limpar planilha; US$ 55 ligar formulário e extrair PDF/e-mail), qual contato recebe pedidos de fora e como receber do exterior (Wise, PayPal ou outro) | `src/content/textos/tarefasRapidas.ts` e traduções em `src/content/i18n/*/textos.txt` | 08/12/2026 |
+| [x] | Tarefas rápidas: US$ 33, 44 e 55 mantidos e recebimento do exterior por PayPal ou Stripe, decididos em 08/12/2026 | Marcelo | 08/12/2026 |
+| [ ] | **Receber de fora do Brasil:** ter as contas PayPal e Stripe ativas, verificadas e prontas para receber do exterior antes de divulgar as páginas traduzidas; testar criar e enviar um link de pagamento em cada uma. Sem uma delas, tirar o nome dela dos textos (traduções, Termos, privacidade, perguntas e `assistenteGuias.ts`) | Marcelo | 08/12/2026 |
+| [ ] | Conferir nas contas as tarifas reais do PayPal e do Stripe (tarifa, câmbio, IOF e tarifa fixa) contra `src/content/cambio.ts`, e atualizar a cotação de tempos em tempos | Marcelo | 08/12/2026 |
+| [ ] | Conferir no painel do EmailJS que o template mostra `{{origem}}`: é nele que vem o idioma do visitante | Marcelo | 08/12/2026 |
+| [ ] | Imagem de divulgação (`og-negocios-v2.png`) é a mesma em todos os idiomas, em português, com "Pagamento por Pix.". Decidir se vale uma versão para fora | Marcelo e dev | 08/12/2026 |
 | [ ] | Revisão por falante nativo: não há revisor. Ler com atenção os textos de preço, desconto, prazo, pagamento e desistência (módulos do orçamento e do formulário) em cada idioma | Marcelo | 25/11/2026 |
 | [ ] | Traduzir o Assistente Cyl (hoje só em português; o botão some nos outros idiomas) | dev | 25/11/2026 |
 | [ ] | Árabe e urdu: layout conferido e corrigido em 08/12/2026 no Chromium (375 e 1280 px). Falta ver em celular de verdade e decidir a fonte das escritas não latinas (hoje é a do aparelho) | dev | 25/11/2026 |
@@ -38,7 +42,7 @@ Etapa 1 (motor de regras + interface) entregue em 19/11/2026; detalhes em `decis
 
 | | Pendência | Dono | Desde |
 |---|---|---|---|
-| [ ] | **Remover o botão temporário "Copiar conversa (temporário)"** do chat antes da entrega final (instruções em `decisoes/assistente.md`, Rodada 4; buscar por "TEMPORÁRIO") | dev | 23/11/2026 |
+| [x] | Botão temporário "Copiar conversa (temporário)" removido em 08/12/2026 | dev | 23/11/2026 |
 | [ ] | Etapa 2: modelo de linguagem no navegador (WebLLM, Web Worker, aviso do download, detecção de WebGPU, validador de números). Exige antes: seção na `privacidade.ts` (CDN dos pesos vê o IP), data nova em `versoes.ts`, registro em `juridico.md` e CSP (`connect-src`, `worker-src`, `wasm-unsafe-eval`) | dev | 19/11/2026 |
 | [ ] | Ler com olho de dono os cerca de 60 tópicos novos do chat (`src/content/textos/assistenteSaber.ts`), principalmente os de "Como trabalhamos" (atendimento à distância, descontos, sigilo, "usa IA no trabalho?"): confirmar que nada promete o que você não cumpre. Dica de Excel e de sites são orientação geral, não parecer | Marcelo | 23/11/2026 |
 | [ ] | Testar o chat em celular de verdade (teclado virtual no iOS e no Android, altura pela `visualViewport`); os testes automáticos só cobrem Chromium de desktop | Marcelo | 19/11/2026 |
@@ -79,7 +83,7 @@ Abertas na Etapa 5 da auditoria (16/11/2026). Os textos não são parecer juríd
 | [ ] | **Rotina de fechar venda:** baixar `vagasPiloto10` (e depois `vagasPiloto5`) em `src/content/orcamento.ts` a cada venda fechada com desconto de piloto, no dia em que a entrada for paga. Contador esquecido é número falso no site. Definir também `pilotoValeAte` (AAAA-MM-DD; hoje `null`, sem limite) | `src/content/orcamento.ts` | Marcelo | 23/11/2026 |
 | [ ] | **Imagem OG v2** gerada em 23/11/2026 no padrão do site (cobalto sobre off-white, Space Grotesk); a v1 era verde com serifa. Confirmar se fica assim ou se prefere igual à antiga | `public/og-negocios-v2.png` | Marcelo | 23/11/2026 |
 | [ ] | **Licença das fontes** (Space Grotesk, Space Mono; repositório declara SIL OFL, não confirmado na origem): confirmar na fonte oficial e juntar o texto da licença em `public/fonts/` | `public/fonts/` | dev | 23/11/2026 |
-| [ ] | **Perguntas para o advogado** (menores de idade, Marco Civil, norma do DF, encarregado, art. 33): lista em `auditorias/conformidade-legal.md`, seção 7. Revisar também a privacidade de 23/11/2026 | advogado | Marcelo | 23/11/2026 |
+| [ ] | **Perguntas para o advogado** (menores de idade, Marco Civil, norma do DF, encarregado, art. 33): lista em `auditorias/conformidade-legal.md`, seção 7. Revisar também a privacidade e o pagamento de fora do Brasil nos Termos, versões de 08/12/2026 | advogado | Marcelo | 23/11/2026 |
 | [ ] | **Aviso de nova aba** nos links dinâmicos do Assistente, do Sobre e do modal do Sobre; e passar o teste manual de teclado e leitor de tela em celular | `PainelAssistente.tsx`, `Sobre.tsx`, `ModalSobre.tsx` | dev | 23/11/2026 |
 
 ## Validação (Marcelo e dev)

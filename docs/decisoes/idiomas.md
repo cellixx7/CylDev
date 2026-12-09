@@ -45,3 +45,11 @@
 **Telefone.** Com `+` ou `00` e outro país, o número vai como foi digitado. Fora do português, sem código do país é recusado: "212 555 0123" viraria um número brasileiro.
 
 **Direita para a esquerda.** Use as classes por direção (`ps-`, `pe-`, `ms-`, `me-`, `text-start`, `text-end`, `border-s`), não `pl-`, `text-left`... Número de telefone, variação e valor negativo vão em `<bdi dir="ltr">`. Elemento escondido fora da tela usa `start`, nunca `left`, senão cria rolagem lateral. O chat ficou de fora: só existe em português.
+
+## 08/12/2026: pedidos em português e pagamento de fora do Brasil
+
+**Pedido em português (decisão do Marcelo).** Quem compra numa página traduzida vê tudo no idioma dela, mas o pedido chega em português por todos os caminhos: carrinho (EmailJS, WhatsApp e mailto), formulário e links de WhatsApp com mensagem pronta. O que a pessoa digitou vai como ela escreveu. O idioma vai junto da origem (`negocios-carrinho, idioma: inglês`; `origemComIdioma` em `whatsapp.ts`), sem campo novo no template do EmailJS. O Assistente só existe em português.
+
+**Como.** `import("...?original")` traz um módulo, e tudo o que ele importa de `src/`, com os textos em português dentro do build de outro idioma (`scripts/vite-idiomas.ts`; tipos em `src/original.d.ts`). No português é o mesmo módulo, sem cópia. O carrinho remonta o pedido a partir dos ids e das respostas com essa cópia (`useEnvioEmPortugues.ts`): cerca de 16 KB (gzip), baixados só quando há serviço no carrinho; a home em inglês cresceu menos de 1 KB. Se o arquivo falhar, o pedido sai com os textos da página e o idioma indicado. Texto que só o Marcelo lê fica em `ignorar.txt`, sem tradução.
+
+**Pagamento de fora (decisão do Marcelo).** Nos outros idiomas o cliente paga por PayPal ou Stripe, a base de `cambio.ts`; em português segue o Pix. Combina-se na proposta e o link é enviado depois: o site não tem checkout, conta nem link de pagamento. Pix como recurso de um sistema vendido não mudou. Os US$ 33, 44 e 55 das tarefas rápidas foram mantidos e batem com a fórmula. O texto alternativo da imagem de divulgação não cita mais o pagamento nos outros idiomas; a imagem em si é a mesma, em português, e ainda diz "Pagamento por Pix." (ver `PENDENCIAS.md`).

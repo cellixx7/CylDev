@@ -77,3 +77,13 @@ Relatório completo em [`../auditorias/conformidade-legal.md`](../auditorias/con
 
 - A seção "O que fica no seu navegador" da `privacidade.ts` deixou de dizer que a conversa com o Assistente Cyl "não é guardada": ela agora fica no `localStorage` (só neste aparelho, sem rede), volta ao recarregar, alimenta a lista de conversas anteriores e some quando a pessoa limpa os dados do site. O aviso do chat e a resposta "você é uma IA?" foram alinhados. A data de `versoes.ts` (`privacidade`) já era 23/11/2026, então não mudou. Conteúdo digitado no chat pode ser dado pessoal da própria pessoa; fica só no aparelho dela, e o Marcelo não o recebe. Para o advogado: confirmar se a redação basta ou se vale um botão "apagar conversas" (hoje não há, por pedido do Marcelo).
 - O `localStorage` deixou de ser só "tema": a afirmação de que o armazenamento local é só o tema e o carrinho, nas auditorias antigas (`auditorias/`), vale para a data delas.
+
+## Conversa do chat, idioma e pagamento de fora do Brasil (08/12/2026)
+
+Autorizado pelo Marcelo. Textos **a revisar por advogado**, como os demais. Versões de Termos e privacidade: 08/12/2026 (`versoes.ts`). Âncoras mantidas.
+
+- **Privacidade, o que fica no navegador:** saiu "Não é enviada pela rede nem chega ao Marcelo", que deixou de ser verdade quando o chat passou a enviar o pedido. Agora diz que a conversa só sai do aparelho se a pessoa confirmar o envio, o que chega e por onde, e que os botões de WhatsApp e e-mail abrem uma mensagem já escrita. Entraram o idioma escolhido (`localStorage`) e o convite do chat fechado (`sessionStorage`).
+- **Privacidade, o que eu recebo:** o pedido pode vir do carrinho ou do Assistente; o formulário e as mensagens prontas levam o código da página e, fora do português, o idioma dela.
+- **Privacidade, terceiros e dados fora do Brasil:** PayPal ou Stripe, só para quem contrata de fora e paga por um deles. O site não recebe dados de cartão.
+- **Termos, `#pagamento`:** um item novo. De fora do Brasil o pagamento é por PayPal ou Stripe, nas mesmas duas partes, e onde os Termos falam em Pix (inclusive devoluções) vale o meio combinado na proposta. As outras cláusulas não mudaram.
+- **Perguntas frequentes:** a resposta de pagamento diz o mesmo.

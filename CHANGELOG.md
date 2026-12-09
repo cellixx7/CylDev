@@ -11,6 +11,10 @@ Formato: `## AAAA-MM-DD: título curto (PR #n)` e, embaixo, só o que o visitant
 - Formulário, carrinho e chat aceitam WhatsApp de outro país (`+` e código do país). Antes o número ganhava um 55 na frente e chegava errado. Fora do português o código do país é obrigatório, com o erro no idioma da página.
 - Páginas traduzidas: sumiu o português que sobrava no orçamento ("0 of 5 perguntas respondidas") e os links do rodapé e das páginas de leitura não saem mais do idioma. Termos, Privacidade, Perguntas e Acessibilidade ficam inteiros em português, sem títulos soltos traduzidos.
 - Chat: nome e WhatsApp não ficam mais guardados no navegador em nenhum caso; um orçamento novo não herda serviços do anterior; "vi seu site" não vira pedido de site; cancelar durante o envio não diz mais que nada foi enviado; se o envio falhar, sempre aparecem os botões de WhatsApp e e-mail.
+- Pedido feito numa página traduzida chega ao Marcelo em português, com o idioma do visitante indicado (carrinho, formulário, WhatsApp e e-mail). A tela continua no idioma da pessoa, e o que ela digitou vai como escreveu.
+- Nos outros idiomas o pagamento é por PayPal ou Stripe, combinado na proposta, com o link enviado depois; em português segue o Pix. Termos, Privacidade, Perguntas e chat dizem o mesmo.
+- Privacidade (versão de 08/12/2026): explica quando o pedido do chat sai do aparelho e cita o idioma escolhido e o convite do chat fechado.
+- O botão temporário de copiar a conversa saiu do chat.
 - Árabe e urdu (ainda fora do ar): sem rolagem lateral, carrossel, setas, telefone e gráficos na direção certa.
 
 ### Tarefas rápidas na home
@@ -51,7 +55,6 @@ Formato: `## AAAA-MM-DD: título curto (PR #n)` e, embaixo, só o que o visitant
 - A conversa não se perde mais ao recarregar a página nem ao fechar só o painel: volta igual, com o contexto ("e o painel?", "sim"). Fica no `localStorage`, só neste aparelho, sem rede.
 - Botão "Conversas anteriores": "Nova conversa" guarda a atual na lista (até 30), que dá para reler. Só some quando a pessoa limpa os dados do site.
 - Aviso do chat, resposta "você é uma IA?" e seção do navegador na privacidade atualizados (antes diziam que a conversa não era guardada).
-- Temporário: botão "Copiar conversa (temporário)", a remover antes da entrega final.
 
 ### Assistente Cyl: mais variedade e convite no ícone
 
