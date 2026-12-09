@@ -43,6 +43,25 @@ describe("validarTelefone", () => {
     expect(validarTelefone("+33 6 12 34 56 78", true)).toEqual({ valido: true, digitos: "33612345678" });
   });
 
+  it("marca invisível colada dos contatos não transforma número de fora em brasileiro", () => {
+    expect(validarTelefone("\u202A+1 212 555 0123\u202C")).toEqual({ valido: true, digitos: "12125550123" });
+    expect(validarTelefone("\u200E+55 61 99629-1118")).toEqual({ valido: true, digitos: "5561996291118" });
+  });
+
+  it("aceita os algarismos do teclado de cada idioma", () => {
+    for (const n of ["+٩٧١ ٥٠ ١٢٣ ٤٥٦٧", "+۹۷۱ ۵۰ ۱۲۳ ۴۵۶۷", "+९७१ ५० १२३ ४५६७", "+৯৭১ ৫০ ১২৩ ৪৫৬৭", "＋９７１ ５０ １２３ ４５６７"]) {
+      expect(validarTelefone(n, true), n).toEqual({ valido: true, digitos: "971501234567" });
+    }
+  });
+
+  it("o (0) de um número de fora não entra", () => {
+    expect(validarTelefone("+44 (0)7911 123456")).toEqual({ valido: true, digitos: "447911123456" });
+  });
+
+  it("recusa número brasileiro com dígito a mais ou de outro país sem o +", () => {
+    for (const n of ["1 212 555 0123", "(61) 19629-1118", "(61) 9629-1118", "(61) 1333-4444"]) expect(validarTelefone(n).valido, n).toBe(false);
+  });
+
   it("a mensagem de erro é legível", () => {
     const r = validarTelefone("12");
     expect(r.valido).toBe(false);
