@@ -25,7 +25,8 @@ Decisões em `decisoes/idiomas.md`. Idiomas no ar: `src/shared/i18n/ativos.json`
 | [ ] | Russo, árabe, hindi, bengali e urdu já estão traduzidos (08/12/2026, `npm run ver` para ver). Falta revisão para entrar em `ativos.json` | dev e Marcelo | 25/11/2026 |
 | [x] | Privacidade corrigida (conversa do chat, idioma escolhido, convite fechado): 08/12/2026, ver `decisoes/juridico.md` | dev | 08/12/2026 |
 | [x] | Pedido feito em página traduzida chega em português, com o idioma do visitante na origem: 08/12/2026, ver `decisoes/idiomas.md` | dev | 08/12/2026 |
-| [ ] | Traduzir os textos jurídicos (`pt-juridico.txt`, 218 textos) ou manter só em português com o aviso | dev | 25/11/2026 |
+| [x] | Textos jurídicos (`pt-juridico.txt`, 218 textos) traduzidos nos 9 idiomas: 08/12/2026, ver `decisoes/idiomas.md` | dev | 25/11/2026 |
+| [ ] | **Revisão nativa dos textos jurídicos traduzidos.** Ler primeiro: desistência, cancelamento, garantia, limite de responsabilidade e dados. Termos menos seguros: correção monetária, controlador e operador, encarregado, foro, culpa grave e exercício regular de direitos. Hindi, árabe, bengali, russo e urdu são os que mais precisam | Marcelo | 08/12/2026 |
 | [x] | Preços de referência em dólar e euro: feito em 08/12/2026 (`src/content/cambio.ts`, atualização manual da cotação) | dev e Marcelo | 25/11/2026 |
 | [x] | Tarefas rápidas: US$ 33, 44 e 55 mantidos e recebimento do exterior por PayPal ou Stripe, decididos em 08/12/2026 | Marcelo | 08/12/2026 |
 | [ ] | **Receber de fora do Brasil:** ter as contas PayPal e Stripe ativas, verificadas e prontas para receber do exterior antes de divulgar as páginas traduzidas; testar criar e enviar um link de pagamento em cada uma. Sem uma delas, tirar o nome dela dos textos (traduções, Termos, privacidade, perguntas e `assistenteGuias.ts`) | Marcelo | 08/12/2026 |
@@ -104,7 +105,7 @@ Normas e links em `decisoes/juridico.md`, seção "Correções que a lei define"
 
 | | Pendência | Onde mexer | Desde |
 |---|---|---|---|
-| [ ] | **B1. Vender para União Europeia, Reino Unido e China?** Francês, espanhol, chinês e euro no ar podem atrair o GDPR (arts. 3 e 27: representante na UE) e a lei chinesa PIPL (arts. 3 e 53), e os textos jurídicos só existem em português. Recomendação: tirar `fr`, `zh` e o euro e avisar que não atende essas regiões, ou contratar representante e traduzir tudo antes | `src/shared/i18n/ativos.json`, `src/content/cambio.ts`, Termos | 08/12/2026 |
+| [ ] | **B1. Vender para União Europeia, Reino Unido e China?** Francês, espanhol, chinês e euro no ar podem atrair o GDPR (arts. 3 e 27: representante na UE) e a lei chinesa PIPL (arts. 3 e 53), e os textos jurídicos, já traduzidos, seguem só a lei brasileira. Recomendação: tirar `fr`, `zh` e o euro e avisar que não atende essas regiões, ou contratar representante antes | `src/shared/i18n/ativos.json`, `src/content/cambio.ts`, Termos | 08/12/2026 |
 | [ ] | **B2. CPF completo e endereço físico no site** (Decreto 7.962, art. 2º, I e II). O CPF mascarado e só a cidade não atendem. CPF: `site.prestador.documento.numero`. Endereço: ainda não há campo; criar `site.prestador.endereco` e mostrar no rodapé e nos Termos (não usar `cidadeUf`, que também define o foro). Ao publicar o CPF completo, tirar o "parcial" fixo em `assistenteGuias.ts` (`prestador`) | `src/content/site.ts`, `src/shared/lib/prestador.ts`, `termos.ts` | 08/12/2026 |
 | [ ] | **B3. Menores de idade:** recomendação de contratar só com maiores de 18 ou com o responsável (Código Civil, arts. 3º e 4º; LGPD, art. 14) | `termos.ts`, `privacidade.ts` | 08/12/2026 |
 | [ ] | **B4. Direitos sobre o que é entregue:** confirmar a cessão definitiva, para todos os países, e escrever assim (Lei 9.610, arts. 49 e 50; Lei 9.609, art. 4º). Hoje diz só "é seu" | `termos.ts`, `#propriedade` | 08/12/2026 |
@@ -126,6 +127,8 @@ Normas e links em `decisoes/juridico.md`, seção "Correções que a lei define"
 | [ ] | **C7.** Nota e ISS no DF, carnê-leão, IBS/CBS e IOF: o Decreto 6.306, art. 15-B, I, prevê IOF zero na entrada de receita de exportação de serviços, e `cambio.ts` usa 0,38% | contador | 08/12/2026 |
 | [ ] | **C8.** LBI, art. 63, para pessoa física; símbolo de acessibilidade no rodapé é boa prática | advogado | 08/12/2026 |
 | [ ] | **C9.** Guarda "em regra, 5 anos"; e o art. 33, IX, da LGPD para uso contínuo de EmailJS, Gmail e Netlify (os dados de acesso da Netlify têm por base o legítimo interesse, que esse inciso não cita) | advogado | 08/12/2026 |
+| [ ] | **C10.** Cláusula de prevalência: decidir se os Termos e a privacidade dizem qual versão vale quando a tradução e o português divergirem, e se isso vale contra o consumidor. Hoje nada é dito. O registro de aceite também não diz se a pessoa leu a tradução ou o original | advogado e Marcelo | 08/12/2026 |
+| [ ] | **C11.** Pontos ambíguos do português, mantidos iguais nas traduções: os prazos de 5, 7 (revisão), 10, 15 e 30 dias não dizem se são corridos ou úteis; as Perguntas dizem que as cópias são apagadas "depois da entrega" e os Termos, em até 30 dias; a privacidade descreve o chat, que não aparece nas páginas traduzidas | Marcelo e advogado | 08/12/2026 |
 
 ## Validação (Marcelo e dev)
 

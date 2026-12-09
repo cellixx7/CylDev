@@ -6,10 +6,16 @@ Formato: `## AAAA-MM-DD: título curto (PR #n)` e, embaixo, só o que o visitant
 
 ## Não publicado
 
+### Páginas de leitura traduzidas (08/12/2026)
+
+- Termos, Privacidade, Perguntas e Acessibilidade traduzidos por inteiro nos 9 idiomas (inglês, espanhol, francês e chinês no ar; hindi, árabe, bengali, russo e urdu prontos, ainda fora do ar). As leis citadas continuam as brasileiras.
+- No topo, um aviso de que a tradução foi feita com ajuda de IA, sem revisão nativa, com link para o original em português.
+- Se faltar um texto na tradução de um idioma, as quatro páginas dele voltam inteiras ao português. Como atualizar: `docs/decisoes/idiomas.md`.
+
 ### Revisão antes de publicar (08/12/2026)
 
 - Formulário, carrinho e chat aceitam WhatsApp de outro país (`+` e código do país). Antes o número ganhava um 55 na frente e chegava errado. Fora do português o código do país é obrigatório, com o erro no idioma da página.
-- Páginas traduzidas: sumiu o português que sobrava no orçamento ("0 of 5 perguntas respondidas") e os links do rodapé e das páginas de leitura não saem mais do idioma. Termos, Privacidade, Perguntas e Acessibilidade ficam inteiros em português, sem títulos soltos traduzidos.
+- Páginas traduzidas: sumiu o português que sobrava no orçamento ("0 of 5 perguntas respondidas") e os links do rodapé e das páginas de leitura não saem mais do idioma.
 - Chat: nome e WhatsApp não ficam mais guardados no navegador em nenhum caso; um orçamento novo não herda serviços do anterior; "vi seu site" não vira pedido de site; cancelar durante o envio não diz mais que nada foi enviado; se o envio falhar, sempre aparecem os botões de WhatsApp e e-mail.
 - Pedido feito numa página traduzida chega ao Marcelo em português, com o idioma do visitante indicado (carrinho, formulário, WhatsApp e e-mail). A tela continua no idioma da pessoa, e o que ela digitou vai como escreveu.
 - Nos outros idiomas o pagamento é por PayPal ou Stripe, combinado na proposta, com o link enviado depois; em português segue o Pix. Termos, Privacidade, Perguntas e chat dizem o mesmo.
@@ -29,7 +35,7 @@ Formato: `## AAAA-MM-DD: título curto (PR #n)` e, embaixo, só o que o visitant
 
 - Botão de idioma ao lado do botão de tema, com os idiomas no ar (hoje: português, inglês, espanhol, francês e chinês). Cada idioma tem o seu endereço (`/en/`, `/es/`, `/fr/`, `/zh/`); o português fica na raiz, sem prefixo.
 - Primeira visita: o site abre no idioma do navegador; se não for um dos idiomas do site, abre em inglês. A escolha pelo botão fica salva no aparelho (`localStorage`) e vale nas próximas visitas. Robôs de busca não são redirecionados.
-- Tudo é traduzido: menus, páginas, orçamento, formulário, erros, página de agradecimento e 404. Os textos jurídicos (Termos, Privacidade, Perguntas, Acessibilidade) continuam só em português nos outros idiomas, com um aviso de que vale a versão em português.
+- Tudo é traduzido: menus, páginas, orçamento, formulário, erros, página de agradecimento e 404. Os textos jurídicos também (ver "Páginas de leitura traduzidas").
 - O Assistente Cyl (chat) continua só em português; nos outros idiomas o botão dele não aparece.
 - SEO: `hreflang`, `x-default` (inglês), canonical por idioma e sitemap com as versões alternativas.
 - Como funciona e como acrescentar um idioma ou um texto: `docs/decisoes/idiomas.md`.

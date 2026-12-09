@@ -12,7 +12,7 @@
 
 **Mudou um texto em português?** Rode `node --experimental-strip-types scripts/extrair-textos.ts`, depois `scripts/cobertura.ts`; o texto novo precisa de uma linha `id tradução` em cada idioma no ar. O teste `src/shared/i18n/traducoes.test.ts` falha se faltar texto ou se um `{n}` sumir.
 
-**Textos jurídicos.** Seguem só em português nos outros idiomas, com um aviso de que vale a versão em português. Traduzir é pendência (ver `PENDENCIAS.md`).
+**Textos jurídicos.** Ficaram só em português nesta etapa; traduzidos em 08/12/2026 (última seção).
 
 **Assistente Cyl.** Só em português (motor de regras e vocabulário em português). Fora do português o botão não aparece.
 
@@ -30,7 +30,7 @@
 
 ## 08/12/2026: hindi, árabe, bengali, russo e urdu traduzidos (fora do ar); valores em dólar e euro
 
-**Traduções.** Os cinco idiomas têm o site inteiro traduzido (1095/1095, `scripts/cobertura.ts`) e `meta.json`, feitos pelo Claude, sem revisão nativa. Seguem fora de `ativos.json`: faltam revisão e, para árabe e urdu, o teste do layout da direita para a esquerda. Jurídico continua só em português.
+**Traduções.** Os cinco idiomas têm o site inteiro traduzido (1095/1095, `scripts/cobertura.ts`) e `meta.json`, feitos pelo Claude, sem revisão nativa. Seguem fora de `ativos.json`: faltam revisão e, para árabe e urdu, o teste do layout da direita para a esquerda. O jurídico foi traduzido depois, no mesmo dia (última seção).
 
 **Ver todos os idiomas.** `npm run ver` faz o build de todos os idiomas com tradução (estejam ou não em `ativos.json`) e serve o `dist/` numa porta só (4173). `npm run dev:idioma -- <código>` sobe o dev num idioma só. Os dois usam `IDIOMA_TESTE` (lista de códigos) e não mudam o site publicado.
 
@@ -40,7 +40,7 @@
 
 **O que entra na lista de tradução.** O texto dentro das expressões de um template também é trocado (antes só o de fora era, e sobrava português). Palavra solta em minúsculas é traduzida no JSX e entre crases (`estimativa`), nunca num literal com aspas, porque ali pode ser um tipo ou id. Para singular e plural, escreva as duas frases inteiras em vez de `${n === 1 ? "vaga" : "vagas"}`.
 
-**Jurídico.** Sem `juridico.txt` do idioma, os quatro arquivos jurídicos não passam pela tradução, nem os títulos que também existem no site. O texto sai com `lang="pt-BR"` e `dir="ltr"`; ao traduzir, tirar isso de `PaginaTexto.tsx` e de `seo.ts`.
+**Jurídico.** Sem `juridico.txt` do idioma, os quatro arquivos jurídicos não passam pela tradução, nem os títulos que também existem no site. Nesse caso o texto sai com `lang="pt-BR"` e `dir="ltr"`; com a tradução completa, usa o idioma e a direção da página (última seção).
 
 **Telefone.** Com `+` ou `00` e outro país, o número vai como foi digitado. Fora do português, sem código do país é recusado: "212 555 0123" viraria um número brasileiro.
 
@@ -53,3 +53,26 @@
 **Como.** `import("...?original")` traz um módulo, e tudo o que ele importa de `src/`, com os textos em português dentro do build de outro idioma (`scripts/vite-idiomas.ts`; tipos em `src/original.d.ts`). No português é o mesmo módulo, sem cópia. O carrinho remonta o pedido a partir dos ids e das respostas com essa cópia (`useEnvioEmPortugues.ts`): cerca de 16 KB (gzip), baixados só quando há serviço no carrinho; a home em inglês cresceu menos de 1 KB. Se o arquivo falhar, o pedido sai com os textos da página e o idioma indicado. Texto que só o Marcelo lê fica em `ignorar.txt`, sem tradução.
 
 **Pagamento de fora (decisão do Marcelo).** Nos outros idiomas o cliente paga por PayPal ou Stripe, a base de `cambio.ts`; em português segue o Pix. Combina-se na proposta e o link é enviado depois: o site não tem checkout, conta nem link de pagamento. Pix como recurso de um sistema vendido não mudou. Os US$ 33, 44 e 55 das tarefas rápidas foram mantidos e batem com a fórmula. O texto alternativo da imagem de divulgação não cita mais o pagamento nos outros idiomas; a imagem em si é a mesma, em português, e ainda diz "Pagamento por Pix." (ver `PENDENCIAS.md`).
+
+## 08/12/2026: páginas de leitura traduzidas
+
+**Decisão.** Termos, Privacidade, Perguntas e Acessibilidade têm tradução completa (218 textos) nos 9 idiomas, em `src/content/i18n/<idioma>/juridico.txt`. `ativos.json` e o `IDIOMA_TESTE` da Netlify não mudaram: quais idiomas ficam no ar é decisão do Marcelo. As traduções foram feitas pelo Claude, sem serviço externo e sem revisão nativa.
+
+**Tudo ou nada.** `traducoesJuridicas` (`scripts/vite-idiomas.ts`) só usa o `juridico.txt` se não faltar nenhum texto. Faltando um, as quatro páginas daquele idioma voltam inteiras ao português, com `lang="pt-BR"`, `dir="ltr"` e o aviso de que estão em português. Nunca sai página meio traduzida.
+
+**Aviso no topo.** Diz que a tradução foi feita com ajuda de IA, sem revisão nativa, e leva ao original (`/termos/?original`). O `?original` impede que a detecção de idioma devolva a pessoa à tradução. O aviso não diz qual versão prevalece: é decisão jurídica em aberto (ver `PENDENCIAS.md`).
+
+**Regras da tradução.** Mesmo sentido, sem acrescentar, tirar ou suavizar direito, dever, prazo ou valor. As leis continuam as brasileiras, com o nome traduzido e a sigla ou o número mantidos. CPF, CNPJ e nota fiscal ganham uma explicação curta entre parênteses. Números em algarismos latinos e siglas em letras latinas, em todos os idiomas, para o teste poder comparar. Desistência (7 dias) e cancelamento usam palavras diferentes; no bengali, dois textos do carrinho foram acertados por isso.
+
+**Título que também existe no site.** Vem de `textos.txt`. Se ali estiver declinado ou não servir de título, repita o id no `juridico.txt`: a troca vale só nas páginas de leitura (caso de `D7bzal`, Termos de contratação). O título em `meta.json` acompanha o da página.
+
+**Mudou um texto jurídico em português?**
+
+1. Troque a data em `versoes.ts` e registre em `juridico.md`, como sempre.
+2. Rode `node --experimental-strip-types scripts/extrair-textos.ts` e depois `scripts/cobertura.ts`: o texto mudado ganha um id novo em `pt-juridico.txt`.
+3. Em cada `juridico.txt`, troque a linha do id antigo pela do id novo, com a tradução revista.
+4. Rode `npm test`. Ele falha enquanto faltar ou sobrar id em algum idioma.
+
+Sem tempo de traduzir, apague o `juridico.txt` do idioma: as quatro páginas voltam ao português e o teste passa.
+
+**Conferência.** `src/shared/i18n/juridico.test.ts` compara cada tradução com o português: cobertura, marcadores, links, âncoras, números, incisos e siglas. Ele não julga o sentido. `e2e/leitura-idiomas.spec.ts` confere no navegador a estrutura, a direção, o aviso, o título, o hreflang, a rolagem em 375 e 1280 px, o `<noscript>` e que o texto longo não vai no JavaScript da home. Sem `IDIOMA_TESTE` ele cobre só os idiomas no ar; para os outros: `IDIOMA_TESTE=hi,ar,bn,ru,ur npm run test:e2e`.
