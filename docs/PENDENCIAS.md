@@ -55,6 +55,9 @@ Etapa 1 (motor de regras + interface) entregue em 19/11/2026; detalhes em `decis
 
 | | Pendência | Onde | Desde |
 |---|---|---|---|
+| [ ] | Testar num celular de verdade (Android e iPhone), com o teclado aberto: tocar em "Enviar pelo site" com o campo em foco. Corrigido e testado só em navegador de computador em tamanho de celular | celular, deploy preview | 08/12/2026 |
+| [ ] | Abrir o link do WhatsApp de um pedido com os 6 serviços e observações longas (cerca de 8.500 caracteres) no celular e no computador e ver se o texto chega inteiro | celular e WhatsApp Web | 08/12/2026 |
+| [ ] | Decidir se a regra dos 3 s passa a usar um relógio que não volta atrás (sugestão em `decisoes/testes-e-auditorias.md`, última seção) | `src/shared/lib/emailjs.ts` | 08/12/2026 |
 | [ ] | EmailJS: conferir no painel que o template tem os campos de `docs/emailjs-template.md` (`itens`, `total`, `observacoes`) e fazer um envio real de teste (a lista `itens` nunca foi testada de verdade) | painel do EmailJS, deploy preview | 11/11/2026 |
 | [ ] | GitHub: proteger a `main` exigindo o check `verificar` (Settings > Branches > Add branch ruleset ou "Add classic branch protection rule": branch `main`, "Require status checks to pass", escolher `verificar`). Até lá o CI roda e avisa, mas não bloqueia o merge | GitHub, Settings > Branches | 16/11/2026 |
 | [ ] | EmailJS: acrescentar `{{aviso_valor}}` no template do painel (linha sugerida em `docs/emailjs-template.md`); sem isso o aviso de valor estimado não aparece no e-mail | painel do EmailJS | 16/11/2026 |

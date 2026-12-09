@@ -6,6 +6,21 @@ Formato: `## AAAA-MM-DD: título curto (PR #n)` e, embaixo, só o que o visitant
 
 ## Não publicado
 
+### Testes hostis e correções (08/12/2026)
+
+- Carrinho no celular: o primeiro toque em "Enviar pelo site" com um campo em foco agora envia. Antes o botão saía de baixo do dedo e nada acontecia. Com muitos serviços, o painel também não rola mais inteiro ao tocar num campo.
+- Formulário, carrinho e chat não ficam mais em "Enviando…" para sempre: sem resposta em 30 segundos, o site avisa.
+- Quando a conexão cai no meio, o aviso diz que o pedido pode ter chegado, em vez de garantir que não foi. Se a pessoa enviar de novo, a origem do e-mail avisa que é um reenvio.
+- Vários envios no mesmo instante viram um só. Recarregar ou fechar a página no meio do envio pede confirmação, e voltar depois do envio não mostra mais o pedido já enviado.
+- Nada digitado se perde ao fechar o carrinho, ajustar um serviço ou trocar entre WhatsApp e e-mail. Na falha, os links de WhatsApp e e-mail do formulário levam a mensagem escrita.
+- Serviço colocado no carrinho durante o envio de outro pedido continua lá depois do sucesso.
+- Telefone: número de fora colado dos contatos não vira mais brasileiro, vale digitar com os algarismos árabes, hindis e bengalis, e número brasileiro com dígito a mais ou a menos é recusado. Nome ou mensagem só com espaços e e-mail como "joao@gmail" também.
+- Link de e-mail com o pedido limitado a 2.000 caracteres: se não couber, vai um resumo com todos os serviços e o total.
+- Chat: uma conversa nova durante um envio não recebe mais o resultado do envio anterior. Histórico estragado ou antigo não derruba mais a página.
+- Se o arquivo do chat ou do painel de exemplo não carregar, aparece um aviso; antes a página inteira ficava em branco.
+- Com o armazenamento do navegador bloqueado, quem usa o navegador em inglês consegue ficar no português. Em 320 px, russo e bengali não passam mais da tela.
+- Bateria pesada em `bateria/` (Chromium, Firefox e WebKit), fora do CI. Como rodar: `docs/decisoes/testes-e-auditorias.md`.
+
 ### Páginas de leitura traduzidas (08/12/2026)
 
 - Termos, Privacidade, Perguntas e Acessibilidade traduzidos por inteiro nos 9 idiomas (inglês, espanhol, francês e chinês no ar; hindi, árabe, bengali, russo e urdu prontos, ainda fora do ar). As leis citadas continuam as brasileiras.
