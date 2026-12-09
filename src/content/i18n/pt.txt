@@ -660,7 +660,7 @@ hMH_BJ Bot sob medida para o seu servidor
 4WIChZ Conversar sobre esse bot
 PuZHPa O bot precisa ficar ligado o tempo todo. A mensalidade cobre o monitoramento e a correção de erros: {1}% do preço de criação por mês. A hospedagem, onde o bot fica ligado, é um custo à parte, e o uso da IA, quando há, é cobrado pelo provedor na sua conta. 
 Zi393h No plano de {1} meses pago adiantado, o desconto é de {2}%.
-qvLv99 No plano de {1} meses pago adiantado, há desconto.
+NmvPxK As condições do plano de {1} meses pago adiantado, quando houver, vão na proposta.
 8WPHeZ Funcionalidade nova depois da entrega: {1} por hora.
 3ja1DE WhatsApp ou e-mail, o que for melhor para você.
 LPNAjZ CYL Sense não é afiliado à Riot Games.
@@ -833,7 +833,7 @@ d5_8Sq O que significa: {1}
 69bnNw Já incluso: {1}.
 ZrWPOT Já inclusos: {1}.
 CvnCW7 Cada a mais: + {1}.
-hF3OlA Para quem paga de fora, cerca de {1} ou {2}, já com tarifas de recebimento, câmbio e impostos. É uma estimativa: o valor final sai por escrito.
+5tt4OV Para quem paga de fora, cerca de {1} ou {2}, já com as tarifas de recebimento e o câmbio. Não inclui impostos que o seu país possa cobrar. É uma estimativa: o valor final sai por escrito.
 isr_w2 Estimativa
 HSsGKk Como chegamos a esse valor
 -stZFv a partir de
@@ -1018,7 +1018,7 @@ mVGXAS Google Sheets e e-mail
 ajh221 Testado com uma resposta de exemplo antes da entrega
 yTuhFS Tirar dados de PDFs ou e-mails para uma planilha
 ZgbxF2 Dados de PDFs ou e-mails numa planilha: valor fechado por escrito antes de pagar
-Got5CP Notas, pedidos ou mensagens se acumulando? Leio com ajuda de IA e ponho os campos que importam numa planilha só, e confiro o resultado à mão.
+dNV1NU Notas, pedidos ou mensagens se acumulando? Leio com ajuda de IA e ponho os campos que importam numa planilha só, e confiro o resultado à mão. Antes, eu digo qual ferramenta vai receber os arquivos e só uso com o seu ok.
 4bFDkr Você escolhe os campos
 6SSsOG Confiro cada linha antes de entregar
 cj2RTG Seus arquivos servem só para o seu trabalho

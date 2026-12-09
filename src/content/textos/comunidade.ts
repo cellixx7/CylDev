@@ -33,7 +33,7 @@ export const comunidade = {
       `O bot precisa ficar ligado o tempo todo. A mensalidade cobre o monitoramento e a correção de erros: ${percentualDaCriacao}% do preço de criação por mês. A hospedagem, onde o bot fica ligado, é um custo à parte, e o uso da IA, quando há, é cobrado pelo provedor na sua conta. ` +
       (descontoPlano
         ? `No plano de ${meses} meses pago adiantado, o desconto é de ${descontoPlano}%.`
-        : `No plano de ${meses} meses pago adiantado, há desconto.`),
+        : `As condições do plano de ${meses} meses pago adiantado, quando houver, vão na proposta.`),
     funcionalidadeNova: (valorHora: string) => `Funcionalidade nova depois da entrega: ${valorHora} por hora.`,
   },
   contato: {

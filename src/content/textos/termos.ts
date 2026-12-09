@@ -22,7 +22,7 @@ export const prazosDosTermos = {
   pedirRevisao: 7,
   /** Dias sem resposta do cliente para o projeto poder ser encerrado. */
   semResposta: 30,
-  /** Dias para devolver valores por Pix depois do aviso de desistência ou cancelamento. */
+  /** Dias para devolver a diferença no cancelamento depois dos 7 dias. Na desistência a devolução é imediata (CDC, art. 49). */
   devolucao: 10,
   /** Dias depois da entrega final para apagar as cópias dos arquivos do cliente. */
   apagarArquivos: 30,
@@ -76,7 +76,8 @@ export const termos: PaginaDeTexto = {
         "Conversa: você me conta o que precisa, pelo WhatsApp ou pelo Google Meet.",
         "Proposta: eu mando por escrito o que entra no serviço, o que eu preciso receber de você, o valor e a data de entrega.",
         "Aceite: o contrato começa quando você responde por escrito que aceita a proposta (por WhatsApp ou e-mail) e paga a entrada.",
-        "Se a proposta disser algo diferente destes Termos, vale a proposta, porque ela foi combinada para o seu caso.",
+        "Se a proposta disser algo diferente destes Termos, vale a proposta, porque ela foi combinada para o seu caso. Ela nunca diminui um direito que a lei garante a você.",
+        "Quando você aceita, eu confirmo imediatamente que recebi o aceite e mando uma cópia da proposta e destes Termos para você guardar.",
       ],
     },
     {
@@ -96,7 +97,7 @@ export const termos: PaginaDeTexto = {
       itens: [
         "A data de entrega vai na proposta. O prazo começa a contar quando a entrada é paga e eu recebo o material combinado (planilhas, textos, acessos).",
         "Se o material atrasar, ou se eu ficar esperando uma resposta sua para continuar, o prazo fica suspenso e a data de entrega anda pelo mesmo número de dias.",
-        "Se o atraso for meu, eu aviso antes da data e combino a nova data com você.",
+        "Se o atraso for meu, eu aviso antes da data e proponho uma nova. Se você contrata como consumidor, não é obrigado a aceitar: pode exigir a entrega, aceitar um serviço equivalente ou encerrar o contrato e receber de volta o que pagou, com correção monetária, além de indenização se tiver prejuízo (Código de Defesa do Consumidor, art. 35).",
         `Se eu ficar ${p.semResposta} dias sem resposta sua, posso encerrar o serviço. Nesse caso vale a regra de [cancelamento](#cancelamento): você paga só o que já foi feito.`,
       ],
     },
@@ -114,11 +115,11 @@ export const termos: PaginaDeTexto = {
       id: "arrependimento",
       titulo: "Desistência em 7 dias",
       texto: [
-        "Se você contrata como consumidor (pessoa física ou negócio que usa o serviço para si), pode desistir em até 7 dias corridos a contar do aceite da proposta, sem precisar explicar o motivo. É o direito de arrependimento do Código de Defesa do Consumidor (art. 49), que vale para contratação feita pela internet ou pelo WhatsApp.",
+        "Se você contrata como consumidor (pessoa física ou negócio que usa o serviço para si), pode desistir em até 7 dias corridos, contados da assinatura do contrato (aqui, o aceite da proposta) ou do recebimento do serviço, sem precisar explicar o motivo. É o direito de arrependimento do Código de Defesa do Consumidor (art. 49), que vale para contratação feita pela internet ou pelo WhatsApp.",
       ],
       itens: [
         `Para desistir, basta avisar por escrito, pelo WhatsApp ou por ${email}.`,
-        `Eu devolvo o valor pago, por Pix, em até ${p.devolucao} dias.`,
+        "Eu confirmo imediatamente, pelo mesmo canal, que recebi o seu aviso e devolvo de imediato tudo o que você pagou, com correção monetária e sem custo para você. A devolução é pelo mesmo meio do pagamento. Se foi por PayPal ou Stripe, eu peço o estorno logo que receber o aviso; o tempo até o valor aparecer para você depende deles.",
         "Eu começo o trabalho logo depois da entrada. Se, dentro dos 7 dias, eu já tiver entregado alguma etapa a seu pedido e você quiser ficar com ela, combinamos por escrito o valor dessa parte. Se não quiser, a devolução é integral e a etapa entregue deixa de poder ser usada.",
       ],
     },
@@ -130,14 +131,15 @@ export const termos: PaginaDeTexto = {
         "No cancelamento, você paga só o que já foi feito até o aviso, na proporção do serviço contratado. Eu mostro o que foi feito e entrego essa parte.",
         `Se a entrada for maior do que o trabalho já feito, eu devolvo a diferença por Pix em até ${p.devolucao} dias. Se for menor, a diferença é paga antes de eu entregar a parte pronta.`,
         "Eu posso cancelar se o material ou o pagamento combinado não chegar, ou se o pedido envolver algo ilegal. Nesses casos vale a mesma conta: fica pago só o que foi feito.",
-        "Se eu não conseguir entregar por um motivo meu, devolvo tudo o que você pagou pela parte não entregue.",
+        "Se eu não entregar por um motivo meu, o consumidor tem as mesmas escolhas do [atraso](#prazos). Se o contrato for encerrado por isso, eu devolvo o que você pagou, com correção monetária; só fica de fora a parte já entregue que você quiser manter.",
       ],
     },
     {
       id: "garantia",
       titulo: "Garantia",
       itens: [
-        "Você tem 90 dias, a contar da entrega final, para apontar defeitos: algo que não funciona como a proposta descreveu. Eu corrijo sem custo. É a garantia legal do Código de Defesa do Consumidor (art. 26).",
+        "Você tem 90 dias para apontar defeitos: algo que não funciona como a proposta descreveu. Para defeito fácil de perceber, o prazo conta da entrega final. Para defeito escondido, conta do dia em que ele aparecer. É a garantia legal do Código de Defesa do Consumidor (art. 26).",
+        "Se houver defeito, eu corrijo sem custo. O consumidor pode escolher, no lugar do conserto, a devolução do valor pago, com correção monetária, ou um abatimento proporcional no preço (art. 20). Nenhuma dessas escolhas tira o direito a indenização por prejuízo.",
         "A diferença para a revisão: revisão é ajuste de preferência (uma rodada incluída); garantia é conserto do que saiu com defeito (sem limite de rodadas dentro do prazo).",
         "A garantia cobre o que eu entreguei, do jeito que entreguei. Se o arquivo ou o código for alterado depois por você ou por outra pessoa, eu avalio o caso e aviso se o conserto entra na garantia ou se é trabalho extra.",
       ],
@@ -169,7 +171,7 @@ export const termos: PaginaDeTexto = {
       itens: [
         "Finalidade: uso os dados só para fazer o serviço contratado. Não uso para mais nada.",
         "Só o necessário: mande apenas o que o serviço precisa. Quando der, troque nomes, CPF e telefones por códigos, ou mande uma amostra. Veja [como enviar os arquivos com segurança](/perguntas/#arquivos).",
-        "Sigilo: não mostro, não vendo e não repasso os dados a ninguém. Se o serviço precisar de alguma ferramenta de terceiros que receba os dados, eu aviso antes e só uso com o seu ok.",
+        "Sigilo: não mostro nem vendo os dados, e não passo a outras pessoas. Se o serviço precisar de uma ferramenta de terceiros que receba os dados, inclusive de inteligência artificial, eu aviso antes, digo qual é e para que serve, e só uso com o seu ok.",
         "Segurança: guardo os arquivos em equipamento e em contas com acesso só meu, protegidos por senha.",
         `Exclusão: em até ${p.apagarArquivos} dias depois da entrega final eu apago as cópias dos seus arquivos de dados, a não ser que você peça por escrito para eu guardar durante a garantia ou para um serviço seguinte. O que foi entregue a você continua com você.`,
         `Incidente: se eu souber de perda, vazamento ou acesso indevido aos dados que você me passou, aviso você o quanto antes, em até ${p.avisoIncidente} dias úteis, com o que aconteceu e o que foi feito.`,
@@ -199,7 +201,7 @@ export const termos: PaginaDeTexto = {
     {
       id: "responsabilidade",
       titulo: "Limites de responsabilidade",
-      texto: ["Eu respondo pelo que eu faço. Não tenho como responder por:"],
+      texto: ["Eu respondo pelo que eu faço. Não respondo por problema causado só por você ou por terceiros, sem falha minha, como:"],
       itens: [
         "dado errado, incompleto ou desatualizado que você me mandou: o painel e a planilha mostram o que está nos seus dados;",
         "decisões de negócio tomadas a partir dos números: confira antes de decidir algo importante;",
@@ -207,8 +209,8 @@ export const termos: PaginaDeTexto = {
         "uso do que foi entregue de um jeito diferente do combinado, ou alterações feitas por outra pessoa.",
       ],
       depois: [
-        "Quando o contratante não é consumidor (contratação entre empresas, para revenda ou como insumo), a minha responsabilidade fica limitada ao valor pago pelo serviço.",
-        "Nada nestes Termos tira ou diminui direito que o Código de Defesa do Consumidor garante a você.",
+        "Só quando quem contrata não é consumidor (por exemplo, uma empresa que vai revender o que eu fizer), a minha responsabilidade fica limitada ao valor pago pelo serviço. Esse limite não vale para dano causado de propósito ou por culpa grave, nem onde a lei proíbe limitar.",
+        "Nada nestes Termos nem na proposta tira ou diminui direito que o Código de Defesa do Consumidor garante a você.",
       ],
     },
     {
@@ -231,6 +233,9 @@ export const termos: PaginaDeTexto = {
       id: "contato",
       titulo: "Contato",
       texto: [`Dúvidas sobre estes Termos: ${email} ou o [WhatsApp da página de contato](/#contato). Veja também as [perguntas frequentes](/perguntas/).`],
+      itens: [
+        "Para dúvida, reclamação, suspensão ou cancelamento de um serviço, escreva pelo e-mail ou pelo WhatsApp. Eu confirmo imediatamente o recebimento, pelo mesmo canal, e respondo em até 5 dias.",
+      ],
     },
   ],
 };

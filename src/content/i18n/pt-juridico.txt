@@ -21,7 +21,7 @@ _bJ9Y2 Se preferir, peça o orçamento direto por esses canais, sem usar o site.
 # src/content/textos/perguntasFrequentes.ts
 IMjHO4 R$ {1}
 jbu16j Sim. Depois de cada pagamento eu emito a nota fiscal de serviço.
-XuXe2H Depois de cada pagamento por Pix eu emito um recibo. Se você precisa de nota fiscal, me avise na conversa, antes da proposta.
+0Jv5mn Depois de cada pagamento eu emito um recibo. Se você precisa de nota fiscal, me avise na conversa, antes da proposta.
 cjGju0 Perguntas frequentes
 0gSSoF Atualizado em {1}.
 4S_Hvx As dúvidas mais comuns antes de pedir um orçamento. Se a sua não estiver aqui, escreva para {1} ou chame no [WhatsApp](/#contato).
@@ -37,7 +37,7 @@ sgPi5_ Quanto tempo leva?
 LXsd1k O orçamento do site já mostra uma estimativa de prazo para a maioria dos serviços. A data de entrega vai na proposta e conta a partir da entrada e do recebimento do seu material.
 a41uGr E se eu não gostar ou mudar de ideia?
 9F0MEY A entrega é por etapas, então você vê o andamento antes do fim e pode corrigir o rumo. Uma rodada de revisão já está incluída no preço.
-992rj8 Quem contrata como consumidor pode desistir em até 7 dias depois do aceite, com devolução do valor. Depois disso, dá para cancelar pagando só o que já foi feito. Veja [Desistência](/termos/#arrependimento) e [Cancelamento](/termos/#cancelamento).
+sJnR-N Quem contrata como consumidor pode desistir em até 7 dias, contados do aceite da proposta ou do recebimento do serviço, com devolução imediata de tudo o que pagou, com correção monetária. Depois disso, dá para cancelar pagando só o que já foi feito. Veja [Desistência](/termos/#arrependimento) e [Cancelamento](/termos/#cancelamento).
 DUGKqD Sobre o serviço
 OrpHTb Preciso ter algum programa pago?
 5od6DL Depende do serviço. O painel é entregue em Excel (o padrão) ou em Power BI Desktop. Compartilhar um painel do Power BI online com a equipe exige licença paga do Power BI do seu lado; no Excel isso não é preciso.
@@ -52,12 +52,12 @@ mlFv_X Mande só o que o serviço precisa. Se a planilha tiver nomes, CPF ou tel
 23frZo Prefira um link do Google Drive ou do OneDrive compartilhado só com o meu e-mail, e não um link aberto a qualquer pessoa. Depois da entrega, tire o meu acesso.
 lZr3tO Não mande senhas de banco nem de sistemas por mensagem.
 sg1zDG O que você faz com os dados dos meus clientes?
-UCriyH Uso só para fazer o serviço, guardo em sigilo, não repasso a ninguém e apago as cópias depois da entrega. Se acontecer algum incidente, eu aviso você. Está escrito em [Dados que você me passa](/termos/#dados).
+dUYlrn Uso só para fazer o serviço, guardo em sigilo e apago as cópias depois da entrega. Se o serviço precisar de uma ferramenta de terceiros que receba os dados, inclusive de inteligência artificial, eu aviso antes, digo qual é e só uso com o seu ok. Se acontecer algum incidente, eu aviso você. Está escrito em [Dados que você me passa](/termos/#dados).
 w7K26w O site guarda os meus dados ou usa cookies?
-QenViK O site não usa cookies de rastreamento nem ferramentas de análise. Ele só envia o seu nome, o WhatsApp e as respostas do orçamento quando você aperta o botão de enviar. Tudo está na [Política de privacidade](/privacidade/).
+fXguMC O site não usa cookies de rastreamento nem ferramentas de análise. Ele só envia o que você preencheu (nome, contato e as respostas do orçamento ou a mensagem) quando você aperta o botão de enviar. Tudo está na [Política de privacidade](/privacidade/).
 RaLpl4 Depois da entrega
 WqY5g- E se aparecer um defeito?
-peNndf Você tem 90 dias depois da entrega final para apontar o que não funciona como a proposta descreveu, e eu corrijo sem custo. Veja [Garantia](/termos/#garantia).
+Jx-faw Você tem 90 dias para apontar o que não funciona como a proposta descreveu: contados da entrega final ou, se o defeito estava escondido, do dia em que ele aparecer. Eu corrijo sem custo, e o consumidor pode escolher, no lugar do conserto, a devolução do valor ou um abatimento no preço. Veja [Garantia](/termos/#garantia).
 sryCpv E se eu quiser uma mudança ou algo novo?
 bvveIa Ajuste fora do que estava na proposta custa {1} por hora, sempre com o valor avisado antes de eu começar.
 Rc3uMc O arquivo é meu?
@@ -74,7 +74,7 @@ Ec7DXQ Se você enviar um pedido pelo site (pelo carrinho ou pelo Assistente Cyl
 N8Nyyw Se você usar o formulário de contato: o seu nome, o WhatsApp ou o e-mail que escolher para a resposta, e a mensagem.
 KfLKsW Se você me chamar pelo WhatsApp: o que você escrever na conversa, junto com o número e o nome do seu perfil.
 QbOWnn Os campos de mensagem e de observações são livres: não escreva senhas, dados de saúde nem dados de outras pessoas neles. Se escrever, eu só uso para responder o pedido.
-bEZB5p No pedido pelo site, o e-mail leva também a data das versões dos Termos e desta política que estavam publicadas quando você enviou (o registro do aviso de concordância) e um código fixo da página de onde o pedido saiu, sem o seu endereço de IP nem dados do seu aparelho.
+rYkuri No pedido pelo site, o e-mail leva também a data das versões dos Termos e desta política que estavam publicadas quando você enviou (o registro do aviso de concordância) e um código fixo da página de onde o pedido saiu. O e-mail que chega a mim não leva o seu endereço IP nem dados do seu aparelho.
 IFtp9L No formulário de contato e nas mensagens que o site já deixa escritas para o WhatsApp e o e-mail vai também esse código da página. Se ela não estiver em português, vai junto o idioma dela, para eu saber em que idioma responder.
 Xyd0dP O site não pede mais nada do que isso, e nada é enviado até você apertar o botão.
 SmBS8j Para que eu uso e com que base na lei
@@ -85,7 +85,7 @@ WTuuSD Guardar a proposta, o aceite e os comprovantes de pagamento: cumprimento 
 L5juy2 Dados técnicos de acesso registrados pela hospedagem, como o endereço IP: legítimo interesse em manter o site seguro e no ar (art. 7º, IX).
 q9eHRl Não uso os seus dados para anúncio, não monto perfil e não vendo nem repasso a ninguém para isso.
 QUzBG_ Por onde os dados passam
-Q5pxBe EmailJS: serviço que entrega o formulário do site no meu e-mail. O envio passa pelos servidores dele, que ficam fora do Brasil.
+PcDhDZ EmailJS: serviço que entrega o formulário do site no meu e-mail. Os servidores dele ficam nos Estados Unidos e, segundo a política dele, os dados do envio podem ficar guardados lá por 30 dias. Ao receber o envio, ele também recebe o seu endereço IP, que pode guardar por um tempo para evitar abuso e fraude.
 n74N8O WhatsApp: se você usar o botão do WhatsApp, a mensagem sai do seu aparelho pelo próprio WhatsApp, que tem a política dele.
 heK41W Netlify: hospeda o site e pode registrar dados técnicos de acesso, como o endereço IP, conforme a política dela.
 9cgDRy Gmail: é onde os pedidos chegam e ficam guardados.
@@ -93,7 +93,7 @@ oyeBVE PayPal ou Stripe: só se você contratar de fora do Brasil e pagar por um
 lNUf_5 As fontes do site ficam no próprio site: nenhuma fonte, estatística ou rastreador de terceiros é carregado.
 TOyWkl Links para outros sites (WhatsApp, o repositório do CylBot no GitHub e a ANPD em gov.br) abrem fora deste site; a partir dali valem as regras de cada um.
 0AcQLL Dados fora do Brasil
-Vaw-qm EmailJS, Netlify, WhatsApp e Gmail (e PayPal ou Stripe, se você pagar por um deles) guardam ou processam dados em servidores fora do Brasil. Isso é uma transferência internacional de dados, que a LGPD permite nas hipóteses do art. 33. Aqui ela acontece porque é necessária para responder o seu pedido e executar o contrato (art. 33, IX).
+wCJEjf EmailJS, Netlify, WhatsApp e Gmail (e PayPal ou Stripe, se você pagar por um deles) guardam ou processam dados em servidores fora do Brasil. Isso é uma transferência internacional de dados, que a LGPD permite nas hipóteses do art. 33. Aqui ela acontece porque é necessária para responder o seu pedido, executar o contrato e cumprir obrigações legais (art. 33, IX). Cada empresa recebe os dados para a função descrita em [Por onde os dados passam](#terceiros), pelo tempo que está em [Por quanto tempo eu guardo](#guarda) e na política dela.
 yq4UOE O que fica no seu navegador
 d-OFtA O carrinho fica no sessionStorage, só enquanto a aba está aberta, para não se perder ao trocar de página. Ele guarda apenas os serviços escolhidos e as respostas do orçamento; nunca o nome, o telefone nem as observações. É apagado depois de um envio com sucesso.
 edqvza O tema claro ou escuro e o idioma que você escolher ficam no localStorage, para valer nas próximas visitas.
@@ -116,11 +116,12 @@ OZr8_e pedir a portabilidade dos dados;
 qgm-RZ pedir a eliminação dos dados tratados com o seu consentimento;
 Djtsuk saber com quem os dados foram compartilhados;
 Wu37L0 saber que pode negar um consentimento e o que acontece se negar;
-xGMDMq revogar um consentimento que tenha dado.
+k1Iomz revogar um consentimento que tenha dado;
+5_uE0k se opor a um uso dos seus dados feito sem consentimento, quando ele descumprir a lei.
 VqTRVm Como pedir para apagar ou saber o que tenho
 CmxrVz Escreva para {1} dizendo o que você quer: ver, corrigir ou apagar os seus dados. Eu respondo em até {2} dias e apago o que estiver comigo, inclusive o registro do envio no painel do EmailJS, se houver.
 qUe1Xk Só fica guardado o que a lei me obriga a manter, como os comprovantes de um serviço já prestado, e eu aviso quando for o caso.
-VfxJYm Se você achar que eu não resolvi, pode reclamar na Autoridade Nacional de Proteção de Dados (ANPD), em [gov.br/anpd](https://www.gov.br/anpd).
+d3iw3j Se você achar que eu não resolvi, pode reclamar na Agência Nacional de Proteção de Dados (ANPD), em [gov.br/anpd](https://www.gov.br/anpd), ou nos órgãos de defesa do consumidor, como o Procon.
 CXo3wr Mudanças nesta política
 UxHwCb Se eu mudar o que faço com os dados (por exemplo, se o site passar a usar alguma ferramenta de estatística), este texto muda antes, e a data da versão no topo da página muda junto. A versão publicada aqui é a que vale.
 # src/content/textos/termos.ts
@@ -145,7 +146,8 @@ YAc1p_ Enviar um pedido pelo site ou pelo WhatsApp ainda não é contrato e não
 OftPlg Conversa: você me conta o que precisa, pelo WhatsApp ou pelo Google Meet.
 cNqESw Proposta: eu mando por escrito o que entra no serviço, o que eu preciso receber de você, o valor e a data de entrega.
 CVCKoF Aceite: o contrato começa quando você responde por escrito que aceita a proposta (por WhatsApp ou e-mail) e paga a entrada.
-owJo6e Se a proposta disser algo diferente destes Termos, vale a proposta, porque ela foi combinada para o seu caso.
+VwmfmC Se a proposta disser algo diferente destes Termos, vale a proposta, porque ela foi combinada para o seu caso. Ela nunca diminui um direito que a lei garante a você.
+ObAPw_ Quando você aceita, eu confirmo imediatamente que recebi o aceite e mando uma cópia da proposta e destes Termos para você guardar.
 le8Cpg O pagamento é por Pix, em duas partes: 50% de entrada, e eu começo o trabalho depois dela; e 50% antes de eu liberar os arquivos finais ou publicar no seu endereço.
 Mnx2ve Se você contrata de fora do Brasil, o pagamento é por PayPal ou Stripe, nas mesmas duas partes: o meio fica combinado na proposta, e eu envio o link de pagamento depois. Nesse caso, onde estes Termos falam em Pix, inclusive nas devoluções, vale o meio combinado na proposta.
 FGKLjO Trabalho fora do que está na proposta custa {1} por hora. Eu só faço esse trabalho extra depois de avisar o valor e de você concordar por escrito.
@@ -153,7 +155,7 @@ FGKLjO Trabalho fora do que está na proposta custa {1} por hora. Eu só faço e
 4_vte_ Prazos
 WkXw2t A data de entrega vai na proposta. O prazo começa a contar quando a entrada é paga e eu recebo o material combinado (planilhas, textos, acessos).
 2nBwu1 Se o material atrasar, ou se eu ficar esperando uma resposta sua para continuar, o prazo fica suspenso e a data de entrega anda pelo mesmo número de dias.
-rPh6qr Se o atraso for meu, eu aviso antes da data e combino a nova data com você.
+PfgCLA Se o atraso for meu, eu aviso antes da data e proponho uma nova. Se você contrata como consumidor, não é obrigado a aceitar: pode exigir a entrega, aceitar um serviço equivalente ou encerrar o contrato e receber de volta o que pagou, com correção monetária, além de indenização se tiver prejuízo (Código de Defesa do Consumidor, art. 35).
 ijhdMz Se eu ficar {1} dias sem resposta sua, posso encerrar o serviço. Nesse caso vale a regra de [cancelamento](#cancelamento): você paga só o que já foi feito.
 lAu2Ob Revisões e ajustes
 fcl6Lv A entrega é feita por etapas: você vê o andamento antes do fim e pode corrigir o rumo.
@@ -161,18 +163,19 @@ fcl6Lv A entrega é feita por etapas: você vê o andamento antes do fim e pode 
 FmNrKq Não entra na revisão: pedir algo que não estava na proposta, mudar de ideia sobre o que foi combinado ou pedir novas rodadas. Isso é trabalho extra, a {1} por hora, sempre com o valor avisado antes.
 x_Yw1D Corrigir defeito não é revisão e não tem custo: veja a [garantia](#garantia).
 B_IPne Desistência em 7 dias
-4qcz_6 Se você contrata como consumidor (pessoa física ou negócio que usa o serviço para si), pode desistir em até 7 dias corridos a contar do aceite da proposta, sem precisar explicar o motivo. É o direito de arrependimento do Código de Defesa do Consumidor (art. 49), que vale para contratação feita pela internet ou pelo WhatsApp.
+HZ8l1I Se você contrata como consumidor (pessoa física ou negócio que usa o serviço para si), pode desistir em até 7 dias corridos, contados da assinatura do contrato (aqui, o aceite da proposta) ou do recebimento do serviço, sem precisar explicar o motivo. É o direito de arrependimento do Código de Defesa do Consumidor (art. 49), que vale para contratação feita pela internet ou pelo WhatsApp.
 5VUKzV Para desistir, basta avisar por escrito, pelo WhatsApp ou por {1}.
-7X4Dps Eu devolvo o valor pago, por Pix, em até {1} dias.
+9PJw9G Eu confirmo imediatamente, pelo mesmo canal, que recebi o seu aviso e devolvo de imediato tudo o que você pagou, com correção monetária e sem custo para você. A devolução é pelo mesmo meio do pagamento. Se foi por PayPal ou Stripe, eu peço o estorno logo que receber o aviso; o tempo até o valor aparecer para você depende deles.
 4QG9CA Eu começo o trabalho logo depois da entrada. Se, dentro dos 7 dias, eu já tiver entregado alguma etapa a seu pedido e você quiser ficar com ela, combinamos por escrito o valor dessa parte. Se não quiser, a devolução é integral e a etapa entregue deixa de poder ser usada.
 Ah47hi Cancelamento depois dos 7 dias
 8glM7J Você pode cancelar a qualquer momento, avisando por escrito.
 V3HPfK No cancelamento, você paga só o que já foi feito até o aviso, na proporção do serviço contratado. Eu mostro o que foi feito e entrego essa parte.
 adf2Wa Se a entrada for maior do que o trabalho já feito, eu devolvo a diferença por Pix em até {1} dias. Se for menor, a diferença é paga antes de eu entregar a parte pronta.
 qpTYnP Eu posso cancelar se o material ou o pagamento combinado não chegar, ou se o pedido envolver algo ilegal. Nesses casos vale a mesma conta: fica pago só o que foi feito.
-9DvFvo Se eu não conseguir entregar por um motivo meu, devolvo tudo o que você pagou pela parte não entregue.
+mQOhKZ Se eu não entregar por um motivo meu, o consumidor tem as mesmas escolhas do [atraso](#prazos). Se o contrato for encerrado por isso, eu devolvo o que você pagou, com correção monetária; só fica de fora a parte já entregue que você quiser manter.
 JQJy-E Garantia
-2PmVWz Você tem 90 dias, a contar da entrega final, para apontar defeitos: algo que não funciona como a proposta descreveu. Eu corrijo sem custo. É a garantia legal do Código de Defesa do Consumidor (art. 26).
+G5Mak2 Você tem 90 dias para apontar defeitos: algo que não funciona como a proposta descreveu. Para defeito fácil de perceber, o prazo conta da entrega final. Para defeito escondido, conta do dia em que ele aparecer. É a garantia legal do Código de Defesa do Consumidor (art. 26).
+IVh-Ak Se houver defeito, eu corrijo sem custo. O consumidor pode escolher, no lugar do conserto, a devolução do valor pago, com correção monetária, ou um abatimento proporcional no preço (art. 20). Nenhuma dessas escolhas tira o direito a indenização por prejuízo.
 O_fq4T A diferença para a revisão: revisão é ajuste de preferência (uma rodada incluída); garantia é conserto do que saiu com defeito (sem limite de rodadas dentro do prazo).
 bjVup6 A garantia cobre o que eu entreguei, do jeito que entreguei. Se o arquivo ou o código for alterado depois por você ou por outra pessoa, eu avalio o caso e aviso se o conserto entra na garantia ou se é trabalho extra.
 KkNumw De quem é o que eu entrego
@@ -187,7 +190,7 @@ PQTu98 Dados que você me passa
 0Pk2BI Para arrumar uma planilha ou montar um painel, eu posso receber dados pessoais dos seus clientes e funcionários. Pela Lei Geral de Proteção de Dados (LGPD), nesses dados você é o controlador e eu sou o operador (art. 39): eu trato os dados em seu nome, seguindo o que combinamos.
 iwCMU3 Finalidade: uso os dados só para fazer o serviço contratado. Não uso para mais nada.
 JsDQgP Só o necessário: mande apenas o que o serviço precisa. Quando der, troque nomes, CPF e telefones por códigos, ou mande uma amostra. Veja [como enviar os arquivos com segurança](/perguntas/#arquivos).
-6BoyyA Sigilo: não mostro, não vendo e não repasso os dados a ninguém. Se o serviço precisar de alguma ferramenta de terceiros que receba os dados, eu aviso antes e só uso com o seu ok.
+sDfVza Sigilo: não mostro nem vendo os dados, e não passo a outras pessoas. Se o serviço precisar de uma ferramenta de terceiros que receba os dados, inclusive de inteligência artificial, eu aviso antes, digo qual é e para que serve, e só uso com o seu ok.
 Kt04zQ Segurança: guardo os arquivos em equipamento e em contas com acesso só meu, protegidos por senha.
 nb51kS Exclusão: em até {1} dias depois da entrega final eu apago as cópias dos seus arquivos de dados, a não ser que você peça por escrito para eu guardar durante a garantia ou para um serviço seguinte. O que foi entregue a você continua com você.
 oYXqMl Incidente: se eu souber de perda, vazamento ou acesso indevido aos dados que você me passou, aviso você o quanto antes, em até {1} dias úteis, com o que aconteceu e o que foi feito.
@@ -201,15 +204,14 @@ ggMEt2 Os bots têm, além do preço de criação, uma mensalidade de {1}% do pr
 YroBc1 A hospedagem, onde o bot fica ligado, é um custo à parte. O uso de inteligência artificial, quando houver, é cobrado pelo provedor na sua conta.
 S_cBiX Funcionalidade nova depois da entrega custa {1} por hora.
 rkwE-B Você pode cancelar a mensalidade a qualquer momento, avisando por escrito, sem multa. O cancelamento vale a partir do fim do mês já pago. Depois disso eu deixo de monitorar e de corrigir o bot.
-NmvPxK As condições do plano de {1} meses pago adiantado, quando houver, vão na proposta.
 rEYuzm Limites de responsabilidade
-8ZmL7l Eu respondo pelo que eu faço. Não tenho como responder por:
+Bhy2a5 Eu respondo pelo que eu faço. Não respondo por problema causado só por você ou por terceiros, sem falha minha, como:
 jPslJq dado errado, incompleto ou desatualizado que você me mandou: o painel e a planilha mostram o que está nos seus dados;
 CZrOY4 decisões de negócio tomadas a partir dos números: confira antes de decidir algo importante;
 uZlXBF serviços de terceiros que saírem do ar ou mudarem as regras (hospedagem, Discord, Microsoft, provedores de IA);
 O1rhHU uso do que foi entregue de um jeito diferente do combinado, ou alterações feitas por outra pessoa.
-u4LVIf Quando o contratante não é consumidor (contratação entre empresas, para revenda ou como insumo), a minha responsabilidade fica limitada ao valor pago pelo serviço.
-_cA6ot Nada nestes Termos tira ou diminui direito que o Código de Defesa do Consumidor garante a você.
+acl-la Só quando quem contrata não é consumidor (por exemplo, uma empresa que vai revender o que eu fizer), a minha responsabilidade fica limitada ao valor pago pelo serviço. Esse limite não vale para dano causado de propósito ou por culpa grave, nem onde a lei proíbe limitar.
+pgGXAU Nada nestes Termos nem na proposta tira ou diminui direito que o Código de Defesa do Consumidor garante a você.
 16hFHS Mudanças nestes Termos
 xrGdDS Eu posso atualizar estes Termos. A data da versão fica no topo da página. Para cada serviço vale a versão que estava publicada no dia em que você aceitou a proposta; mudança posterior não altera o que já foi combinado.
 9jb7OP Lei e foro
@@ -217,3 +219,4 @@ tNUUFT Estes Termos seguem a lei brasileira.
 VR0Trs Antes de qualquer coisa, fale comigo: a maioria dos problemas se resolve na conversa.
 CZ9TZY Se for preciso ir à Justiça, o consumidor pode usar o foro da cidade onde mora. Nos demais casos, fica escolhido {1}.
 aVg_TE Dúvidas sobre estes Termos: {1} ou o [WhatsApp da página de contato](/#contato). Veja também as [perguntas frequentes](/perguntas/).
+5gw4DY Para dúvida, reclamação, suspensão ou cancelamento de um serviço, escreva pelo e-mail ou pelo WhatsApp. Eu confirmo imediatamente o recebimento, pelo mesmo canal, e respondo em até 5 dias.

@@ -131,7 +131,7 @@ export const orcamento = {
   /** Referência em dólar e euro para quem paga de fora (só aparece fora do português; ver content/cambio.ts). */
   moeda: {
     referencia: (dolar: string, euro: string) =>
-      `Para quem paga de fora, cerca de ${dolar} ou ${euro}, já com tarifas de recebimento, câmbio e impostos. É uma estimativa: o valor final sai por escrito.`,
+      `Para quem paga de fora, cerca de ${dolar} ou ${euro}, já com as tarifas de recebimento e o câmbio. Não inclui impostos que o seu país possa cobrar. É uma estimativa: o valor final sai por escrito.`,
   },
   estimativa: {
     titulo: "Estimativa",

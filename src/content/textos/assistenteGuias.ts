@@ -66,7 +66,7 @@ export const guias = {
     exterior: "De fora do Brasil, o pagamento é por PayPal ou Stripe, nas mesmas duas partes: o meio fica combinado na proposta, e o Marcelo envia o link depois.",
     /** O comprovante depende de `site.prestador.comprovante` (recibo ou nota), como nas perguntas frequentes e nos Termos. */
     comprovante: {
-      recibo: "Depois de cada pagamento por Pix, o Marcelo emite um recibo. Se precisar de nota fiscal, basta avisar na conversa, antes da proposta.",
+      recibo: "Depois de cada pagamento, o Marcelo emite um recibo. Se precisar de nota fiscal, basta avisar na conversa, antes da proposta.",
       nota: "Depois de cada pagamento, o Marcelo emite a nota fiscal de serviço.",
     },
     extra:
@@ -113,7 +113,7 @@ export const guias = {
     intro: "Em linguagem simples:",
     revisao: "Revisão: uma rodada de revisão já está incluída no preço. Vale mandar os ajustes de uma vez.",
     /** `dias` vem do texto das perguntas frequentes (a garantia), nunca escrito aqui. */
-    defeito: (dias: string) => `Defeito: são ${dias} dias, a contar da entrega final, para apontar o que não funciona como a proposta descreveu, e o Marcelo corrige sem custo.`,
+    defeito: (dias: string) => `Defeito: são ${dias} dias para apontar o que não funciona como a proposta descreveu, contados da entrega final ou, se o defeito estava escondido, do dia em que ele aparecer. O Marcelo corrige sem custo, e o consumidor pode preferir a devolução do valor ou um abatimento no preço.`,
     ajuste: (hora: string) => `Mudança nova ou algo fora da proposta: ${hora} por hora, sempre com o valor avisado antes de começar.`,
     arquivo: "O arquivo é seu: depois do pagamento integral, dá para usar e alterar à vontade.",
     botsTitulo: "Bots de Discord têm mensalidade (valores-base):",

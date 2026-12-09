@@ -15,7 +15,7 @@ const hora = `R$ ${VALOR_HORA_EXTRA}`;
 const comprovante =
   site.prestador.comprovante === "nota"
     ? "Sim. Depois de cada pagamento eu emito a nota fiscal de serviço."
-    : "Depois de cada pagamento por Pix eu emito um recibo. Se você precisa de nota fiscal, me avise na conversa, antes da proposta.";
+    : "Depois de cada pagamento eu emito um recibo. Se você precisa de nota fiscal, me avise na conversa, antes da proposta.";
 
 export const perguntasFrequentes: PaginaDeTexto = {
   titulo: "Perguntas frequentes",
@@ -51,7 +51,7 @@ export const perguntasFrequentes: PaginaDeTexto = {
           titulo: "E se eu não gostar ou mudar de ideia?",
           texto: [
             "A entrega é por etapas, então você vê o andamento antes do fim e pode corrigir o rumo. Uma rodada de revisão já está incluída no preço.",
-            "Quem contrata como consumidor pode desistir em até 7 dias depois do aceite, com devolução do valor. Depois disso, dá para cancelar pagando só o que já foi feito. Veja [Desistência](/termos/#arrependimento) e [Cancelamento](/termos/#cancelamento).",
+            "Quem contrata como consumidor pode desistir em até 7 dias, contados do aceite da proposta ou do recebimento do serviço, com devolução imediata de tudo o que pagou, com correção monetária. Depois disso, dá para cancelar pagando só o que já foi feito. Veja [Desistência](/termos/#arrependimento) e [Cancelamento](/termos/#cancelamento).",
           ],
         },
       ],
@@ -91,11 +91,11 @@ export const perguntasFrequentes: PaginaDeTexto = {
         },
         {
           titulo: "O que você faz com os dados dos meus clientes?",
-          texto: ["Uso só para fazer o serviço, guardo em sigilo, não repasso a ninguém e apago as cópias depois da entrega. Se acontecer algum incidente, eu aviso você. Está escrito em [Dados que você me passa](/termos/#dados)."],
+          texto: ["Uso só para fazer o serviço, guardo em sigilo e apago as cópias depois da entrega. Se o serviço precisar de uma ferramenta de terceiros que receba os dados, inclusive de inteligência artificial, eu aviso antes, digo qual é e só uso com o seu ok. Se acontecer algum incidente, eu aviso você. Está escrito em [Dados que você me passa](/termos/#dados)."],
         },
         {
           titulo: "O site guarda os meus dados ou usa cookies?",
-          texto: ["O site não usa cookies de rastreamento nem ferramentas de análise. Ele só envia o seu nome, o WhatsApp e as respostas do orçamento quando você aperta o botão de enviar. Tudo está na [Política de privacidade](/privacidade/)."],
+          texto: ["O site não usa cookies de rastreamento nem ferramentas de análise. Ele só envia o que você preencheu (nome, contato e as respostas do orçamento ou a mensagem) quando você aperta o botão de enviar. Tudo está na [Política de privacidade](/privacidade/)."],
         },
       ],
     },
@@ -105,7 +105,7 @@ export const perguntasFrequentes: PaginaDeTexto = {
       blocos: [
         {
           titulo: "E se aparecer um defeito?",
-          texto: ["Você tem 90 dias depois da entrega final para apontar o que não funciona como a proposta descreveu, e eu corrijo sem custo. Veja [Garantia](/termos/#garantia)."],
+          texto: ["Você tem 90 dias para apontar o que não funciona como a proposta descreveu: contados da entrega final ou, se o defeito estava escondido, do dia em que ele aparecer. Eu corrijo sem custo, e o consumidor pode escolher, no lugar do conserto, a devolução do valor ou um abatimento no preço. Veja [Garantia](/termos/#garantia)."],
         },
         {
           titulo: "E se eu quiser uma mudança ou algo novo?",

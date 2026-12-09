@@ -43,7 +43,7 @@ export const privacidade: PaginaDeTexto = {
         "Se você usar o formulário de contato: o seu nome, o WhatsApp ou o e-mail que escolher para a resposta, e a mensagem.",
         "Se você me chamar pelo WhatsApp: o que você escrever na conversa, junto com o número e o nome do seu perfil.",
         "Os campos de mensagem e de observações são livres: não escreva senhas, dados de saúde nem dados de outras pessoas neles. Se escrever, eu só uso para responder o pedido.",
-        "No pedido pelo site, o e-mail leva também a data das versões dos Termos e desta política que estavam publicadas quando você enviou (o registro do aviso de concordância) e um código fixo da página de onde o pedido saiu, sem o seu endereço de IP nem dados do seu aparelho.",
+        "No pedido pelo site, o e-mail leva também a data das versões dos Termos e desta política que estavam publicadas quando você enviou (o registro do aviso de concordância) e um código fixo da página de onde o pedido saiu. O e-mail que chega a mim não leva o seu endereço IP nem dados do seu aparelho.",
         "No formulário de contato e nas mensagens que o site já deixa escritas para o WhatsApp e o e-mail vai também esse código da página. Se ela não estiver em português, vai junto o idioma dela, para eu saber em que idioma responder.",
         "O site não pede mais nada do que isso, e nada é enviado até você apertar o botão.",
       ],
@@ -64,7 +64,7 @@ export const privacidade: PaginaDeTexto = {
       id: "terceiros",
       titulo: "Por onde os dados passam",
       itens: [
-        "EmailJS: serviço que entrega o formulário do site no meu e-mail. O envio passa pelos servidores dele, que ficam fora do Brasil.",
+        "EmailJS: serviço que entrega o formulário do site no meu e-mail. Os servidores dele ficam nos Estados Unidos e, segundo a política dele, os dados do envio podem ficar guardados lá por 30 dias. Ao receber o envio, ele também recebe o seu endereço IP, que pode guardar por um tempo para evitar abuso e fraude.",
         "WhatsApp: se você usar o botão do WhatsApp, a mensagem sai do seu aparelho pelo próprio WhatsApp, que tem a política dele.",
         "Netlify: hospeda o site e pode registrar dados técnicos de acesso, como o endereço IP, conforme a política dela.",
         "Gmail: é onde os pedidos chegam e ficam guardados.",
@@ -77,7 +77,7 @@ export const privacidade: PaginaDeTexto = {
       id: "internacional",
       titulo: "Dados fora do Brasil",
       texto: [
-        "EmailJS, Netlify, WhatsApp e Gmail (e PayPal ou Stripe, se você pagar por um deles) guardam ou processam dados em servidores fora do Brasil. Isso é uma transferência internacional de dados, que a LGPD permite nas hipóteses do art. 33. Aqui ela acontece porque é necessária para responder o seu pedido e executar o contrato (art. 33, IX).",
+        "EmailJS, Netlify, WhatsApp e Gmail (e PayPal ou Stripe, se você pagar por um deles) guardam ou processam dados em servidores fora do Brasil. Isso é uma transferência internacional de dados, que a LGPD permite nas hipóteses do art. 33. Aqui ela acontece porque é necessária para responder o seu pedido, executar o contrato e cumprir obrigações legais (art. 33, IX). Cada empresa recebe os dados para a função descrita em [Por onde os dados passam](#terceiros), pelo tempo que está em [Por quanto tempo eu guardo](#guarda) e na política dela.",
       ],
     },
     {
@@ -120,7 +120,8 @@ export const privacidade: PaginaDeTexto = {
         "pedir a eliminação dos dados tratados com o seu consentimento;",
         "saber com quem os dados foram compartilhados;",
         "saber que pode negar um consentimento e o que acontece se negar;",
-        "revogar um consentimento que tenha dado.",
+        "revogar um consentimento que tenha dado;",
+        "se opor a um uso dos seus dados feito sem consentimento, quando ele descumprir a lei.",
       ],
     },
     {
@@ -129,7 +130,7 @@ export const privacidade: PaginaDeTexto = {
       itens: [
         `Escreva para ${email} dizendo o que você quer: ver, corrigir ou apagar os seus dados. Eu respondo em até ${prazosDaPrivacidade.respostaAoTitular} dias e apago o que estiver comigo, inclusive o registro do envio no painel do EmailJS, se houver.`,
         "Só fica guardado o que a lei me obriga a manter, como os comprovantes de um serviço já prestado, e eu aviso quando for o caso.",
-        "Se você achar que eu não resolvi, pode reclamar na Autoridade Nacional de Proteção de Dados (ANPD), em [gov.br/anpd](https://www.gov.br/anpd).",
+        "Se você achar que eu não resolvi, pode reclamar na Agência Nacional de Proteção de Dados (ANPD), em [gov.br/anpd](https://www.gov.br/anpd), ou nos órgãos de defesa do consumidor, como o Procon.",
       ],
     },
     {

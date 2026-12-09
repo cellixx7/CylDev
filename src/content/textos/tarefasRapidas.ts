@@ -32,7 +32,7 @@ export const tarefasRapidas = {
       id: "extrair",
       nome: "Tirar dados de PDFs ou e-mails para uma planilha",
       valor: "Dados de PDFs ou e-mails numa planilha: valor fechado por escrito antes de pagar",
-      texto: "Notas, pedidos ou mensagens se acumulando? Leio com ajuda de IA e ponho os campos que importam numa planilha só, e confiro o resultado à mão.",
+      texto: "Notas, pedidos ou mensagens se acumulando? Leio com ajuda de IA e ponho os campos que importam numa planilha só, e confiro o resultado à mão. Antes, eu digo qual ferramenta vai receber os arquivos e só uso com o seu ok.",
       pontos: ["Você escolhe os campos", "Confiro cada linha antes de entregar", "Seus arquivos servem só para o seu trabalho"],
     },
   ],

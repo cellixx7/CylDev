@@ -7,6 +7,7 @@ import { versoes, type PaginaDeTexto } from "./textos";
 import { acessibilidade } from "./textos/acessibilidade";
 import { perguntasFrequentes } from "./textos/perguntasFrequentes";
 import { prazosDaPrivacidade, privacidade } from "./textos/privacidade";
+import { tarefasRapidas } from "./textos/tarefasRapidas";
 import { prazosDosTermos, termos } from "./textos/termos";
 
 describe("política de privacidade", () => {
@@ -63,6 +64,27 @@ describe("termos de contratação", () => {
     const p = prazosDosTermos;
     for (const trecho of [`até ${p.pedirRevisao} dias depois da entrega`, `${p.semResposta} dias sem resposta`, `em até ${p.devolucao} dias`, `em até ${p.apagarArquivos} dias depois da entrega final`, `em até ${p.avisoIncidente} dias úteis`])
       expect(tudo, trecho).toContain(trecho);
+  });
+
+  it("diz o que a lei garante na desistência, na garantia e no atraso, nos Termos e nas perguntas", () => {
+    const secao = (id: string) => JSON.stringify(termos.secoes.find((s) => s.id === id));
+    // CDC, art. 49: devolução imediata e corrigida, sem prazo em dias; conta do aceite ou do recebimento.
+    expect(secao("arrependimento")).toMatch(/ou do recebimento do serviço/);
+    expect(secao("arrependimento")).toMatch(/devolvo de imediato tudo o que você pagou, com correção monetária/);
+    expect(secao("arrependimento")).not.toMatch(/em até \d+ dias\./);
+    // CDC, arts. 20, 26 e 35; Decreto 7.962/2013, art. 4º.
+    expect(secao("garantia")).toMatch(/defeito escondido.*devolução do valor pago.*abatimento/);
+    expect(secao("prazos")).toMatch(/exigir a entrega, aceitar um serviço equivalente ou encerrar/);
+    expect(secao("contato")).toContain("respondo em até 5 dias");
+    const perguntas = JSON.stringify(perguntasFrequentes);
+    expect(perguntas).toMatch(/ou do recebimento do serviço, com devolução imediata/);
+    expect(perguntas).toMatch(/se o defeito estava escondido/);
+  });
+
+  it("ferramenta de terceiros, inclusive de IA, só com aviso antes e ok do cliente: Termos, perguntas e card da tarefa", () => {
+    for (const pagina of [termos, perguntasFrequentes]) expect(JSON.stringify(pagina)).toMatch(/inclusive de inteligência artificial, eu aviso antes[^"]*só uso com o seu ok/);
+    expect(tarefasRapidas.itens.find((i) => i.id === "extrair")!.texto).toMatch(/IA.*só uso com o seu ok/);
+    expect(JSON.stringify(perguntasFrequentes)).not.toContain("não repasso a ninguém");
   });
 
   it("sem CPF ou CNPJ em site.ts, diz que o documento vai na proposta; com ele, mostra o número", () => {

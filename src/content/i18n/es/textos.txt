@@ -643,7 +643,7 @@ hMH_BJ Bot a medida para tu servidor
 4WIChZ Conversar sobre este bot
 PuZHPa El bot necesita estar encendido todo el tiempo. La mensualidad cubre el monitoreo y la corrección de errores: {1} % del precio de creación por mes. El alojamiento, donde el bot permanece encendido, es un costo aparte, y el uso de la IA, cuando lo hay, lo cobra el proveedor en tu cuenta. 
 Zi393h En el plan de {1} meses pagado por adelantado, el descuento es del {2} %.
-qvLv99 En el plan de {1} meses pagado por adelantado, hay descuento.
+NmvPxK Las condiciones del plan de {1} meses pagado por adelantado, cuando lo haya, van en la propuesta.
 8WPHeZ Funcionalidad nueva después de la entrega: {1} por hora.
 3ja1DE WhatsApp o correo electrónico, lo que te venga mejor.
 LPNAjZ CYL Sense no está afiliado a Riot Games.
@@ -1078,13 +1078,13 @@ mVGXAS Google Sheets y correo electrónico
 ajh221 Probado con una respuesta de ejemplo antes de la entrega
 yTuhFS Sacar datos de PDFs o correos a una hoja de cálculo
 ZgbxF2 Datos de PDFs o correos en una hoja de cálculo: desde US$ 55, precio final cerrado por escrito antes de pagar
-Got5CP ¿Facturas, pedidos o mensajes acumulándose? Los leo con ayuda de IA y pongo los campos que importan en una sola hoja, y reviso el resultado a mano.
+dNV1NU ¿Facturas, pedidos o mensajes acumulándose? Los leo con ayuda de IA y pongo los campos que importan en una sola hoja, y reviso el resultado a mano. Antes te digo qué herramienta va a recibir los archivos y solo la uso con tu visto bueno.
 4bFDkr Tú eliges los campos
 6SSsOG Reviso cada fila antes de entregar
 cj2RTG Tus archivos se usan solo para tu trabajo
 gN-Dpu ¿No sabes cuál elegir? Cuéntame en una frase qué te molesta y te digo con sinceridad qué haría. Si no es algo que yo haga bien, te aviso y no pagas nada.
 Rw4Myw Pedir una tarea rápida
-hF3OlA Para quien paga desde el exterior, unos {1} o {2}, ya con comisiones de cobro, tipo de cambio e impuestos. Es una estimación: el precio final se entrega por escrito.
+5tt4OV Para quien paga desde el exterior, unos {1} o {2}, ya con las comisiones de cobro y el cambio de moneda. No incluye los impuestos que pueda cobrar tu país. Es una estimación: el precio final se entrega por escrito.
 3PlQNW Escribe tu WhatsApp con + y el código del país, por ejemplo +1 212 555 0123.
 h7defi Accesibilidad
 69bnNw Ya incluido: {1}.

@@ -644,7 +644,7 @@ hMH_BJ Custom bot for your server
 4WIChZ Talk about this bot
 PuZHPa The bot needs to stay on all the time. The monthly fee covers monitoring and bug fixes: {1}% of the creation price per month. Hosting, where the bot stays on, is a separate cost, and AI usage, when there is any, is billed by the provider to your account. 
 Zi393h On the {1}-month plan paid in advance, the discount is {2}%.
-qvLv99 On the {1}-month plan paid in advance, there is a discount.
+NmvPxK The terms of the {1}-month plan paid in advance, when there is one, are in the proposal.
 8WPHeZ New feature after delivery: {1} per hour.
 3ja1DE WhatsApp or e-mail, whichever is best for you.
 LPNAjZ CYL Sense is not affiliated with Riot Games.
@@ -1082,13 +1082,13 @@ mVGXAS Google Sheets and email
 ajh221 Tested with a sample entry before delivery
 yTuhFS Pull data from PDFs or emails into a sheet
 ZgbxF2 Data from PDFs or emails in a sheet: from US$ 55, final price agreed in writing before you pay
-Got5CP Invoices, orders or messages piling up? I read them with AI help and put the fields you care about into one sheet, and I check the result by hand.
+dNV1NU Invoices, orders or messages piling up? I read them with AI help and put the fields you care about into one sheet, and I check the result by hand. Before that, I tell you which tool will receive the files, and I only use it with your OK.
 4bFDkr You choose the fields
 6SSsOG I check every row before delivery
 cj2RTG Your files are used only for your job
 gN-Dpu Not sure which one to pick? Tell me in one sentence what bothers you and I will honestly say what I would do. If it is not something I can do well, I will say so and you pay nothing.
 Rw4Myw Request a quick task
-hF3OlA For those paying from abroad, about {1} or {2}, already including receiving fees, exchange rate and taxes. It is an estimate: the final price is given in writing.
+5tt4OV For those paying from abroad, about {1} or {2}, already including receiving fees and currency conversion. It does not include taxes your country may charge. It is an estimate: the final price is given in writing.
 3PlQNW Enter your WhatsApp with + and the country code, for example +1 212 555 0123.
 h7defi Accessibility
 69bnNw Already included: {1}.

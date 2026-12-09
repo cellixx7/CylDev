@@ -152,7 +152,7 @@ export const assistente = {
   prazoNota:
     "Respostas que pedem mais horas aumentam o prazo, e o orçamento mostra isso. A data de entrega vai na proposta e conta a partir da entrada e do recebimento do material combinado.",
   prazoAtraso:
-    "Se o material demorar a chegar, o prazo fica suspenso pelo mesmo tempo. Se o atraso for do lado do Marcelo, ele avisa antes da data e combina a nova data.",
+    "Se o material demorar a chegar, o prazo fica suspenso pelo mesmo tempo. Se o atraso for do lado do Marcelo, ele avisa antes da data e propõe uma nova. Quem contrata como consumidor não é obrigado a aceitar: pode exigir a entrega, aceitar um serviço equivalente ou encerrar e receber o dinheiro de volta, como está nos Termos.",
   prazoCombinar: "Esse serviço tem prazo a combinar: ele é definido na proposta, depois da conversa.",
   prazoPergunta: "Quer ver o prazo do seu caso no orçamento?",
 

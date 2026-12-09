@@ -1088,10 +1088,10 @@ export const topicos: Topico[] = [
     vence: true,
     frases: ["vocês usam ia", "vocês usam inteligência artificial", "vocês usam o chatgpt", "usa ia para fazer", "usa ia no trabalho", "usa inteligência artificial no trabalho", "o trabalho é feito por ia", "o trabalho é feito com ia", "é feito com ia", "é feito por ia", "feito por inteligência artificial", "usam chatgpt para fazer", "o marcelo usa ia", "o marcelo usa chatgpt", "ia mexe nos meus dados", "colocam meus dados no chatgpt", "meus dados vão para a ia", "meus dados no chatgpt"],
     direta: [
-      "Como o Marcelo faz o trabalho por dentro, com quais ferramentas, não está descrito no site, e prefiro não afirmar nada que eu não saiba.",
+      "Em uma tarefa o site diz que sim: tirar dados de PDFs ou e-mails para uma planilha é feito com ajuda de IA, e o Marcelo confere o resultado à mão. Sobre os outros serviços, o site não diz quais ferramentas ele usa, e prefiro não afirmar nada que eu não saiba.",
     ],
     explica: [
-      "O que está escrito nos Termos, e vale para qualquer ferramenta, é sobre os seus dados: ele usa os dados só para fazer o serviço contratado, guarda em sigilo e, se o serviço precisar de alguma ferramenta de terceiros que receba os dados, avisa antes e só usa com o seu ok.",
+      "O que está escrito nos Termos, e vale para qualquer ferramenta, é sobre os seus dados: ele usa os dados só para fazer o serviço contratado, guarda em sigilo e, se o serviço precisar de alguma ferramenta de terceiros que receba os dados, inclusive de IA, avisa antes, diz qual é e só usa com o seu ok.",
     ],
     dica: "Dica: se você tem uma preocupação específica (por exemplo, não quer que os seus dados passem por nenhuma ferramenta externa), diga isso antes da proposta, para ficar combinado por escrito.",
     relacionados: ["lgpd-planilha", "sigilo", "assistente-sobre"],
