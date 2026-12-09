@@ -77,7 +77,7 @@ describe("noscript da home", () => {
   });
 
   it("página de leitura sem JavaScript: título, versão, todas as seções com âncora e links montados", () => {
-    const html = noscriptPaginaTexto(termos);
+    const html = noscriptPaginaTexto(termos, "/termos/");
     expect(html.startsWith("<noscript>")).toBe(true);
     expect(html).toContain(`<h1>${escaparHtml(termos.titulo)}</h1>`);
     expect(html).toContain(termos.versao);

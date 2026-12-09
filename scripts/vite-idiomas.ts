@@ -12,8 +12,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, relative, sep } from "node:path";
 import type { Plugin } from "vite";
-import { arquivosTraduzidos, ehJuridico, lerLista } from "./textos-arquivos.ts";
-import { aplicar, coletar } from "./textos-ast.ts";
+import { arquivosJuridicos, arquivosTraduzidos, ehJuridico, lerLista } from "./textos-arquivos.ts";
+import { aplicar, coletar, ehTexto, idDoTexto } from "./textos-ast.ts";
 import { codigos, dadosDoIdioma, idiomaOriginal, idiomaReserva, idiomas, prefixoDoIdioma, type CodigoIdioma } from "../src/shared/i18n/idiomas.ts";
 
 /** Páginas que entram no sitemap e levam hreflang. obrigado e 404 ficam de fora (noindex). */
@@ -27,10 +27,13 @@ export function lerMeta(raiz: string, codigo: CodigoIdioma): MetaIdioma | null {
   return existsSync(arquivo) ? (JSON.parse(readFileSync(arquivo, "utf8")) as MetaIdioma) : null;
 }
 
-/** Script do <head> das páginas em português: leva o visitante ao idioma que ele prefere. Sem robôs, sem loop. */
+/**
+ * Script do <head> das páginas em português: leva o visitante ao idioma que ele prefere. Sem robôs, sem loop.
+ * Com "?original" no endereço (link do aviso das páginas de leitura traduzidas) a página fica em português, sem mudar a escolha salva.
+ */
 export function scriptDeteccao(): string {
   const lista = JSON.stringify(codigos.filter((c) => c !== idiomaOriginal));
-  return `<script>(function(){try{var L=${lista};if(/bot|crawl|spider|slurp|bing|yandex|baidu|duckduck|facebookexternalhit|lighthouse|pagespeed|headless/i.test(navigator.userAgent))return;if(L.indexOf(location.pathname.split("/")[1])>-1)return;var d=null;try{d=localStorage.getItem("idioma")}catch(e){}if(d!=="${idiomaOriginal}"&&L.indexOf(d)<0){d="${idiomaReserva}";var p=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<p.length;i++){var c=String(p[i]).toLowerCase().split(/[-_]/)[0];if(c==="${idiomaOriginal}"||L.indexOf(c)>-1){d=c;break}}}if(d==="${idiomaOriginal}"||L.indexOf(d)<0)return;location.replace("/"+d+location.pathname+location.search+location.hash)}catch(e){}})();</script>`;
+  return `<script>(function(){try{var L=${lista};if(/bot|crawl|spider|slurp|bing|yandex|baidu|duckduck|facebookexternalhit|lighthouse|pagespeed|headless/i.test(navigator.userAgent))return;if(/[?&]original(&|=|$)/.test(location.search)||L.indexOf(location.pathname.split("/")[1])>-1)return;var d=null;try{d=localStorage.getItem("idioma")}catch(e){}if(d!=="${idiomaOriginal}"&&L.indexOf(d)<0){d="${idiomaReserva}";var p=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<p.length;i++){var c=String(p[i]).toLowerCase().split(/[-_]/)[0];if(c==="${idiomaOriginal}"||L.indexOf(c)>-1){d=c;break}}}if(d==="${idiomaOriginal}"||L.indexOf(d)<0)return;location.replace("/"+d+location.pathname+location.search+location.hash)}catch(e){}})();</script>`;
 }
 
 function trocarMeta(html: string, atributo: string, valor: string, novo: string): string {
@@ -39,6 +42,27 @@ function trocarMeta(html: string, atributo: string, valor: string, novo: string)
 }
 
 const ORIGINAL = "?original";
+
+/**
+ * Traduções das páginas de leitura (Termos, privacidade, perguntas, acessibilidade) de um idioma, ou null se faltar algum texto:
+ * nesse caso as quatro ficam inteiras em português, nunca meio traduzidas. Confere direto nos arquivos de origem, então
+ * um texto mudado em português sem a tradução nova já desliga a tradução. Os títulos que também existem no site ("Pagamento")
+ * vêm de textos.txt; juridico.txt pode repetir o identificador para trocar a tradução só nestas páginas.
+ */
+export async function traducoesJuridicas(raiz: string, codigo: CodigoIdioma): Promise<Map<string, string> | null> {
+  const ler = (...p: string[]) => lerLista(resolve(raiz, "src/content/i18n", ...p));
+  const juridico = ler(codigo, "juridico.txt");
+  if (codigo === idiomaOriginal || juridico.length === 0) return null;
+  const mapa = new Map([...ler(codigo, "textos.txt"), ...juridico].map((l) => [l.id, l.texto]));
+  const ignorados = new Set(ler("ignorar.txt").map((l) => l.id));
+  for (const arquivo of arquivosJuridicos) {
+    for (const item of await coletar(readFileSync(resolve(raiz, arquivo), "utf8"), "ts")) {
+      const id = idDoTexto(item.chave);
+      if (ehTexto(item) && !ignorados.has(id) && !mapa.get(id)) return null;
+    }
+  }
+  return mapa;
+}
 
 export function idiomasPlugin(codigo: CodigoIdioma, raiz: string): Plugin {
   const dados = dadosDoIdioma(codigo);
@@ -49,8 +73,9 @@ export function idiomasPlugin(codigo: CodigoIdioma, raiz: string): Plugin {
   // Traduções do idioma: identificador do texto -> texto traduzido (ver scripts/textos-ast.ts).
   const traducoes = new Map<string, string>();
   if (codigo !== idiomaOriginal) {
-    for (const arquivo of ["textos.txt", "juridico.txt"]) for (const l of lerLista(resolve(raiz, "src/content/i18n", codigo, arquivo))) traducoes.set(l.id, l.texto);
+    for (const l of lerLista(resolve(raiz, "src/content/i18n", codigo, "textos.txt"))) traducoes.set(l.id, l.texto);
   }
+  let juridicas: Map<string, string> | null = null; // null: páginas de leitura em português
 
   let emDev = false; // no `vite dev` não existe build dos outros idiomas: sem redirecionamento
 
@@ -60,11 +85,18 @@ export function idiomasPlugin(codigo: CodigoIdioma, raiz: string): Plugin {
     configResolved(c) {
       emDev = c.command === "serve";
     },
-    config: () => ({
-      define: { __IDIOMA__: JSON.stringify(codigo), __IDIOMA_TESTE__: JSON.stringify(process.env.IDIOMA_TESTE ?? "") },
-      // Nos outros idiomas, fontes e imagens continuam sendo servidas da raiz (/fonts/...): não copia /public de novo.
-      ...(codigo === idiomaOriginal ? {} : { publicDir: false as const }),
-    }),
+    async config() {
+      juridicas = await traducoesJuridicas(raiz, codigo);
+      return {
+        define: {
+          __IDIOMA__: JSON.stringify(codigo),
+          __IDIOMA_TESTE__: JSON.stringify(process.env.IDIOMA_TESTE ?? ""),
+          __LEITURA_TRADUZIDA__: JSON.stringify(juridicas !== null),
+        },
+        // Nos outros idiomas, fontes e imagens continuam sendo servidas da raiz (/fonts/...): não copia /public de novo.
+        ...(codigo === idiomaOriginal ? {} : { publicDir: false as const }),
+      };
+    },
     async resolveId(source, importer, opcoes) {
       if (!importer || source.startsWith("\0")) return null;
       const pedeOriginal = source.endsWith(ORIGINAL);
@@ -87,11 +119,12 @@ export function idiomasPlugin(codigo: CodigoIdioma, raiz: string): Plugin {
       const rel = relative(raiz, arquivo).replaceAll("\\", "/");
       // No Windows o Vite entrega o id com "/" e a raiz vem com "\\": compara os dois com "/".
       if (!arquivo.replaceAll("\\", "/").startsWith(raiz.replaceAll("\\", "/")) || !arquivosTraduzidos(rel)) return null;
-      // Jurídico sem tradução própria fica inteiro em português: títulos que também existem no site ("Pagamento", "Contato")
-      // sairiam traduzidos no meio do texto. Ao criar juridico.txt, tirar também o lang="pt-BR" de PaginaTexto e de seo.ts.
-      if (ehJuridico(rel) && !existsSync(resolve(raiz, "src/content/i18n", codigo, "juridico.txt"))) return null;
+      // Jurídico sem tradução completa fica inteiro em português: títulos que também existem no site ("Pagamento", "Contato")
+      // sairiam traduzidos no meio do texto. PaginaTexto e seo.ts marcam o idioma do texto por `leitura` (rota.ts).
+      const lista = ehJuridico(rel) ? juridicas : traducoes;
+      if (!lista) return null;
       const itens = await coletar(codigoFonte, rel.endsWith(".tsx") ? "tsx" : "ts");
-      const novo = aplicar(codigoFonte, itens, traducoes);
+      const novo = aplicar(codigoFonte, itens, lista);
       return novo === codigoFonte ? null : { code: novo, map: null };
     },
     transformIndexHtml: {

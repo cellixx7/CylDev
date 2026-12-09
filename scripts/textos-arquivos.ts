@@ -36,6 +36,8 @@ export const textoParaLinha = (t: string) => t.replace(/\\/g, "\\\\").replace(/\
 export const textoDaLinha = (l: string) => l.replace(/\\(\\|n)/g, (_m, c: string) => (c === "n" ? "\n" : "\\"));
 
 /** Textos jurídicos e longos: ficam numa lista à parte (juridico.txt), para a tradução deles ser revisada com mais cuidado. */
+export const arquivosJuridicos = ["termos", "privacidade", "perguntasFrequentes", "acessibilidade"].map((n) => `src/content/textos/${n}.ts`);
+
 export function ehJuridico(rel: string): boolean {
-  return /^src\/content\/textos\/(termos|privacidade|perguntasFrequentes|acessibilidade)\.ts$/.test(rel.replaceAll("\\", "/"));
+  return arquivosJuridicos.includes(rel.replaceAll("\\", "/"));
 }

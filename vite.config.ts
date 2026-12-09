@@ -69,7 +69,7 @@ function seo(): Plugin {
     async transformIndexHtml(html, ctx) {
       const { paginasDeLeitura, jsonLdNegocios, jsonLdSite, noscriptNegocios, noscriptPaginaTexto, scriptJsonLd } = await carregar();
       const leitura = paginasDeLeitura[ctx.path];
-      if (leitura) return html.replace('<div id="raiz"></div>', `${noscriptPaginaTexto(leitura)}\n    <div id="raiz"></div>`);
+      if (leitura) return html.replace('<div id="raiz"></div>', `${noscriptPaginaTexto(leitura, ctx.path.replace(/index\.html$/, ""))}\n    <div id="raiz"></div>`);
       if (ctx.path !== "/index.html") return html;
       return html
         .replace("</head>", `    ${scriptJsonLd(jsonLdSite(urlDoSite, idiomaDoBuild))}\n    ${scriptJsonLd(jsonLdNegocios(urlDoSite, idiomaDoBuild))}\n  </head>`)

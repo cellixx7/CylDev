@@ -7,8 +7,13 @@ import { site } from "../site";
 export const paginaDeTexto = {
   voltar: "Voltar para o site",
   indice: "Nesta página",
+  /** Só quando o idioma não tem as páginas de leitura traduzidas (o texto sai em português). */
   avisoIdioma:
     "Este texto está disponível só em português, e é a versão em português que vale. Se tiver dúvida, escreva para mim.",
+  /** No topo das páginas de leitura traduzidas, seguido do link `lerOriginal`. */
+  avisoTraducao:
+    "Esta é uma tradução feita com ajuda de inteligência artificial, sem revisão de falante nativo.",
+  lerOriginal: "Ler o original em português",
   topo: "Voltar ao topo",
 };
 

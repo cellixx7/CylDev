@@ -9,10 +9,12 @@ import { botao } from "../estilos";
 import { CabecalhoNegocios } from "./cabecalho/CabecalhoNegocios";
 import { ContatoRodape, Rodape } from "./Rodape";
 import { TextoRico } from "./TextoRico";
-import { idiomaAtual, rota } from "../i18n/rota";
+import { separarIdioma } from "../i18n/idiomas";
+import { enderecoDoOriginal, leitura, rota } from "../i18n/rota";
 
-/** Estes textos só existem em português: nos outros idiomas, o leitor de tela e a direção da escrita precisam saber disso. */
-const emPortugues = idiomaAtual === "pt" ? {} : { lang: "pt-BR", dir: "ltr" };
+/** Idioma sem a tradução destes textos: eles saem em português, e o leitor de tela e a direção da escrita precisam saber disso. */
+const emPortugues =
+  leitura === "semTraducao" ? { lang: "pt-BR", dir: "ltr" } : {};
 
 /**
  * Página de leitura (Termos, privacidade, acessibilidade, perguntas): título, versão, índice e seções com âncora.
@@ -39,12 +41,26 @@ export function PaginaTexto({
             <p className="text-texto-suave" {...emPortugues}>
               {t.atualizado}
             </p>
-            {idiomaAtual !== "pt" && (
+            {leitura !== "original" && (
               <p
                 role="note"
                 className="border-s-[3px] border-destaque bg-realce px-4 py-3"
               >
-                {r.avisoIdioma}
+                {leitura === "traduzida" ? (
+                  <>
+                    {r.avisoTraducao}{" "}
+                    <a
+                      hrefLang="pt-BR"
+                      href={enderecoDoOriginal(
+                        separarIdioma(window.location.pathname).caminho,
+                      )}
+                    >
+                      {r.lerOriginal}
+                    </a>
+                  </>
+                ) : (
+                  r.avisoIdioma
+                )}
               </p>
             )}
             {t.intro.map((p) => (

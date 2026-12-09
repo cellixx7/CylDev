@@ -3,7 +3,7 @@
 import { servicosDa, type Servico } from "../../content/servicos";
 import { site } from "../../content/site";
 import { dadosDoIdioma, prefixoDoIdioma, type CodigoIdioma } from "../i18n/idiomas";
-import { idiomaAtual, rota } from "../i18n/rota";
+import { enderecoDoOriginal, leitura, rota } from "../i18n/rota";
 import { comum, negocios as t, paginaDeTexto, type PaginaDeTexto } from "../../content/textos";
 import { brl } from "./formato";
 import { identificacaoPrestador } from "./prestador";
@@ -136,15 +136,18 @@ function htmlDoTexto(texto: string): string {
 /**
  * `<noscript>` de uma página de leitura (Termos, privacidade, perguntas, acessibilidade): o texto inteiro, para
  * quem está sem JavaScript e para robôs que não o executam. Um texto jurídico não pode depender de script para ser lido.
- * Mesmo conteúdo e mesma ordem do componente PaginaTexto.
+ * Mesmo conteúdo e mesma ordem do componente PaginaTexto. `caminho` é o endereço da página em português ("/termos/").
  */
-export function noscriptPaginaTexto(pagina: PaginaDeTexto): string {
+export function noscriptPaginaTexto(pagina: PaginaDeTexto, caminho: string): string {
   const e = escaparHtml;
   const paragrafos = (textos: string[] = []) => textos.map((p) => `<p>${htmlDoTexto(p)}</p>`);
   return [
     `<noscript>`,
     `<main id="conteudo" class="mx-auto max-w-leitura px-margem py-16">`,
-    ...(idiomaAtual === "pt" ? [] : [`<p>${e(paginaDeTexto.avisoIdioma)}</p>`, `<div lang="pt-BR" dir="ltr">`]),
+    ...(leitura === "semTraducao" ? [`<p>${e(paginaDeTexto.avisoIdioma)}</p>`, `<div lang="pt-BR" dir="ltr">`] : []),
+    ...(leitura === "traduzida"
+      ? [`<p>${e(paginaDeTexto.avisoTraducao)} <a hreflang="pt-BR" href="${e(enderecoDoOriginal(caminho))}">${e(paginaDeTexto.lerOriginal)}</a></p>`]
+      : []),
     `<h1>${e(pagina.titulo)}</h1>`,
     `<p class="text-texto-suave">${e(pagina.atualizado)}</p>`,
     ...paragrafos(pagina.intro),
@@ -155,7 +158,7 @@ export function noscriptPaginaTexto(pagina: PaginaDeTexto): string {
       ...paragrafos(s.depois),
       ...(s.blocos ?? []).flatMap((b) => [`<h3>${e(b.titulo)}</h3>`, ...paragrafos(b.texto)]),
     ]),
-    ...(idiomaAtual === "pt" ? [] : [`</div>`]),
+    ...(leitura === "semTraducao" ? [`</div>`] : []),
     `<p><a class="inline-flex min-h-alvo items-center" href="${rota("/")}">${e(paginaDeTexto.voltar)}</a></p>`,
     rodapeSemJs(),
     `</main>`,
