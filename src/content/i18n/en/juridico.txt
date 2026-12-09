@@ -1,0 +1,218 @@
+MV-AB6 Version of {1} (day/month/year).
+zn7y2M I want anyone to be able to read this site and ask for a quote, with a mouse, keyboard, touch or screen reader. This page says what the site already does, what is still missing and how to report a problem.
+6lSnPD What the site does
+1AIKpy The site was built using the Web Content Accessibility Guidelines (WCAG) 2.1, level AA, as a reference. In practice:
+nilWoO everything can be used with the keyboard, with the focus always visible and a shortcut to skip straight to the content;
+Zisv86 buttons and links are at least 44 px high, for touch on mobile phones;
+P1mhm4 no text is smaller than 14 px, and reading text is 16 px;
+fnr48g there is a light theme and a dark theme, with colors chosen to keep the contrast;
+JoXPgY animations only appear for people who have not asked their system to reduce motion;
+-MLftl headings follow an order, without skipping levels, and windows (quote, cart) keep the focus inside them and close with Esc;
+aB3WhV there is no sideways scrolling on mobile phones;
+vgUU6k charts and diagrams have a text description.
+nC9ana What is still missing
+Dsndjw The site has not been through an external accessibility audit. The points above are checked by automated tests and by my own review.
+k80afv I have not yet tested every page with a screen reader on a real mobile phone. There may be passages that do not read well.
+vPBj4Q The animated demonstrations in How it works depend on JavaScript.
+FgNzdT How to report a problem
+LiI_Z3 If any part of the site gets in your way, write to {1} or message me on [WhatsApp, from the contact page](/#contato), saying which page it was and what happened. I reply and fix it.
+_bJ9Y2 If you prefer, ask for the quote directly through those channels, without using the site.
+IMjHO4 R$ {1}
+jbu16j Yes. After each payment I issue the service tax invoice (nota fiscal).
+0Jv5mn After each payment I issue a receipt. If you need a tax invoice (nota fiscal), tell me during our conversation, before the proposal.
+cjGju0 Frequently asked questions
+0gSSoF Updated on {1} (day/month/year).
+4S_Hvx The most common questions before asking for a quote. If yours is not here, write to {1} or message me on [WhatsApp](/#contato).
+uXL_ZA Before hiring
+67jPyX Is the price shown on the site the final price?
+AiYjDB No. The site calculates an estimate from your answers. The final price goes in the written proposal, after our conversation, and only what is in the proposal applies.
+XigWe2 Does sending the order already commit me?
+qr56Jt No. The order only opens the conversation. The contract begins when you accept the written proposal and pay the down payment. This is in the [Terms of service](/termos/#contratacao).
+p7NtEN How does payment work?
+Jqx973 By Pix, in two parts: a 50% down payment, after which I start; and 50% before I release the final files or publish at your address. From outside Brazil, payment is by PayPal or Stripe, in the same two parts: we agree on it in the proposal and I send the link afterwards. The details are in [Payment](/termos/#pagamento).
+T1BNTW Do you issue a tax invoice (nota fiscal)?
+sgPi5_ How long does it take?
+LXsd1k The quote on the site already shows an estimated time frame for most services. The delivery date goes in the proposal and counts from the down payment and from when I receive your material.
+a41uGr What if I don't like it or change my mind?
+9F0MEY Delivery is in stages, so you see the progress before the end and can correct the course. One round of revisions is already included in the price.
+sJnR-N Anyone who hires as a consumer can withdraw within 7 days, counted from accepting the proposal or from receiving the service, with an immediate refund of everything they paid, adjusted for inflation. After that, you can cancel by paying only for what has already been done. See [Withdrawal](/termos/#arrependimento) and [Cancellation](/termos/#cancelamento).
+DUGKqD About the service
+OrpHTb Do I need to have any paid software?
+5od6DL It depends on the service. The dashboard is delivered in Excel (the default) or in Power BI Desktop. Sharing a Power BI dashboard online with your team requires a paid Power BI license on your side; in Excel this is not needed.
+0aTZpl Tell me during our conversation which program you use today, and I explain the options before the proposal.
+RBFr3T Do you need to access my computer?
+ouWbqR No. I work on the files you send me. In the conversation on Google Meet you can share your screen to show me the spreadsheet, and the one controlling your computer is always you.
+8LiaNm I don't know which service to choose. Now what?
+4OSgEF In the [quote](/#orcamento) section there is a guide with a few questions that points to the right service. If you prefer, describe the problem on WhatsApp and I tell you what fits.
+q71I13 Your files and data
+FdODaS How do I send my spreadsheet safely?
+mlFv_X Send only what the service needs. If the spreadsheet has names, CPF numbers (Brazilian taxpayer IDs) or phone numbers of customers and employees and that is not necessary for the work, replace them with codes or delete those columns before sending. A sample with a few rows is usually enough for me to build the structure.
+23frZo Prefer a Google Drive or OneDrive link shared only with my email, not a link open to anyone. After delivery, remove my access.
+lZr3tO Do not send bank or system passwords by message.
+sg1zDG What do you do with my customers' data?
+dUYlrn I use it only to do the service, keep it confidential and delete the copies after delivery. If the service needs a third-party tool that receives the data, including artificial intelligence, I tell you beforehand, say which one it is and only use it with your OK. If any incident happens, I notify you. This is written in [Data you give me](/termos/#dados).
+w7K26w Does the site store my data or use cookies?
+fXguMC The site does not use tracking cookies or analytics tools. It only sends what you filled in (name, contact and the quote answers or the message) when you press the send button. Everything is in the [Privacy policy](/privacidade/).
+RaLpl4 After delivery
+WqY5g- What if a defect appears?
+Jx-faw You have 90 days to point out what does not work as the proposal described: counted from final delivery or, if the defect was hidden, from the day it appears. I fix it at no cost, and the consumer can choose, instead of the repair, a refund of the amount or a reduction in the price. See [Warranty](/termos/#garantia).
+sryCpv What if I want a change or something new?
+bvveIa An adjustment outside what was in the proposal costs {1} per hour, always with the price told to you before I start.
+Rc3uMc Is the file mine?
+HP5BR- Yes. After full payment, the spreadsheet, the dashboard, the script or the page is yours, to use and change as you wish. See [Who owns what I deliver](/termos/#propriedade).
+dWTR0O Do you show my work to other customers?
+AlMbkc Only with your written authorization, and never with real data.
+q_lamy This text explains, in plain language, what happens to your data when you use this site. The person who takes care of it is {1}.
+2DIfuY Who is responsible
+Fiq9ii The person responsible for the data you leave on this site (the controller, under the Brazilian General Data Protection Law, the LGPD) is {1}.
+nyU-SM The channel for any privacy matter is {1}. I work alone and do not have a separately appointed data protection officer: the one who answers is me.
+HYC3Wl What I receive
+Ec7DXQ If you send an order through the site (through the cart or the Cyl Assistant): your name, your WhatsApp, the quote answers and any notes you write.
+N8Nyyw If you use the contact form: your name, the WhatsApp or the email you choose for the reply, and the message.
+KfLKsW If you message me on WhatsApp: what you write in the conversation, along with your profile's number and name.
+QbOWnn The message and notes fields are free text: do not write passwords, health data or other people's data in them. If you do, I only use it to reply to the order.
+rYkuri In an order through the site, the email also carries the date of the versions of the Terms and of this policy that were published when you sent it (the record of the agreement notice) and a fixed code of the page the order came from. The email that reaches me does not carry your IP address or data about your device.
+IFtp9L The contact form and the messages that the site prepares for WhatsApp and email also carry that page code. If the page is not in Portuguese, its language goes along too, so I know which language to reply in.
+Xyd0dP The site does not ask for anything beyond this, and nothing is sent until you press the button.
+SmBS8j What I use it for and on what legal basis
+-Sub8- The LGPD requires each use of data to have a legal basis (art. 7). Here they are:
+ORupqs Replying to your order and talking about the quote: preliminary procedures for a contract, carried out at your request (art. 7, V).
+QejijP Doing and delivering the service, if we close the deal: performance of the contract (art. 7, V).
+WTuuSD Keeping the proposal, the acceptance and the proofs of payment: compliance with a legal obligation and regular exercise of rights (art. 7, II and VI).
+L5juy2 Technical access data recorded by the hosting, such as the IP address: legitimate interest in keeping the site secure and online (art. 7, IX).
+q9eHRl I do not use your data for advertising, I do not build profiles and I do not sell it or pass it on to anyone for that.
+QUzBG_ Where the data goes
+PcDhDZ EmailJS: the service that delivers the site's form to my email. Its servers are in the United States and, according to its policy, the data you send may be stored there for 30 days. When it receives the submission, it also receives your IP address, which it may keep for a while to prevent abuse and fraud.
+n74N8O WhatsApp: if you use the WhatsApp button, the message leaves your device through WhatsApp itself, which has its own policy.
+heK41W Netlify: hosts the site and may record technical access data, such as the IP address, according to its policy.
+9cgDRy Gmail: this is where orders arrive and are stored.
+oyeBVE PayPal or Stripe: only if you hire from outside Brazil and pay through one of them. You give the payment data directly to them, through the link I send, and each one's policy applies. The site does not ask for or receive card data.
+lNUf_5 The site's fonts are on the site itself: no third-party font, statistics or tracker is loaded.
+TOyWkl Links to other sites (WhatsApp, the CylBot repository on GitHub and the ANPD at gov.br) open outside this site; from there on, each one's rules apply.
+0AcQLL Data outside Brazil
+wCJEjf EmailJS, Netlify, WhatsApp and Gmail (and PayPal or Stripe, if you pay through one of them) store or process data on servers outside Brazil. This is an international data transfer, which the LGPD allows in the cases of art. 33. Here it happens because it is necessary to reply to your order, perform the contract and comply with legal obligations (art. 33, IX). Each company receives the data for the function described in [Where the data goes](#terceiros), for the time stated in [How long I keep it](#guarda) and in its own policy.
+yq4UOE What stays in your browser
+d-OFtA The cart stays in sessionStorage, only while the tab is open, so it is not lost when you change pages. It keeps only the chosen services and the quote answers; never the name, the phone number or the notes. It is erased after a successful submission.
+edqvza The light or dark theme and the language you choose stay in localStorage, so they apply on your next visits.
+ehnzoY If you close the chat invitation, that is noted in sessionStorage, only while the tab is open, so it does not appear again.
+NK_D0N The conversation with the Cyl Assistant (an automated assistant, not a person) is stored in localStorage, only on this device, so it comes back after you reload the page and so you can look at earlier conversations. It only leaves the device if you confirm sending an order: then your name, WhatsApp, the answers and the description reach me through EmailJS. The chat's WhatsApp and email buttons open a message already written, which you check before sending. The conversation disappears when you clear the site's data in the browser.
+6Qeg_b The site does not use tracking cookies or analytics tools. That is why there is no cookie notice.
+5ZsQ00 How long I keep it
+-Qw4OI Orders that arrive in my email and do not become a contract are kept for up to {1} months; then I delete them.
+QuHgG4 The WhatsApp conversation stays on my device and in my account for as long as I need it for the service and the delivery.
+Nx7Qj8 If we close a deal for a service, the proposal, the acceptance and the proofs of payment are kept for the period in which the law requires or allows proof of the service (as a rule, 5 years).
+N8xRB5 Data of your customers and employees
+q1A2dX If you hire a service and send me spreadsheets with other people's data, the one who decides about that data is you, and I only use it to do the service. The rules are in the [Terms of service](/termos/#dados): confidentiality, use only for the service, deletion at the end and notice in case of an incident.
+9jNBSV Your rights
+8I2nay The LGPD (art. 18) guarantees that you can, at any time and at no cost:
+k7LGX0 confirm whether I have data about you;
+76hHwZ access the data I have;
+8ozbIh correct incomplete, wrong or outdated data;
+20wP4k ask for the anonymization, blocking or deletion of data that is unnecessary, excessive or processed in breach of the law;
+OZr8_e ask for the portability of the data;
+qgm-RZ ask for the deletion of data processed with your consent;
+Djtsuk know who the data has been shared with;
+Wu37L0 know that you can refuse consent and what happens if you refuse;
+k1Iomz revoke a consent you have given;
+5_uE0k object to a use of your data made without consent, when it breaches the law.
+VqTRVm How to ask me to delete your data or tell you what I have
+CmxrVz Write to {1} saying what you want: to see, correct or delete your data. I reply within {2} days and delete what is with me, including the submission record in the EmailJS panel, if there is one.
+qUe1Xk Only what the law obliges me to keep remains stored, such as the proofs of a service already provided, and I tell you when that is the case.
+d3iw3j If you think I did not solve it, you can complain to the Brazilian National Data Protection Agency (ANPD), at [gov.br/anpd](https://www.gov.br/anpd), or to consumer protection bodies, such as Procon.
+CXo3wr Changes to this policy
+UxHwCb If I change what I do with the data (for example, if the site starts using some statistics tool), this text changes first, and the version date at the top of the page changes with it. The version published here is the one that applies.
+Bvga0w  (partial, to protect my data). The full number goes in the written proposal, before any payment
+996aT6 CPF or CNPJ (Brazilian taxpayer ID of a person or a company): given in the written proposal, before any payment.
+riZFMU After each payment I issue the service tax invoice (nota fiscal).
+xQ0B1p After each payment I issue a receipt.
+YE7DdG the courts of {1}
+S1qTdL the courts of the service provider's place of residence
+sCheJ6 These are the rules that apply when you hire a service from me: how the order becomes a contract, how payment works, what is included, what happens if someone withdraws and how I take care of the data you give me.
+nkRG9F The text is in plain language, on purpose. If any part is not clear, ask before hiring.
+J7bC9O Who provides the service
+dNzeZP Name: {1}.
+YkXrg6 Location: {1}. The service is provided over the internet.
+waT0Yl The service is provided over the internet.
+q_5oV0 Email: {1}.
+BYA7jK WhatsApp: [open the conversation](https://wa.me/{1}).
+R2LvGC What this site does
+1j4oXr The site shows the services and calculates an estimated price and time frame from your answers. That estimate is not the final price.
+YAc1p_ Sending an order through the site or WhatsApp is not yet a contract and does not oblige you to anything. The final price, what is included in the service and the delivery date go in the written proposal.
+5umEM4 How hiring works
+OftPlg Conversation: you tell me what you need, on WhatsApp or Google Meet.
+cNqESw Proposal: I send you in writing what is included in the service, what I need to receive from you, the price and the delivery date.
+CVCKoF Acceptance: the contract begins when you reply in writing that you accept the proposal (by WhatsApp or email) and pay the down payment.
+VwmfmC If the proposal says something different from these Terms, the proposal applies, because it was agreed for your case. It never reduces a right that the law guarantees you.
+ObAPw_ When you accept, I immediately confirm that I received the acceptance and send you a copy of the proposal and of these Terms for you to keep.
+le8Cpg Payment is by Pix, in two parts: a 50% down payment, after which I start the work; and 50% before I release the final files or publish at your address.
+Mnx2ve If you hire from outside Brazil, payment is by PayPal or Stripe, in the same two parts: the method is agreed in the proposal, and I send the payment link afterwards. In that case, where these Terms mention Pix, including for refunds, the method agreed in the proposal applies.
+FGKLjO Work outside what is in the proposal costs {1} per hour. I only do this extra work after telling you the price and after you agree in writing.
+0kfxpL Hosting, software licenses and the use of artificial intelligence, when the service needs them, are contracted in your account and paid by you directly to the supplier. The proposal says when this applies.
+4_vte_ Deadlines
+WkXw2t The delivery date goes in the proposal. The time starts to count when the down payment is paid and I receive the agreed material (spreadsheets, texts, access credentials).
+2nBwu1 If the material is late, or if I am waiting for a reply from you to continue, the time is suspended and the delivery date moves by the same number of days.
+PfgCLA If the delay is mine, I tell you before the date and propose a new one. If you hire as a consumer, you are not obliged to accept it: you can demand delivery, accept an equivalent service, or end the contract and get back what you paid, adjusted for inflation, as well as compensation if you suffer a loss (Brazilian Consumer Protection Code, art. 35).
+ijhdMz If I go {1} days without a reply from you, I may end the service. In that case the [cancellation](#cancelamento) rule applies: you pay only for what has already been done.
+lAu2Ob Revisions and adjustments
+fcl6Lv Delivery is made in stages: you see the progress before the end and can correct the course.
+6SM2_L One round of revisions is included in the price. It is for adjusting what was delivered within what was in the proposal. Send the adjustments all at once, within {1} days after delivery.
+FmNrKq Not included in the revision: asking for something that was not in the proposal, changing your mind about what was agreed or asking for new rounds. That is extra work, at {1} per hour, always with the price told to you beforehand.
+x_Yw1D Fixing a defect is not a revision and has no cost: see the [warranty](#garantia).
+B_IPne 7-day withdrawal
+HZ8l1I If you hire as a consumer (an individual, or a business that uses the service for itself), you can withdraw within 7 calendar days, counted from the signing of the contract (here, the acceptance of the proposal) or from receiving the service, without having to explain why. This is the right of withdrawal in the Brazilian Consumer Protection Code (art. 49), which applies to hiring done over the internet or WhatsApp.
+5VUKzV To withdraw, you only need to give notice in writing, by WhatsApp or at {1}.
+9PJw9G I immediately confirm, through the same channel, that I received your notice, and I immediately refund everything you paid, adjusted for inflation and at no cost to you. The refund is made by the same method as the payment. If it was by PayPal or Stripe, I request the refund as soon as I receive the notice; the time until the amount appears for you depends on them.
+4QG9CA I start the work right after the down payment. If, within the 7 days, I have already delivered a stage at your request and you want to keep it, we agree in writing on the price of that part. If you do not want it, the refund is full and the delivered stage can no longer be used.
+Ah47hi Cancellation after the 7 days
+8glM7J You can cancel at any time, by giving notice in writing.
+V3HPfK On cancellation, you pay only for what was already done up to the notice, in proportion to the service hired. I show you what was done and deliver that part.
+adf2Wa If the down payment is greater than the work already done, I refund the difference by Pix within {1} days. If it is smaller, the difference is paid before I deliver the finished part.
+qpTYnP I may cancel if the agreed material or payment does not arrive, or if the order involves something illegal. In those cases the same calculation applies: only what was done is paid for.
+mQOhKZ If I do not deliver for a reason of mine, the consumer has the same choices as for a [delay](#prazos). If the contract is ended because of this, I refund what you paid, adjusted for inflation; the only exception is any part already delivered that you want to keep.
+JQJy-E Warranty
+G5Mak2 You have 90 days to point out defects: something that does not work as the proposal described. For a defect that is easy to notice, the period counts from final delivery. For a hidden defect, it counts from the day it appears. This is the legal warranty of the Brazilian Consumer Protection Code (art. 26).
+IVh-Ak If there is a defect, I fix it at no cost. The consumer can choose, instead of the repair, a refund of the amount paid, adjusted for inflation, or a proportional reduction in the price (art. 20). None of these choices removes the right to compensation for losses.
+O_fq4T The difference from a revision: a revision is an adjustment of preference (one round included); the warranty is the repair of what came out defective (with no limit of rounds within the period).
+bjVup6 The warranty covers what I delivered, the way I delivered it. If the file or the code is later changed by you or by someone else, I assess the case and tell you whether the repair is covered by the warranty or is extra work.
+KkNumw Who owns what I deliver
+sv26Wr After full payment, what was made for you (spreadsheet, dashboard, script, page, system code) is yours: you can use, change and copy it as you wish, without paying anything more for that.
+rxhc5J Before full payment, the material delivered in stages is only for you to assess the progress.
+jpnIj1 I can still use in other work the knowledge, the techniques and the generic pieces that contain no data or information about your business.
+JCvJot Third-party programs and libraries used in the service (Excel, Power BI, open source libraries) remain under the license of whoever made them.
+uw7Zp_ Use in my portfolio
+VJWLdQ I only show your work or mention your name as a customer with your written authorization.
+CfU-WI Even with authorization, I never show real data belonging to you, your customers or your employees: the examples use fictional data.
+PQTu98 Data you give me
+0Pk2BI To fix a spreadsheet or build a dashboard, I may receive personal data of your customers and employees. Under the Brazilian General Data Protection Law (LGPD), for that data you are the controller and I am the processor (art. 39): I process the data on your behalf, following what we agreed.
+iwCMU3 Purpose: I use the data only to do the service you hired. I do not use it for anything else.
+JsDQgP Only what is necessary: send only what the service needs. When possible, replace names, CPF numbers (Brazilian taxpayer IDs) and phone numbers with codes, or send a sample. See [how to send the files safely](/perguntas/#arquivos).
+sDfVza Confidentiality: I do not show or sell the data, and I do not pass it on to other people. If the service needs a third-party tool that receives the data, including artificial intelligence, I tell you beforehand, say which one it is and what it is for, and only use it with your OK.
+Kt04zQ Security: I keep the files on equipment and in accounts that only I can access, protected by a password.
+nb51kS Deletion: within {1} days after final delivery I delete the copies of your data files, unless you ask in writing for me to keep them during the warranty or for a following service. What was delivered to you stays with you.
+oYXqMl Incident: if I learn of loss, leakage of or improper access to the data you gave me, I notify you as soon as possible, within {1} business days, with what happened and what was done.
+yEqP3u Requests from data subjects: if a customer or employee of yours contacts me about their data, I forward the request to you.
+fBSUPm Your part: by sending me the data, you confirm that you have the right to share it with me for this service.
+q6oo4t The data that you yourself leave on the site (name, WhatsApp, quote answers) follows the [Privacy policy](/privacidade/).
+hU3l6d Confidentiality
+b1GvDx Everything I learn about your business during the service (numbers, prices, customers, suppliers, way of working) stays confidential, during and after the service. The exception is what is already public or what the law or a court order obliges me to disclose.
+mZ8md0 Discord bots and monthly fee
+ggMEt2 Bots have, in addition to the creation price, a monthly fee of {1}% of the creation price per month. It covers monitoring and fixing errors.
+YroBc1 Hosting, where the bot stays running, is a separate cost. The use of artificial intelligence, when there is any, is charged by the provider to your account.
+S_cBiX A new feature after delivery costs {1} per hour.
+rkwE-B You can cancel the monthly fee at any time, by giving notice in writing, with no penalty. The cancellation takes effect from the end of the month already paid. After that I stop monitoring and fixing the bot.
+rEYuzm Limits of liability
+Bhy2a5 I answer for what I do. I do not answer for a problem caused only by you or by third parties, without fault of mine, such as:
+jPslJq wrong, incomplete or outdated data that you sent me: the dashboard and the spreadsheet show what is in your data;
+CZrOY4 business decisions made from the numbers: check them before deciding something important;
+uZlXBF third-party services that go offline or change their rules (hosting, Discord, Microsoft, AI providers);
+O1rhHU use of what was delivered in a way different from what was agreed, or changes made by someone else.
+acl-la Only when the person hiring is not a consumer (for example, a company that will resell what I make), my liability is limited to the amount paid for the service. This limit does not apply to damage caused on purpose or by gross negligence, nor where the law forbids limiting it.
+pgGXAU Nothing in these Terms or in the proposal removes or reduces a right that the Brazilian Consumer Protection Code guarantees you.
+16hFHS Changes to these Terms
+xrGdDS I may update these Terms. The version date is at the top of the page. For each service, the version that was published on the day you accepted the proposal applies; a later change does not alter what was already agreed.
+9jb7OP Law and courts
+tNUUFT These Terms follow Brazilian law.
+VR0Trs Before anything else, talk to me: most problems are solved in conversation.
+CZ9TZY If it is necessary to go to court, the consumer can use the courts of the city where they live. In other cases, {1} are chosen.
+aVg_TE Questions about these Terms: {1} or [WhatsApp, from the contact page](/#contato). See also the [frequently asked questions](/perguntas/).
+5gw4DY For a question, complaint, suspension or cancellation of a service, write by email or WhatsApp. I immediately confirm receipt, through the same channel, and reply within 5 days.
