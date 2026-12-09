@@ -14,6 +14,10 @@ Formato: `## AAAA-MM-DD: título curto (PR #n)` e, embaixo, só o que o visitant
 - Pedido feito numa página traduzida chega ao Marcelo em português, com o idioma do visitante indicado (carrinho, formulário, WhatsApp e e-mail). A tela continua no idioma da pessoa, e o que ela digitou vai como escreveu.
 - Nos outros idiomas o pagamento é por PayPal ou Stripe, combinado na proposta, com o link enviado depois; em português segue o Pix. Termos, Privacidade, Perguntas e chat dizem o mesmo.
 - Privacidade (versão de 08/12/2026): explica quando o pedido do chat sai do aparelho e cita o idioma escolhido e o convite do chat fechado.
+- Termos (versão de 08/12/2026), iguais nas perguntas, no chat e no modelo de proposta: na desistência a devolução é imediata e com correção; a garantia de 90 dias, para defeito escondido, conta de quando ele aparece, e o consumidor pode preferir a devolução ou um abatimento; no atraso, pode encerrar e receber de volta. Resposta a reclamações em até 5 dias.
+- Ferramentas de terceiros que recebem os arquivos do cliente, inclusive de IA: o site diz em todo lugar que há aviso antes e que só são usadas com o ok dele.
+- Privacidade: diz que o EmailJS fica nos Estados Unidos e por quanto tempo guarda, inclui o direito de se opor e usa o nome atual da ANPD.
+- Fora do português, a estimativa em dólar e euro não diz mais que inclui impostos. Na Comunidade, o plano de 6 meses não promete mais desconto sem dizer quanto.
 - O botão temporário de copiar a conversa saiu do chat.
 - Árabe e urdu (ainda fora do ar): sem rolagem lateral, carrossel, setas, telefone e gráficos na direção certa.
 

@@ -78,7 +78,7 @@ Rodapé da seção: "Pagamento por Pix. Emito recibo."
 - CylSense, selo "Em desenvolvimento": "Uma ferramenta de análise de desempenho para quem joga VALORANT. Ainda não está aberta ao público. Quando sair, toda métrica vai mostrar o tamanho da amostra, e o que for hipótese vai aparecer como hipótese."
 - Bot de Discord essencial, R$ 300 pela criação: "Seu servidor ganha tickets, mensagem de boas-vindas e moderação básica."
 - Bot com IA e painel web, a partir de R$ 500 pela criação: "Um bot que responde com IA e um painel no navegador para você ajustar o que ele faz. O uso da IA é cobrado pelo provedor, na sua própria conta."
-- Mensalidade dos bots (proposta, `[PERGUNTA 3]`): "O bot precisa ficar ligado o tempo todo. A mensalidade cobre o monitoramento e a correção de erros: 10% do preço de criação por mês. A hospedagem é um custo à parte e o uso da IA é cobrado pelo provedor, na conta de quem contrata. No plano de 6 meses pago adiantado, há desconto."
+- Mensalidade dos bots (proposta, `[PERGUNTA 3]`): "O bot precisa ficar ligado o tempo todo. A mensalidade cobre o monitoramento e a correção de erros: 10% do preço de criação por mês. A hospedagem é um custo à parte e o uso da IA é cobrado pelo provedor, na conta de quem contrata. As condições do plano de 6 meses pago adiantado, quando houver, vão na proposta."
 - Rodapé fixo: "CYL Sense não é afiliado à Riot Games."
 - Ponte: "Quer algo assim para o seu negócio? Veja a área Negócios."
 
@@ -104,7 +104,7 @@ Os textos completos ficam só no código, para não haver duas versões: `src/co
 - Carrinho (perto do envio): "Ao enviar, você concorda com os Termos de contratação e com a Política de privacidade. O pedido ainda não é contrato: o valor final vai na proposta por escrito."
 - Formulário de contato: "Uso o seu nome e o seu contato só para responder. A mensagem passa pelo EmailJS." + link "Política de privacidade".
 - Seção Entregas da home: "As regras completas estão nos Termos de contratação e as dúvidas mais comuns, nas perguntas frequentes."
-- Prazos propostos nos Termos (a confirmar): revisão pedida em até 7 dias; 30 dias sem resposta encerra o serviço; devolução em até 10 dias; arquivos do cliente apagados em até 30 dias; aviso de incidente em até 2 dias úteis.
+- Prazos propostos nos Termos (a confirmar): revisão pedida em até 7 dias; 30 dias sem resposta encerra o serviço; devolução da diferença no cancelamento em até 10 dias (na desistência, imediata); arquivos do cliente apagados em até 30 dias; aviso de incidente em até 2 dias úteis.
 
 
 ## Por que esse valor? (12/11/2026)

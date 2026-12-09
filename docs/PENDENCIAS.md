@@ -25,7 +25,7 @@ Decisões em `decisoes/idiomas.md`. Idiomas no ar: `src/shared/i18n/ativos.json`
 | [ ] | Russo, árabe, hindi, bengali e urdu já estão traduzidos (08/12/2026, `npm run ver` para ver). Falta revisão para entrar em `ativos.json` | dev e Marcelo | 25/11/2026 |
 | [x] | Privacidade corrigida (conversa do chat, idioma escolhido, convite fechado): 08/12/2026, ver `decisoes/juridico.md` | dev | 08/12/2026 |
 | [x] | Pedido feito em página traduzida chega em português, com o idioma do visitante na origem: 08/12/2026, ver `decisoes/idiomas.md` | dev | 08/12/2026 |
-| [ ] | Traduzir os textos jurídicos (`pt-juridico.txt`, 211 textos) ou manter só em português com o aviso | dev | 25/11/2026 |
+| [ ] | Traduzir os textos jurídicos (`pt-juridico.txt`, 218 textos) ou manter só em português com o aviso | dev | 25/11/2026 |
 | [x] | Preços de referência em dólar e euro: feito em 08/12/2026 (`src/content/cambio.ts`, atualização manual da cotação) | dev e Marcelo | 25/11/2026 |
 | [x] | Tarefas rápidas: US$ 33, 44 e 55 mantidos e recebimento do exterior por PayPal ou Stripe, decididos em 08/12/2026 | Marcelo | 08/12/2026 |
 | [ ] | **Receber de fora do Brasil:** ter as contas PayPal e Stripe ativas, verificadas e prontas para receber do exterior antes de divulgar as páginas traduzidas; testar criar e enviar um link de pagamento em cada uma. Sem uma delas, tirar o nome dela dos textos (traduções, Termos, privacidade, perguntas e `assistenteGuias.ts`) | Marcelo | 08/12/2026 |
@@ -72,7 +72,7 @@ Abertas na Etapa 5 da auditoria (16/11/2026). Os textos não são parecer juríd
 | [x] | **CPF:** publicado mascarado (`095*****199`) em 19/11/2026; o número completo vai em toda proposta. MEI/CNPJ fica para quando o faturamento justificar (ver `decisoes/juridico.md`) | `site.prestador.documento` em `src/content/site.ts` | 19/11/2026 |
 | [x] | **Cidade/UF:** Brasília/DF, informada pelo Marcelo em 16/11/2026 (rodapé, Termos e foro). Com CNPJ, conferir se o endereço fiscal é o mesmo | `site.prestador.cidadeUf` | 16/11/2026 |
 | [x] | **Recibo ou nota fiscal:** recibo, confirmado pelo Marcelo em 16/11/2026. Se um dia houver nota de serviço, trocar para `"nota"` (muda os Termos e a FAQ) e ajustar "Emito recibo" em `negocios.comoFunciona.pagamento` | `site.prestador.comprovante` | 16/11/2026 |
-| [ ] | **Confirmar os prazos propostos nos Termos:** revisão pedida em até 7 dias; 30 dias sem resposta encerra o serviço; devolução de valores em até 10 dias; arquivos do cliente apagados em até 30 dias depois da entrega; aviso de incidente em até 2 dias úteis | `prazosDosTermos` em `src/content/textos/termos.ts` | 16/11/2026 |
+| [ ] | **Confirmar os prazos propostos nos Termos:** revisão pedida em até 7 dias; 30 dias sem resposta encerra o serviço; devolução da diferença no cancelamento depois dos 7 dias em até 10 dias (na desistência é imediata, por lei); arquivos do cliente apagados em até 30 dias depois da entrega; aviso de incidente em até 2 dias úteis | `prazosDosTermos` em `src/content/textos/termos.ts` | 16/11/2026 |
 | [ ] | **Confirmar as cláusulas novas dos Termos**, que não existiam em lugar nenhum: desistência em 7 dias (`#arrependimento`), cancelamento pagando o que foi feito (`#cancelamento`), cancelamento da mensalidade dos bots no fim do mês pago (`#bots`), propriedade e portfólio, limite de responsabilidade para quem não é consumidor, e a promessa de segurança ("equipamento e contas com acesso só meu, protegidos por senha") | `src/content/textos/termos.ts` | 16/11/2026 |
 | [ ] | **Confirmar as respostas da FAQ que dependem de como você trabalha:** "Você precisa acessar o meu computador?" (hoje: não, só os arquivos enviados e a tela compartilhada no Meet), "Preciso ter algum programa pago?" e o passo a passo de envio de arquivos (link do Drive ou OneDrive só com o seu e-mail) | `src/content/textos/perguntasFrequentes.ts` | 16/11/2026 |
 | [ ] | **Privacidade:** confirmar o prazo de 15 dias para responder pedidos, a guarda dos documentos de contrato "em regra, 5 anos" e a frase sobre não ter encarregado nomeado (o e-mail de contato para titulares foi confirmado em 16/11/2026) | `src/content/textos/privacidade.ts` | 16/11/2026 |
@@ -85,6 +85,47 @@ Abertas na Etapa 5 da auditoria (16/11/2026). Os textos não são parecer juríd
 | [ ] | **Licença das fontes** (Space Grotesk, Space Mono; repositório declara SIL OFL, não confirmado na origem): confirmar na fonte oficial e juntar o texto da licença em `public/fonts/` | `public/fonts/` | dev | 23/11/2026 |
 | [ ] | **Perguntas para o advogado** (menores de idade, Marco Civil, norma do DF, encarregado, art. 33): lista em `auditorias/conformidade-legal.md`, seção 7. Revisar também a privacidade e o pagamento de fora do Brasil nos Termos, versões de 08/12/2026 | advogado | Marcelo | 23/11/2026 |
 | [ ] | **Aviso de nova aba** nos links dinâmicos do Assistente, do Sobre e do modal do Sobre; e passar o teste manual de teclado e leitor de tela em celular | `PainelAssistente.tsx`, `Sobre.tsx`, `ModalSobre.tsx` | dev | 23/11/2026 |
+
+### Abertas na comparação com a lei (08/12/2026)
+
+Normas e links em `decisoes/juridico.md`, seção "Correções que a lei define".
+
+**Rotina e documentos que os textos agora pressupõem**
+
+| | Pendência | Dono | Desde |
+|---|---|---|---|
+| [ ] | **Confirmar na hora e responder em até 5 dias** (Decreto 7.962, arts. 4º e 5º): todo aceite, dúvida, reclamação, desistência ou cancelamento. Sugestão: resposta automática no Gmail e no WhatsApp Business. Hoje não há nenhuma configurada pelo site | Marcelo | 08/12/2026 |
+| [ ] | **Desistência:** devolver de imediato, com correção monetária; no PayPal e no Stripe, fazer o estorno. Definir como calcular a correção (índice) com o contador ou o advogado | Marcelo | 08/12/2026 |
+| [ ] | **Registro das operações com dados pessoais** (LGPD, art. 37; versão simplificada pela Resolução CD/ANPD 2/2022, art. 9º). Documento interno, fora do repositório | Marcelo | 08/12/2026 |
+| [ ] | **Histórico do EmailJS:** ver no painel se está ligado e se vale desligar | Marcelo | 08/12/2026 |
+| [ ] | **Tarefas rápidas só em dólar** nas páginas traduzidas (Decreto 5.903, art. 9º, V): confirmar o valor em reais para pôr ao lado. Pela fórmula de `src/content/cambio.ts` (líquido x R$ 5,60): US$ 33 = R$ 162,40; US$ 44 = R$ 218,40; US$ 55 = R$ 274,40 | Marcelo, depois dev | 08/12/2026 |
+
+**Decisões do Marcelo**
+
+| | Pendência | Onde mexer | Desde |
+|---|---|---|---|
+| [ ] | **B1. Vender para União Europeia, Reino Unido e China?** Francês, espanhol, chinês e euro no ar podem atrair o GDPR (arts. 3 e 27: representante na UE) e a lei chinesa PIPL (arts. 3 e 53), e os textos jurídicos só existem em português. Recomendação: tirar `fr`, `zh` e o euro e avisar que não atende essas regiões, ou contratar representante e traduzir tudo antes | `src/shared/i18n/ativos.json`, `src/content/cambio.ts`, Termos | 08/12/2026 |
+| [ ] | **B2. CPF completo e endereço físico no site** (Decreto 7.962, art. 2º, I e II). O CPF mascarado e só a cidade não atendem. CPF: `site.prestador.documento.numero`. Endereço: ainda não há campo; criar `site.prestador.endereco` e mostrar no rodapé e nos Termos (não usar `cidadeUf`, que também define o foro). Ao publicar o CPF completo, tirar o "parcial" fixo em `assistenteGuias.ts` (`prestador`) | `src/content/site.ts`, `src/shared/lib/prestador.ts`, `termos.ts` | 08/12/2026 |
+| [ ] | **B3. Menores de idade:** recomendação de contratar só com maiores de 18 ou com o responsável (Código Civil, arts. 3º e 4º; LGPD, art. 14) | `termos.ts`, `privacidade.ts` | 08/12/2026 |
+| [ ] | **B4. Direitos sobre o que é entregue:** confirmar a cessão definitiva, para todos os países, e escrever assim (Lei 9.610, arts. 49 e 50; Lei 9.609, art. 4º). Hoje diz só "é seu" | `termos.ts`, `#propriedade` | 08/12/2026 |
+| [ ] | **B5. Preço em reais das tarefas rápidas em português:** hoje não aparece (Lei 10.962, art. 2º, III). Usar o mesmo valor da linha das tarefas em dólar, acima | `tarefasRapidas.ts` | 08/12/2026 |
+| [ ] | **B6. Vagas do piloto:** confirmar que os números são verdadeiros hoje e definir `pilotoValeAte` (CDC, art. 37) | `src/content/orcamento.ts` | 08/12/2026 |
+| [ ] | **B7. Promessas do chat** ("entrega no prazo", "descontos generosos") e "costuma responder em até 2 horas": manter só o que for verdade (CDC, arts. 30 e 37) | `assistenteGuias.ts`, `comum.ts` | 08/12/2026 |
+| [ ] | **B8. Confirmar as práticas:** pedidos apagados em 12 meses, arquivos em 30 dias, contas só suas, e qual ferramenta de IA usa e se ela treina com os dados (o card diz "seus arquivos servem só para o seu trabalho") | rotina | 08/12/2026 |
+
+**Para advogado ou contador**
+
+| | Pendência | Quem | Desde |
+|---|---|---|---|
+| [ ] | **C1.** Início dos 7 dias em serviço sob medida (aceite ou recebimento) e cobrança de etapa entregue dentro do prazo. O texto atual é provisório | advogado | 08/12/2026 |
+| [ ] | **C2.** GDPR e regras do Reino Unido: se valem quando o cliente é empresa e se o representante pode ser dispensado; lei aplicável ao consumidor estrangeiro | advogado na UE e no Reino Unido | 08/12/2026 |
+| [ ] | **C3.** PIPL, se o chinês continuar no ar | advogado na China | 08/12/2026 |
+| [ ] | **C4.** ECA Digital (Lei 15.211/2025) na Comunidade e nos bots, antes de vender bot com IA | advogado | 08/12/2026 |
+| [ ] | **C5.** Limite de responsabilidade para empresas e quando um negócio é consumidor | advogado | 08/12/2026 |
+| [ ] | **C6.** Lei do Software, arts. 7º e 8º (validade técnica), em sistema sob medida | advogado | 08/12/2026 |
+| [ ] | **C7.** Nota e ISS no DF, carnê-leão, IBS/CBS e IOF: o Decreto 6.306, art. 15-B, I, prevê IOF zero na entrada de receita de exportação de serviços, e `cambio.ts` usa 0,38% | contador | 08/12/2026 |
+| [ ] | **C8.** LBI, art. 63, para pessoa física; símbolo de acessibilidade no rodapé é boa prática | advogado | 08/12/2026 |
+| [ ] | **C9.** Guarda "em regra, 5 anos"; e o art. 33, IX, da LGPD para uso contínuo de EmailJS, Gmail e Netlify (os dados de acesso da Netlify têm por base o legítimo interesse, que esse inciso não cita) | advogado | 08/12/2026 |
 
 ## Validação (Marcelo e dev)
 

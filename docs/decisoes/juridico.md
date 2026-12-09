@@ -87,3 +87,29 @@ Autorizado pelo Marcelo. Textos **a revisar por advogado**, como os demais. Vers
 - **Privacidade, terceiros e dados fora do Brasil:** PayPal ou Stripe, só para quem contrata de fora e paga por um deles. O site não recebe dados de cartão.
 - **Termos, `#pagamento`:** um item novo. De fora do Brasil o pagamento é por PayPal ou Stripe, nas mesmas duas partes, e onde os Termos falam em Pix (inclusive devoluções) vale o meio combinado na proposta. As outras cláusulas não mudaram.
 - **Perguntas frequentes:** a resposta de pagamento diz o mesmo.
+
+## Correções que a lei define (08/12/2026)
+
+Comparação dos textos com a lei em vigor, lida nas fontes oficiais. Feita pelo Claude, **sem revisão de advogado**. Entrou só o que a lei já define; o que é escolha do Marcelo ou ponto em discussão está em `PENDENCIAS.md`. Versões de Termos e privacidade: 08/12/2026 (a mesma data da mudança anterior, que ainda não tinha sido publicada). Âncoras mantidas.
+
+| Onde | O que mudou | Norma |
+|---|---|---|
+| Termos `#arrependimento`, perguntas | Devolução de imediato e com correção monetária, pelo mesmo meio do pagamento (antes: "em até 10 dias"); confirmação imediata do aviso | [CDC](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm), art. 49; [Decreto 7.962/2013](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm), art. 5º |
+| Termos `#arrependimento`, perguntas | **Texto provisório:** os 7 dias contam "da assinatura do contrato ou do recebimento do serviço", repetindo a lei. Qual dos dois vale em serviço sob medida é pergunta para o advogado | CDC, art. 49 |
+| Termos `#garantia`, perguntas, chat | Defeito escondido conta de quando aparece; o consumidor pode preferir a devolução ou um abatimento | CDC, arts. 20, 24 e 26, § 3º |
+| Termos `#prazos` e `#cancelamento`, chat | No atraso ou na falta de entrega, o consumidor pode exigir, aceitar equivalente ou encerrar e receber de volta, corrigido | CDC, art. 35 |
+| Termos `#responsabilidade` | As exclusões valem só para problema sem falha do prestador; o limite ao valor pago vale só para quem não é consumidor e não cobre dolo nem culpa grave | CDC, arts. 14, 25 e 51, I e III |
+| Termos `#contratacao` | A proposta não diminui direito garantido por lei; confirmação do aceite e cópia do contrato | CDC, art. 51; Decreto 7.962, art. 4º, III e IV |
+| Termos `#contato` | Confirmação imediata e resposta em até 5 dias. São deveres da lei; o site não diz que há resposta automática | Decreto 7.962, art. 4º, V, VI e parágrafo único |
+| Termos `#dados`, perguntas, card "Tirar dados de PDFs ou e-mails", chat | O card já dizia que usa IA, e as perguntas diziam "não repasso a ninguém". Agora todos dizem: avisa antes, diz qual é a ferramenta e só usa com o ok do cliente. Nenhuma ferramenta é citada | [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm), arts. 6º, 9º e 39; CDC, arts. 31 e 37 |
+| Orçamento fora do português (`orcamento.moeda.referencia`) | Saiu "já com impostos": o cálculo só tem tarifa, câmbio e IOF. Agora diz que não inclui impostos do país do cliente | CDC, arts. 31 e 37 |
+| Comunidade, plano de 6 meses | Saiu "há desconto" sem percentual; as condições vão na proposta, como nos Termos | CDC, arts. 30, 31 e 37 |
+| Privacidade `#terceiros` e `#internacional` | EmailJS: servidores nos Estados Unidos, guarda de 30 dias e IP recebido na conexão, segundo a [política dele](https://www.emailjs.com/legal/privacy-policy/) | LGPD, arts. 9º e 33; [Resolução CD/ANPD 19/2024](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-19-de-23-de-agosto-de-2024) |
+| Privacidade `#direitos` | Direito de se opor | LGPD, art. 18, § 2º |
+| Privacidade `#pedir` | A ANPD agora é **Agência** Nacional de Proteção de Dados; também dá para reclamar no Procon | [Lei 15.352/2026](https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15352.htm); LGPD, art. 18, § 8º |
+| `MODELO-PROPOSTA.md` | Nome completo, campos de CPF e endereço, mão de obra e materiais, data de início, resumo do contrato e Termos anexados | CDC, arts. 40 e 46; Decreto 7.962, arts. 2º e 4º; [Decreto 10.271/2020](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/D10271.htm), art. 4º |
+
+- **Pix em português ficou.** Fora do Brasil é PayPal ou Stripe, e isso já está nos Termos, nas perguntas, no chat e nas traduções. Só o recibo deixou de ser "por Pix": vale para todo pagamento, como nos Termos.
+- **Preço das tarefas rápidas só em dólar: não corrigido.** O [Decreto 5.903/2006](https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5903.htm), art. 9º, V, pede o valor em reais com destaque igual ou maior. Falta o Marcelo confirmar os valores (ver `PENDENCIAS.md`).
+- **`prazosDosTermos.devolucao`** (10 dias) agora vale só para a diferença no cancelamento depois dos 7 dias.
+- **Testes:** `paginasDeTexto.test.ts` confere desistência, garantia, atraso, resposta em 5 dias e a regra das ferramentas de IA.
