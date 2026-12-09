@@ -23,7 +23,6 @@ import {
   registrarAtual,
   salvarHistorico,
   temMensagemDaPessoa,
-  transcricao,
   type Mensagem,
   type Sessao,
 } from "../../../shared/lib/assistente/historico";
@@ -86,15 +85,6 @@ function IconeInfo() {
   );
 }
 
-/** Duas folhas (copiar); com `feito`, um visto. */
-function IconeCopiar({ feito }: { feito: boolean }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      {feito ? <path d="m5 12.5 4.5 4.5L19 7.5" /> : <><rect x="8.5" y="8.5" width="11" height="11" rx="2" /><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5" /></>}
-    </svg>
-  );
-}
-
 /** Relógio com seta para trás: conversas anteriores. */
 function IconeHistorico() {
   return (
@@ -144,29 +134,6 @@ function useAlturaVisivel(ativo: boolean, painel: RefObject<HTMLDialogElement | 
 
 const novoId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
-/** Copia para a área de transferência; sem a API (ou sem permissão), tenta o jeito antigo com um campo escondido. */
-async function copiarTexto(texto: string, dentro: HTMLElement | null): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(texto);
-    return true;
-  } catch {
-    const campo = document.createElement("textarea");
-    campo.value = texto;
-    campo.setAttribute("readonly", "");
-    campo.style.position = "fixed";
-    campo.style.opacity = "0";
-    (dentro ?? document.body).append(campo);
-    campo.select();
-    try {
-      return document.execCommand("copy");
-    } catch {
-      return false;
-    } finally {
-      campo.remove();
-    }
-  }
-}
-
 type Props = { aberto: boolean; aoFechar: () => void };
 
 export function PainelAssistente({ aberto, aoFechar }: Props) {
@@ -189,7 +156,6 @@ export function PainelAssistente({ aberto, aoFechar }: Props) {
   const [mensagens, setMensagens] = useState<Mensagem[]>(() => inicial.atual?.mensagens ?? [{ id: 0, autor: "bot", hora: agora(), resposta: boasVindas() }]);
   const [anteriores, setAnteriores] = useState<Sessao[]>(inicial.anteriores);
   const [vendoAnteriores, setVendoAnteriores] = useState(false);
-  const [copia, setCopia] = useState<"ok" | "erro" | null>(null);
   const [fase, setFase] = useState<Fase | null>(null);
   const [texto, setTexto] = useState("");
   const [aviso, setAviso] = useState("");
@@ -317,15 +283,6 @@ export function PainelAssistente({ aberto, aoFechar }: Props) {
     titulo.current?.focus();
   };
 
-  // TEMPORÁRIO (remover na entrega final; ver docs/decisoes/assistente.md): copia a conversa inteira como texto.
-  const copiarConversa = async () => {
-    const texto = transcricao(mensagens, t.assistente, t.voce);
-    const resultado = (await copiarTexto(texto, dialogo.current)) ? "ok" : "erro";
-    setCopia(resultado);
-    setAviso(resultado === "ok" ? t.copiarTemp.ok : t.copiarTemp.erro);
-    window.setTimeout(() => setCopia(null), 2500);
-  };
-
   /** Fecha o chat e, só depois que a página destrava a rolagem, vai para o destino. */
   const sairPara = (ir: () => void) => {
     aoFechar();
@@ -393,19 +350,6 @@ export function PainelAssistente({ aberto, aoFechar }: Props) {
                 >
                   <IconeInfo />
                 </button>
-                {/* TEMPORÁRIO: remover junto com copiarConversa. */}
-                {!vendoAnteriores && (
-                  <button
-                    type="button"
-                    onClick={() => void copiarConversa()}
-                    aria-label={copia === "ok" ? t.copiarTemp.ok : copia === "erro" ? t.copiarTemp.erro : t.copiarTemp.botao}
-                    title={t.copiarTemp.botao}
-                    className={`grid size-8 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 text-destaque hover:bg-realce ${focoVisivel}`}
-                    data-testid="copiar-conversa-temp"
-                  >
-                    <IconeCopiar feito={copia === "ok"} />
-                  </button>
-                )}
               </span>
             </div>
           </div>

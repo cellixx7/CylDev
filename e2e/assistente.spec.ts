@@ -267,17 +267,6 @@ test.describe("assistente do chat (memória no navegador)", () => {
     await painel(page).getByRole("button", { name: t.anteriores.voltarConversa }).click();
     await expect(registro(page)).toBeVisible();
   });
-
-  test("(v) TEMPORÁRIO: o botão de copiar põe a conversa na área de transferência", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await abrir(page);
-    await perguntarEEsperar(page, "quanto custa o painel?");
-    await painel(page).getByRole("button", { name: t.copiarTemp.botao }).click();
-    await expect(painel(page).getByRole("button", { name: t.copiarTemp.ok })).toBeVisible();
-    const copiado = await page.evaluate(() => navigator.clipboard.readText());
-    expect(copiado).toContain("Você: quanto custa o painel?");
-    expect(copiado).toContain("Assistente Cyl: ");
-  });
 });
 
 test.describe("assistente do chat (interface e ritmo)", () => {

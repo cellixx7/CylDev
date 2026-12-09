@@ -59,12 +59,6 @@ export const assistente = {
     mensagens: (n: number) => (n === 1 ? "1 mensagem" : `${n} mensagens`),
   },
 
-  // TEMPORÁRIO (remover na entrega final; ver docs/decisoes/assistente.md): botão que copia a conversa para a área de transferência.
-  copiarTemp: {
-    botao: "Copiar (temporário)",
-    ok: "Conversa copiada.",
-    erro: "Não consegui copiar. Selecione o texto e copie à mão.",
-  },
   campoRotulo: "Sua mensagem",
   campoDica: "Pergunte sobre preço, prazo ou monte um orçamento",
   enviar: "Enviar",
