@@ -71,6 +71,8 @@ export const formulario = {
   enviar: "Enviar",
   enviando: "Enviando…",
   falhou: "Não consegui enviar agora. Me chame por um destes canais:",
+  /** A API não respondeu: não dá para saber se chegou. Vale para o formulário e para o carrinho. */
+  incerto: "Não recebi a confirmação: o que você enviou pode ter chegado ou não. Envie de novo ou me chame por um destes canais:",
   isca: "Não preencha este campo:",
   /** Aviso abaixo do botão de enviar, com o link para a política. */
   privacidade: "Uso o seu nome e o seu contato só para responder. A mensagem passa pelo EmailJS. Não escreva senhas, dados de saúde nem dados de outras pessoas nela.",

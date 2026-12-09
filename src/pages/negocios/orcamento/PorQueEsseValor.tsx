@@ -230,7 +230,7 @@ export function DialogoValor({ aberto, carrinho, respostas, aoFechar }: DialogoP
             </button>
           </header>
 
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">
+          <div className="relative min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">
             <ComoOPrecoEMontado />
             <div className="mt-6 border-t-2 border-texto pt-5">
               {explicacao ? <NoSeuPedido e={explicacao} /> : <p className="m-0 text-base text-texto-suave">{t.vazio}</p>}

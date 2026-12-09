@@ -132,7 +132,7 @@ export function ModalServico({ aberto, respostas, noCarrinho, aviso, aoMudarAba,
 
           {/* Troca de aba: o conteúdo faz um fade curto (só o `update`; abrir e fechar o modal seguem o CSS do dialog). */}
           <ViewTransition default="none" update="aba-troca">
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">
+          <div className="relative min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">
             <div id="painel-detalhes" role="tabpanel" aria-labelledby="aba-detalhes" hidden={aberto.aba !== "detalhes"}>
               <AbaDetalhes modelo={modelo} />
             </div>

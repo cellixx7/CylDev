@@ -90,9 +90,15 @@ export function salvarCarrinho(e: EstadoCarrinho): void {
   }
 }
 
-/** Depois de um envio com sucesso. */
-export function limparCarrinho(): void {
+/** Depois de um envio com sucesso: saem os serviços enviados. O que entrou no carrinho durante o envio continua nele. */
+export function limparCarrinho(enviados: string[]): void {
   try {
+    const { ids, respostas } = lerCarrinho();
+    const sobram = ids.filter((id) => !enviados.includes(id));
+    if (sobram.length > 0) {
+      salvarCarrinho({ ids: sobram, respostas: Object.fromEntries(Object.entries(respostas).filter(([id]) => !enviados.includes(id))) });
+      return;
+    }
     sessionStorage.removeItem(CHAVE_CARRINHO);
   } catch {
     // Nada a limpar.

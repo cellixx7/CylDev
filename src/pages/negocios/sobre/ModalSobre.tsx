@@ -68,7 +68,7 @@ export function ModalSobre({ aberto, telas, destino, aoFechar, aoFalar }: Props)
             </button>
           </header>
 
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">
+          <div className="relative min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">
             <p className="m-0 mb-5 text-texto-suave">{modal.texto}</p>
             {modal.secoes.map((s) => (
               <section key={s.subtitulo} className="mb-5">

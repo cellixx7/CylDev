@@ -1,5 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { mensagemComOrigem, origemComIdioma, whatsappLink } from "./whatsapp";
+import { LIMITE_MAILTO, linkEmailContato, mailtoLink, mensagemComOrigem, origemComIdioma, whatsappLink } from "./whatsapp";
+
+const corpo = (link: string) => decodeURIComponent(link.split("&body=")[1] ?? "");
+
+describe("mailtoLink", () => {
+  it("usa a primeira versão que cabe", () => {
+    expect(corpo(mailtoLink("a@b.com", "Oi", ["curto", "menor"]))).toBe("curto");
+    expect(corpo(mailtoLink("a@b.com", "Oi", ["x".repeat(5000), "menor"]))).toBe("menor");
+    expect(mailtoLink("a@b.com", "Oi", [""])).toBe("mailto:a@b.com?subject=Oi");
+  });
+
+  it("se nenhuma cabe, corta no limite, sem partir emoji, e avisa", () => {
+    const link = mailtoLink("a@b.com", "Oi", ["😀ç".repeat(1000)]);
+    expect(link.length).toBeLessThanOrEqual(LIMITE_MAILTO);
+    expect(link.length).toBeGreaterThan(LIMITE_MAILTO - 30);
+    expect(corpo(link)).toMatch(/^(😀ç)+😀?… \(texto cortado/u);
+  });
+
+  it("o contato simples leva o que a pessoa escreveu", () => {
+    expect(corpo(linkEmailContato("negocios", "Quero um site"))).toBe("Quero um site");
+  });
+});
 
 describe("whatsappLink", () => {
   it("monta o link com a mensagem codificada", () => {
@@ -23,6 +44,10 @@ describe("whatsappLink", () => {
 
   it("limpa o número e omite texto vazio", () => {
     expect(whatsappLink("+55 (61) 99629-1118", "  ")).toBe("https://wa.me/5561996291118");
+  });
+
+  it("metade de um emoji não derruba o link", () => {
+    expect(decodeURIComponent(whatsappLink("5561996291118", "oi \uD83D fim 😀"))).toContain("oi \uFFFD fim 😀");
   });
 
   it("recusa número vazio", () => {

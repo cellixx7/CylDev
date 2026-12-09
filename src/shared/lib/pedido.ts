@@ -10,13 +10,14 @@ import {
   opcoesMarcadas,
   perguntasVisiveis,
   textoEstimativa,
+  textoPedido,
   textoPrecoItem,
   type Carrinho,
   type CalculoServico,
   type OpcoesCarrinho,
   type Respostas,
 } from "./orcamento";
-import { mensagemComOrigem, origemComIdioma, whatsappLink } from "./whatsapp";
+import { mailtoLink, mensagemComOrigem, origemComIdioma, whatsappLink } from "./whatsapp";
 
 // Pedido estruturado ---------------------------------------------------------------------
 // Uma só estrutura alimenta a tela de revisão, o WhatsApp e o e-mail, para os três nunca divergirem.
@@ -198,15 +199,21 @@ export function emailReal(email: string | null | undefined): email is string {
 }
 
 /**
- * Link mailto com o pedido completo, para o endereço de `site.email` (src/content/site.ts).
+ * Link mailto com o pedido completo (ou, se não couber em LIMITE_MAILTO, com o resumo por serviço), para o endereço de `site.email` (src/content/site.ts).
  * `null` quando o pedido está vazio ou quando não há um e-mail real em site.ts.
  */
 export function linkEmailPedido(p: Pedido, origem = "negocios-carrinho", email: string | null = site.email): string | null {
   if (p.itens.length === 0 || !emailReal(email)) return null;
-  const corpo = `${textoPedidoCompleto(p)}
-
-(Estimativa, confirmada na conversa. Origem: ${origemComIdioma(origem)})`;
-  return `mailto:${email}?subject=${encodeURIComponent("Pedido pelo site")}&body=${encodeURIComponent(corpo)}`;
+  const nota = `(Estimativa, confirmada na conversa. Origem: ${origemComIdioma(origem)})`;
+  // No resumo as observações vêm por último: se ainda assim não couber, são elas que ficam cortadas, e não o pedido.
+  const resumo = [
+    textoPedido(p.carrinho),
+    `Total estimado: ${textoEstimativa(p.carrinho)}`,
+    "(Resumo: as respostas do orçamento não couberam no e-mail.)",
+    nota,
+    ...(p.observacoes ? [`Observações do cliente: ${p.observacoes}`] : []),
+  ].join("\n\n");
+  return mailtoLink(email, "Pedido pelo site", [`${textoPedidoCompleto(p)}\n\n${nota}`, resumo]);
 }
 
 /** Texto curto de um item para as listas: valor e, quando houver, a mensalidade. */

@@ -95,7 +95,7 @@ export function PainelCarrinho({ aberto, pedido, respostas, aviso, observacoes, 
   const vazio = qtd === 0;
   const temEstimativa = pedido.itens.some((i) => i.estimativa);
   const envio = useEnvioEmPortugues(pedido, respostas);
-  const { estado, aoEnviar, liberado, erroTelefone, limparErroTelefone } = useEnvioPedido(pedido, envio);
+  const { estado, aoEnviar, liberado, erroTelefone, limparErroTelefone, digitado } = useEnvioPedido(pedido, envio);
 
   // Teclado virtual: o campo em foco rola para o meio da área de rolagem e o rodapé encolhe para só o botão de enviar.
   const [editando, setEditando] = useState(false);
@@ -149,7 +149,8 @@ export function PainelCarrinho({ aberto, pedido, respostas, aviso, observacoes, 
             </button>
           </header>
 
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">
+          {/* relative: os textos só para leitor de tela e a isca são absolutos; sem isto eles esticam o painel, que rola inteiro ao focar um campo. */}
+          <div className="relative min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">
             <p className="sr-only" role="status">
               {aviso}
             </p>
@@ -234,7 +235,7 @@ export function PainelCarrinho({ aberto, pedido, respostas, aviso, observacoes, 
 
                 {emailjsConfigurado() && (
                   <div className="mt-6 border-t-2 border-texto pt-4">
-                    <DadosDoPedido pedido={pedido} envio={envio} estado={estado} aoEnviar={aoEnviar} envioAtivo liberado={liberado} erroTelefone={erroTelefone} aoEditarTelefone={limparErroTelefone} />
+                    <DadosDoPedido pedido={pedido} envio={envio} estado={estado} aoEnviar={aoEnviar} envioAtivo liberado={liberado} erroTelefone={erroTelefone} aoEditarTelefone={limparErroTelefone} digitado={digitado} />
                   </div>
                 )}
               </>

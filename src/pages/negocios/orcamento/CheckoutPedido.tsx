@@ -3,11 +3,12 @@ import { site } from "../../../content/site";
 import { formulario as tf, orcamento } from "../../../content/textos";
 import { botao, botaoCheio } from "../../../shared/estilos";
 import { limparCarrinho } from "../../../shared/lib/carrinho-persistencia";
-import { emailjsConfigurado, enviarContato, pareceSpam, TEMPO_MINIMO_MS } from "../../../shared/lib/emailjs";
-import { validarTelefone } from "../../../shared/lib/telefone";
+import { emailjsConfigurado, pareceSpam, TEMPO_MINIMO_MS } from "../../../shared/lib/emailjs";
+import { MAXIMO_TELEFONE, validarTelefone } from "../../../shared/lib/telefone";
 import type { Pedido } from "../../../shared/lib/pedido";
 import { AvisoNovaAba } from "../../../shared/components/AvisoNovaAba";
 import { rota } from "../../../shared/i18n/rota";
+import { conferirObrigatorios, trazerParaATela, useEnvio, type EstadoEnvio } from "../../../shared/useEnvio";
 import { envioDoPedido, type Envio } from "./useEnvioEmPortugues";
 
 const t = orcamento.carrinho;
@@ -21,7 +22,8 @@ const entrada =
   "min-h-alvo rounded-pequeno border border-texto-suave bg-superficie px-3 py-2 text-base font-normal text-texto focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-foco";
 const focoVisivel = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-foco";
 
-export type EstadoEnvio = "pronto" | "enviando" | "falhou";
+/** Nome e WhatsApp já digitados. Só na memória da página: fechar o carrinho ou ajustar um serviço não apaga. */
+export type Digitado = { nome: string; whatsapp: string };
 
 /** Folga para o relógio: o envio só é liberado quando a regra dos 3 s de emailjs.ts já passaria. */
 const FOLGA_MS = 150;
@@ -33,7 +35,8 @@ export function envioLiberado(abertoEm: number, agora = Date.now()): boolean {
 
 /** Envio pelo site (EmailJS). As regras de spam (campo isca e 3 s mínimos) ficam em emailjs.ts, sem mudança. */
 export function useEnvioPedido(pedido: Pedido, envio: Envio | null) {
-  const [estado, setEstado] = useState<EstadoEnvio>("pronto");
+  const { estado, enviar } = useEnvio();
+  const digitado = useRef<Digitado>({ nome: "", whatsapp: "" });
   const abertoEm = useRef(Date.now());
   const vazio = pedido.itens.length === 0;
   // O botão só habilita depois dos 3 s: quem usa o site de verdade nunca cai no descarte silencioso.
@@ -49,6 +52,7 @@ export function useEnvioPedido(pedido: Pedido, envio: Envio | null) {
     if (vazio || !envio) return;
     // Enter num campo antes da hora: espera, sem descartar nada.
     if (!liberado || !envioLiberado(abertoEm.current)) return;
+    if (!conferirObrigatorios(ev.currentTarget, ["nome"])) return;
     const f = new FormData(ev.currentTarget);
     const valor = (nome: string) => String(f.get(nome) ?? "").trim();
 
@@ -66,18 +70,12 @@ export function useEnvioPedido(pedido: Pedido, envio: Envio | null) {
     }
     setErroTelefone("");
 
-    setEstado("enviando");
-    try {
-      await enviarContato(envio.dadosEmail({ nome: valor("nome"), whatsapp: tel.digitos }));
-      // Envio confirmado: o pedido guardado sai, para a próxima visita começar vazia.
-      limparCarrinho();
-      window.location.assign(rota("/obrigado/"));
-    } catch {
-      setEstado("falhou");
-    }
+    // Envio confirmado: o pedido guardado sai, para a próxima visita começar vazia.
+    const ids = pedido.itens.map((i) => i.id);
+    await enviar(envio.dadosEmail({ nome: valor("nome"), whatsapp: tel.digitos }), () => limparCarrinho(ids));
   }
 
-  return { estado, aoEnviar, liberado, erroTelefone, limparErroTelefone: () => setErroTelefone("") };
+  return { estado, aoEnviar, liberado, erroTelefone, digitado: digitado.current, limparErroTelefone: () => setErroTelefone("") };
 }
 
 type DadosProps = {
@@ -93,10 +91,11 @@ type DadosProps = {
   /** Mensagem de erro do telefone (vazia quando está certo). */
   erroTelefone?: string;
   aoEditarTelefone?: () => void;
+  digitado?: Digitado;
 };
 
 /** Dados de contato para o envio pelo site. Nome e WhatsApp com tipo, autocomplete e teclado certos. */
-export function DadosDoPedido({ pedido, envio = envioDoPedido(pedido), estado, aoEnviar, envioAtivo = emailjsConfigurado(), liberado = true, erroTelefone = "", aoEditarTelefone }: DadosProps) {
+export function DadosDoPedido({ pedido, envio = envioDoPedido(pedido), estado, aoEnviar, envioAtivo = emailjsConfigurado(), liberado = true, erroTelefone = "", aoEditarTelefone, digitado }: DadosProps) {
   if (!envioAtivo) return null;
   return (
     <section aria-labelledby="orc-dados-titulo">
@@ -112,7 +111,7 @@ export function DadosDoPedido({ pedido, envio = envioDoPedido(pedido), estado, a
         </p>
         <label className={campo}>
           <span>{t.nome}</span>
-          <input className={entrada} name="nome" type="text" required maxLength={80} autoComplete="name" enterKeyHint="next" />
+          <input className={entrada} name="nome" type="text" required maxLength={80} autoComplete="name" enterKeyHint="next" defaultValue={digitado?.nome} onInput={(e) => digitado && (digitado.nome = e.currentTarget.value)} />
         </label>
         <label className={campo}>
           <span>{t.whatsapp}</span>
@@ -124,7 +123,9 @@ export function DadosDoPedido({ pedido, envio = envioDoPedido(pedido), estado, a
             inputMode="tel"
             autoComplete="tel"
             enterKeyHint="send"
-            maxLength={20}
+            maxLength={MAXIMO_TELEFONE}
+            defaultValue={digitado?.whatsapp}
+            onInput={(e) => digitado && (digitado.whatsapp = e.currentTarget.value)}
             aria-invalid={erroTelefone ? true : undefined}
             aria-describedby={erroTelefone ? "erro-telefone-pedido" : undefined}
             onChange={aoEditarTelefone}
@@ -140,9 +141,9 @@ export function DadosDoPedido({ pedido, envio = envioDoPedido(pedido), estado, a
             {t.aguarde}
           </p>
         )}
-        {estado === "falhou" && (
-          <div className="border-s-[3px] border-destaque bg-realce p-3" role="alert">
-            <p className="mb-2">{t.falhou}</p>
+        {(estado === "falhou" || estado === "incerto") && (
+          <div ref={trazerParaATela} className="border-s-[3px] border-destaque bg-realce p-3" role="alert">
+            <p className="mb-2">{estado === "falhou" ? t.falhou : tf.incerto}</p>
             <p className="m-0 flex flex-wrap gap-3">
               <a className={botao} href={envio?.linkWhatsapp ?? "#"} target="_blank" rel="noopener">
                 WhatsApp
@@ -199,7 +200,9 @@ export function AcoesDoPedido({ pedido, envio = envioDoPedido(pedido), estado, c
   return (
     <div className="grid gap-2 min-[26rem]:grid-cols-2">
       {envioAtivo && (
-        <button className={base} type="submit" form={ID_FORM_PEDIDO} disabled={vazio || !envio || !liberado || estado === "enviando"}>
+        // Apertar o botão não tira o foco do campo: sem isso o rodapé cresce entre apertar e soltar, o botão sai de baixo do dedo
+        // e o primeiro toque em "Enviar" se perde.
+        <button className={base} type="submit" form={ID_FORM_PEDIDO} onMouseDown={(e) => e.preventDefault()} disabled={vazio || !envio || !liberado || estado === "enviando"}>
           {estado === "enviando" ? t.enviando : t.enviar}
         </button>
       )}

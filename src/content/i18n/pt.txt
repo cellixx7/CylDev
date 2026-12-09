@@ -644,6 +644,7 @@ t9aBvV Vai junto com a sua mensagem:
 qRqVUX Enviar
 XpHc3F Enviando…
 PkQxeO Não consegui enviar agora. Me chame por um destes canais:
+4pdKYv Não recebi a confirmação: o que você enviou pode ter chegado ou não. Envie de novo ou me chame por um destes canais:
 epbTOG Não preencha este campo:
 caUhG8 Uso o seu nome e o seu contato só para responder. A mensagem passa pelo EmailJS. Não escreva senhas, dados de saúde nem dados de outras pessoas nela.
 Tp7DoC Política de privacidade

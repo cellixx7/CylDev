@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { servicoOrcamentoPorId } from "../../content/perguntas";
+import { servicoOrcamentoPorId, servicosDoCatalogo } from "../../content/perguntas";
 import { site } from "../../content/site";
 import { calcularServico, type Respostas } from "./orcamento";
+import { LIMITE_MAILTO } from "./whatsapp";
 import {
   dadosEmailPedido,
   itensDoEmail,
@@ -264,6 +265,17 @@ describe("linkEmailPedido: só com e-mail real em site.ts", () => {
       expect(emailReal(e), String(e)).toBe(false);
       expect(linkEmailPedido(p, "negocios-carrinho", e)).toBeNull();
     }
+  });
+
+  it("carrinho cheio: o link cabe no limite, com todos os serviços e o total", () => {
+    const ids = servicosDoCatalogo.map((s) => s.id);
+    const cheio = montarPedido(ids, {}, "ção 😀 ".repeat(120), semPiloto);
+    const link = linkEmailPedido(cheio)!;
+    expect(link.length).toBeLessThanOrEqual(LIMITE_MAILTO);
+    const texto = decodeURIComponent(link);
+    for (const s of servicosDoCatalogo) expect(texto).toContain(s.nome);
+    expect(texto).toContain("Total estimado");
+    expect(texto).toContain("Observações do cliente");
   });
 
   it("pedido vazio não gera link", () => {

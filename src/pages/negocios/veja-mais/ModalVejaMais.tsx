@@ -59,7 +59,7 @@ export function ModalVejaMais({ aberto, titulo, aoFechar, largo = false, childre
               <IconeFechar />
             </button>
           </header>
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">{children}</div>
+          <div className="relative min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">{children}</div>
         </>
       )}
     </dialog>

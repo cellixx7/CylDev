@@ -11,7 +11,7 @@ O site manda só texto simples; a aparência do e-mail fica no template, dentro 
 | `contato` | WhatsApp (só dígitos, com 55) ou e-mail | (obrigatório) |
 | `assunto` | No carrinho: "Pedido: A + B", com os nomes dos serviços | "Contato pelo site" |
 | `mensagem` | Texto livre. **Vai vazia quando há `itens`** (o pedido já vai separado em `itens`, `total` e `observacoes`, sem repetir); sem itens (Comunidade, contato simples), é o conteúdo da mensagem. O WhatsApp continua com o pedido completo | vazio |
-| `origem` | De onde veio (ex.: `negocios-carrinho`). De página traduzida, leva também o idioma do visitante: `negocios-carrinho, idioma: inglês` | (obrigatório) |
+| `origem` | De onde veio (ex.: `negocios-carrinho`). De página traduzida, leva também o idioma do visitante: `negocios-carrinho, idioma: inglês`. Se a tentativa anterior ficou sem resposta, termina com `, reenvio: o anterior pode ter chegado`: procure outro e-mail igual antes de responder | (obrigatório) |
 | `pacote` | Nomes dos serviços, separados por vírgula | "—" |
 | `tamanho` | Legado da calculadora antiga | "—" |
 | `estimativa` | Total por extenso (desconto, mensalidade, sob consulta) | "—" |

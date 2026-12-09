@@ -169,9 +169,16 @@ describe("sessionStorage", () => {
     salvarCarrinho(estadoCheio());
     expect(falso.dados.has(CHAVE_CARRINHO)).toBe(true);
     expect(lerCarrinho()).toEqual(estadoCheio());
-    limparCarrinho();
+    limparCarrinho(["planilha", "painel"]);
     expect(falso.dados.has(CHAVE_CARRINHO)).toBe(false);
     expect(lerCarrinho()).toEqual(estadoInicial());
+  });
+
+  it("depois do envio saem só os serviços enviados: o que entrou no meio continua no carrinho", () => {
+    vi.stubGlobal("sessionStorage", armazenamentoFalso());
+    salvarCarrinho(estadoCheio());
+    limparCarrinho(["planilha"]);
+    expect(lerCarrinho()).toEqual({ ids: ["painel"], respostas: { painel: estadoCheio().respostas.painel } });
   });
 
   it("armazenamento bloqueado não lança erro", () => {
@@ -181,12 +188,12 @@ describe("sessionStorage", () => {
     vi.stubGlobal("sessionStorage", { getItem: bloqueado, setItem: bloqueado, removeItem: bloqueado });
     expect(lerCarrinho()).toEqual(estadoInicial());
     expect(() => salvarCarrinho(estadoCheio())).not.toThrow();
-    expect(() => limparCarrinho()).not.toThrow();
+    expect(() => limparCarrinho(["planilha"])).not.toThrow();
   });
 
   it("sem sessionStorage (fora do navegador) também não lança erro", () => {
     expect(lerCarrinho()).toEqual(estadoInicial());
     expect(() => salvarCarrinho(estadoCheio())).not.toThrow();
-    expect(() => limparCarrinho()).not.toThrow();
+    expect(() => limparCarrinho(["planilha"])).not.toThrow();
   });
 });

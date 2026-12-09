@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "../../content/site";
 import { formulario as t } from "../../content/textos";
-import { enviarContato, pareceSpam, TEMPO_MINIMO_MS, type DadosContato } from "../lib/emailjs";
-import { validarTelefone } from "../lib/telefone";
+import { pareceSpam, TEMPO_MINIMO_MS, type DadosContato } from "../lib/emailjs";
+import { MAXIMO_TELEFONE, validarTelefone } from "../lib/telefone";
 import { linkContato, linkEmailContato } from "../lib/whatsapp";
 import { botao, botaoCheio } from "../estilos";
 import { AvisoNovaAba } from "./AvisoNovaAba";
 import { rota } from "../i18n/rota";
+import { conferirObrigatorios, trazerParaATela, useEnvio } from "../useEnvio";
 
 const campo =
   "grid gap-1 font-semibold";
@@ -14,7 +15,8 @@ const entrada =
   "min-h-alvo rounded-pequeno border border-texto-suave bg-superficie px-3 py-2 font-normal text-texto";
 const radio = "m-[3px_3px_3px_4px] accent-destaque";
 
-type Estado = "pronto" | "enviando" | "falhou";
+/** Endereço com domínio completo: "joao@gmail" passa no type=email do navegador, e a resposta nunca chegaria. Os espaços das pontas valem (o Firefox não os tira antes de comparar). */
+const EMAIL_COMPLETO = /\s*[^\s@]+@[^\s@.]+(\.[^\s@.]+)+\s*/.source;
 
 type Props = {
   origem: string;
@@ -27,7 +29,11 @@ type Props = {
 /** Formulário de contato enviado pelo EmailJS. Se falhar, mostra WhatsApp e e-mail. */
 export function Formulario({ origem, resumo, detalhes }: Props) {
   const [preferencia, setPreferencia] = useState<"whatsapp" | "email">("whatsapp");
-  const [estado, setEstado] = useState<Estado>("pronto");
+  const { estado, enviar } = useEnvio();
+  // O que já foi digitado: volta ao trocar entre WhatsApp e e-mail, e a mensagem vai nos links do aviso de falha.
+  const digitado = useRef<Record<string, string>>({});
+  const [mensagem, setMensagem] = useState("");
+  const complemento = [resumo, mensagem.trim()].filter(Boolean).join("\n\n");
   const abertoEm = useRef(Date.now());
   const [erroTelefone, setErroTelefone] = useState("");
   // O botão só habilita depois dos 3 s (como no carrinho): quem usa o site de verdade nunca cai no descarte silencioso.
@@ -40,7 +46,7 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
   async function aoEnviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     // Enter num campo antes da hora (ex.: preenchimento automático): espera, sem descartar a mensagem.
-    if (!liberado) return;
+    if (!liberado || !conferirObrigatorios(e.currentTarget, ["nome", "mensagem"])) return;
     const f = new FormData(e.currentTarget);
     const valor = (nome: string) => String(f.get(nome) ?? "").trim();
 
@@ -62,25 +68,27 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
       contato = tel.digitos;
     }
 
-    setEstado("enviando");
-    try {
-      await enviarContato({
-        nome: valor("nome"),
-        preferencia,
-        contato,
-        assunto: preferencia === "email" ? valor("assunto") : "",
-        mensagem: [resumo, valor("mensagem")].filter(Boolean).join("\n\n"),
-        origem,
-        ...detalhes,
-      });
-      window.location.assign(rota("/obrigado/"));
-    } catch {
-      setEstado("falhou");
-    }
+    await enviar({
+      nome: valor("nome"),
+      preferencia,
+      contato,
+      assunto: preferencia === "email" ? valor("assunto") : "",
+      mensagem: [resumo, valor("mensagem")].filter(Boolean).join("\n\n"),
+      origem,
+      ...detalhes,
+    });
   }
 
   return (
-    <form className="grid gap-4" onSubmit={aoEnviar}>
+    <form
+      className="grid gap-4"
+      onSubmit={aoEnviar}
+      onInput={(e) => {
+        const alvo = e.target as HTMLInputElement;
+        digitado.current[alvo.name] = alvo.value;
+        if (alvo.name === "mensagem") setMensagem(alvo.value);
+      }}
+    >
       <p className="absolute -start-[9999px]" aria-hidden="true">
         <label>
           {t.isca} <input name="site_empresa" tabIndex={-1} autoComplete="off" />
@@ -125,7 +133,8 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
             required
             inputMode="tel"
             autoComplete="tel"
-            maxLength={20}
+            maxLength={MAXIMO_TELEFONE}
+            defaultValue={digitado.current.whatsapp}
             aria-invalid={erroTelefone ? true : undefined}
             aria-describedby={erroTelefone ? "erro-telefone" : undefined}
             onChange={() => setErroTelefone("")}
@@ -140,11 +149,11 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
         <>
           <label className={campo}>
             <span>{t.email}</span>
-            <input className={entrada} name="email" type="email" required maxLength={120} autoComplete="email" />
+            <input className={entrada} name="email" type="email" required maxLength={120} pattern={EMAIL_COMPLETO} autoComplete="email" defaultValue={digitado.current.email} />
           </label>
           <label className={campo}>
             <span>{t.assunto}</span>
-            <input className={entrada} name="assunto" maxLength={120} />
+            <input className={entrada} name="assunto" maxLength={120} defaultValue={digitado.current.assunto} />
           </label>
         </>
       )}
@@ -175,15 +184,15 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
           {t.privacidadeLink}
         </a>
       </p>
-      {estado === "falhou" && (
-        <div className="border-s-[3px] border-destaque bg-realce p-3" role="alert">
-          <p>{t.falhou}</p>
+      {(estado === "falhou" || estado === "incerto") && (
+        <div ref={trazerParaATela} className="border-s-[3px] border-destaque bg-realce p-3" role="alert">
+          <p>{t[estado]}</p>
           <p className="mt-2 flex flex-wrap gap-3">
-            <a className={botao} href={linkContato(origem, resumo)} target="_blank" rel="noopener">
+            <a className={botao} href={linkContato(origem, complemento)} target="_blank" rel="noopener">
               WhatsApp
               <AvisoNovaAba />
             </a>
-            <a className={botao} href={linkEmailContato(origem)}>
+            <a className={botao} href={linkEmailContato(origem, complemento)}>
               {site.email}
             </a>
           </p>

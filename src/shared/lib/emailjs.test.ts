@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { afterEach, vi } from "vitest";
-import { emailjsConfigurado, enviarContato, pareceSpam, SEM_DADO, TEMPO_MINIMO_MS } from "./emailjs";
+import { AVISO_REENVIO, emailjsConfigurado, EnvioIncerto, enviarContato, LIMITE_ENVIO_MS, pareceSpam, SEM_DADO, TEMPO_MINIMO_MS } from "./emailjs";
 
 describe("pareceSpam", () => {
   it("marca isca preenchida", () => {
@@ -34,7 +34,10 @@ describe("enviarContato", () => {
     origem: "negocios-contato",
   };
 
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
 
   function espiar() {
     const fetchFalso = vi.fn().mockResolvedValue({ ok: true, status: 200 });
@@ -56,6 +59,40 @@ describe("enviarContato", () => {
       tamanho: "Médio",
       estimativa: "a partir de R$ 300",
     });
+  });
+
+  it("sem resposta nenhuma, para de esperar no limite e diz que não sabe se chegou", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("fetch", (_: string, o: RequestInit) => new Promise((_ok, erro) => o.signal!.addEventListener("abort", () => erro(new Error("abortado")))));
+    let resultado: unknown = "esperando";
+    void enviarContato(base, cfg).catch((e: unknown) => (resultado = e));
+    await vi.advanceTimersByTimeAsync(LIMITE_ENVIO_MS - 1);
+    expect(resultado).toBe("esperando");
+    await vi.advanceTimersByTimeAsync(1);
+    expect(resultado).toBeInstanceOf(EnvioIncerto);
+  });
+
+  it("separa a falha certa (recusa, sem internet) da incerta (conexão caiu, servidor do meio do caminho)", async () => {
+    const falha = async (f: () => Promise<unknown>, onLine = true) => {
+      vi.stubGlobal("fetch", f);
+      vi.stubGlobal("navigator", { onLine });
+      return enviarContato(base, cfg).then(() => null, (e: unknown) => e);
+    };
+    for (const status of [400, 401, 403, 412, 413, 429, 500]) {
+      const e = await falha(async () => ({ ok: false, status }));
+      expect(e, String(status)).toBeInstanceOf(Error);
+      expect(e, String(status)).not.toBeInstanceOf(EnvioIncerto);
+    }
+    for (const status of [408, 502, 504]) expect(await falha(async () => ({ ok: false, status })), String(status)).toBeInstanceOf(EnvioIncerto);
+    const caiu = () => Promise.reject(new TypeError("Failed to fetch"));
+    expect(await falha(caiu)).toBeInstanceOf(EnvioIncerto);
+    expect(await falha(caiu, false)).not.toBeInstanceOf(EnvioIncerto);
+  });
+
+  it("reenvio depois de uma falha incerta vai marcado na origem", async () => {
+    const params = espiar();
+    await enviarContato({ ...base, reenvio: true }, cfg);
+    expect(params().origem).toBe(`negocios-contato${AVISO_REENVIO}`);
   });
 
   it("usa '—' quando o pedido não vem da calculadora", async () => {

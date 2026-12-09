@@ -44,8 +44,11 @@ export function useEnvioEmPortugues(pedido: Pedido, respostas: Record<string, Re
       if (ativo) setLib(l);
     };
     import("../../../shared/lib/pedido?original").then(usar, () => usar(daPagina));
+    // Arquivo que não chega nem falha: os botões de enviar não podem ficar esperando para sempre.
+    const limite = window.setTimeout(() => usar(daPagina), 8000);
     return () => {
       ativo = false;
+      window.clearTimeout(limite);
     };
   }, [lib, vazio]);
   return useMemo(() => {
