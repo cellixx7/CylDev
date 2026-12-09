@@ -10,7 +10,7 @@
   "/404.html": { "titulo": "Page introuvable | Marcelo Vaz", "descricao": "Cette page n'existe pas." },
   "_": {
     "pular": "Aller au contenu",
-    "ogAlt": "Carte de présentation de Marcelo Vaz : votre tableur en ordre et un tableau de bord avec vos chiffres. Prix final dans la proposition. Paiement par Pix.",
+    "ogAlt": "Carte de présentation de Marcelo Vaz : votre tableur en ordre et un tableau de bord avec vos chiffres. Prix final dans la proposition.",
     "ogAltComunidade": "Carte de présentation de CylDev : bots Discord et outils pour les joueurs. CylBot, CylSense et bots sur mesure."
   }
 }

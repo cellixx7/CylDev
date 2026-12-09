@@ -39,11 +39,12 @@ export const privacidade: PaginaDeTexto = {
       id: "recebo",
       titulo: "O que eu recebo",
       itens: [
-        "Se você enviar um pedido pelo site: o seu nome, o seu WhatsApp, as respostas do orçamento e as observações que escrever.",
+        "Se você enviar um pedido pelo site (pelo carrinho ou pelo Assistente Cyl): o seu nome, o seu WhatsApp, as respostas do orçamento e as observações que escrever.",
         "Se você usar o formulário de contato: o seu nome, o WhatsApp ou o e-mail que escolher para a resposta, e a mensagem.",
         "Se você me chamar pelo WhatsApp: o que você escrever na conversa, junto com o número e o nome do seu perfil.",
         "Os campos de mensagem e de observações são livres: não escreva senhas, dados de saúde nem dados de outras pessoas neles. Se escrever, eu só uso para responder o pedido.",
         "No pedido pelo site, o e-mail leva também a data das versões dos Termos e desta política que estavam publicadas quando você enviou (o registro do aviso de concordância) e um código fixo da página de onde o pedido saiu, sem o seu endereço de IP nem dados do seu aparelho.",
+        "No formulário de contato e nas mensagens que o site já deixa escritas para o WhatsApp e o e-mail vai também esse código da página. Se ela não estiver em português, vai junto o idioma dela, para eu saber em que idioma responder.",
         "O site não pede mais nada do que isso, e nada é enviado até você apertar o botão.",
       ],
     },
@@ -67,6 +68,7 @@ export const privacidade: PaginaDeTexto = {
         "WhatsApp: se você usar o botão do WhatsApp, a mensagem sai do seu aparelho pelo próprio WhatsApp, que tem a política dele.",
         "Netlify: hospeda o site e pode registrar dados técnicos de acesso, como o endereço IP, conforme a política dela.",
         "Gmail: é onde os pedidos chegam e ficam guardados.",
+        "PayPal ou Stripe: só se você contratar de fora do Brasil e pagar por um deles. Você informa os dados do pagamento direto a eles, pelo link que eu envio, e vale a política de cada um. O site não pede nem recebe dados de cartão.",
         "As fontes do site ficam no próprio site: nenhuma fonte, estatística ou rastreador de terceiros é carregado.",
         "Links para outros sites (WhatsApp, o repositório do CylBot no GitHub e a ANPD em gov.br) abrem fora deste site; a partir dali valem as regras de cada um.",
       ],
@@ -75,7 +77,7 @@ export const privacidade: PaginaDeTexto = {
       id: "internacional",
       titulo: "Dados fora do Brasil",
       texto: [
-        "EmailJS, Netlify, WhatsApp e Gmail guardam ou processam dados em servidores fora do Brasil. Isso é uma transferência internacional de dados, que a LGPD permite nas hipóteses do art. 33. Aqui ela acontece porque é necessária para responder o seu pedido e executar o contrato (art. 33, IX).",
+        "EmailJS, Netlify, WhatsApp e Gmail (e PayPal ou Stripe, se você pagar por um deles) guardam ou processam dados em servidores fora do Brasil. Isso é uma transferência internacional de dados, que a LGPD permite nas hipóteses do art. 33. Aqui ela acontece porque é necessária para responder o seu pedido e executar o contrato (art. 33, IX).",
       ],
     },
     {
@@ -83,8 +85,9 @@ export const privacidade: PaginaDeTexto = {
       titulo: "O que fica no seu navegador",
       itens: [
         "O carrinho fica no sessionStorage, só enquanto a aba está aberta, para não se perder ao trocar de página. Ele guarda apenas os serviços escolhidos e as respostas do orçamento; nunca o nome, o telefone nem as observações. É apagado depois de um envio com sucesso.",
-        "O tema claro ou escuro que você escolher fica no localStorage.",
-        "A conversa com o Assistente Cyl (um assistente automático, não uma pessoa) fica guardada no localStorage, só neste aparelho, para voltar depois de recarregar a página e para você rever as conversas anteriores. Não é enviada pela rede nem chega ao Marcelo. Some quando você limpa os dados do site no navegador.",
+        "O tema claro ou escuro e o idioma que você escolher ficam no localStorage, para valer nas próximas visitas.",
+        "Se você fechar o convite do chat, isso fica anotado no sessionStorage, só enquanto a aba está aberta, para ele não aparecer de novo.",
+        "A conversa com o Assistente Cyl (um assistente automático, não uma pessoa) fica guardada no localStorage, só neste aparelho, para voltar depois de recarregar a página e para você rever as conversas anteriores. Ela só sai do aparelho se você confirmar o envio de um pedido: aí o seu nome, WhatsApp, as respostas e a descrição chegam a mim pelo EmailJS. Os botões de WhatsApp e de e-mail do chat abrem uma mensagem já escrita, que você confere antes de enviar. Some quando você limpa os dados do site no navegador.",
         "O site não usa cookies de rastreamento nem ferramentas de análise. Por isso não há aviso de cookies.",
       ],
     },

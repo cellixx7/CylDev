@@ -329,7 +329,7 @@ function guiaPreparar(g: Tratamento): Resposta {
 
 function guiaPagamento(g: Tratamento): Resposta {
   const x = guias.pagamento;
-  const blocos: Bloco[] = [p(x.direta), p(x.explica(g)), p(x.comprovante[site.prestador.comprovante]), p(x.extra), dica(x.dica), pergunta(x.pergunta)];
+  const blocos: Bloco[] = [p(x.direta), p(x.exterior), p(x.explica(g)), p(x.comprovante[site.prestador.comprovante]), p(x.extra), dica(x.dica), pergunta(x.pergunta)];
   return resp(
     blocos,
     [dito(t.chips.receber), dito(t.chips.desconto), dito(t.chips.orcar)],

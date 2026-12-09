@@ -709,13 +709,13 @@ nVIHE7 Conversación de 10 minutos
 3_ulvl Por Google Meet, cuando haga falta ver la pantalla, ajustar y presentar con más calma, o por WhatsApp para una duda rápida. Me muestras la hoja de cálculo o me cuentas lo que necesitas, y te digo qué necesito recibir de ti.
 ZU4ela Propuesta
 tgvbBf Envío por escrito lo que incluye, el valor y la fecha de entrega.
-7KXM9i Entrada del 50 % por Pix
+7KXM9i Entrada del 50 % por PayPal o Stripe
 lXsR5p Empiezo después de la entrada.
 YEMNzC Entrega por etapas
 fF1JyA Ves el avance antes del final y puedes corregir el rumbo.
 3UEMMt Saldo antes de la entrega final
 tALlyH El otro 50 % antes de que libere los archivos finales o los publique en tu dirección. Una ronda de revisión ya está incluida.
-KWS38K Pago por Pix. Emito recibo.
+KWS38K Pago por PayPal o Stripe, según lo acordado en la propuesta. Emito recibo.
 bSLUAP Las reglas completas están en los
 D7bzal Términos de contratación
 pULu01 y las dudas más comunes, en las
@@ -896,7 +896,7 @@ ulnPro Enviar por el sitio
 qL5RH7 Un momento…
 BwKJl2 No pude enviarlo ahora. Escríbeme por WhatsApp o manda un correo electrónico con el mismo pedido.
 tELdhX Enviar por correo electrónico
-yJ3LDd Envío tu nombre, el WhatsApp, las respuestas del presupuesto y las observaciones, solo para responder a este pedido. Pasan por EmailJS (envío desde el sitio) y por WhatsApp. Lo confirmo por WhatsApp y acordamos el Pix.
+yJ3LDd Envío tu nombre, el WhatsApp, las respuestas del presupuesto y las observaciones, solo para responder a este pedido. Pasan por EmailJS (envío desde el sitio) y por WhatsApp. Lo confirmo por WhatsApp y acordamos el pago por PayPal o Stripe.
 zBKSqP Al enviar, aceptas los
 x68CHY y la
 6hAmqm El pedido todavía no es un contrato: el valor final va en la propuesta por escrito.

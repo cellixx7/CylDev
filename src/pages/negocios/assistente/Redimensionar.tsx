@@ -4,7 +4,7 @@ import { focoVisivel } from "../../../shared/estilos";
 
 // Tamanho do painel do chat em tela larga (a partir de md = 48rem; abaixo disso o chat ocupa a tela e não há alça).
 // O painel fica ancorado no canto inferior direito; a alça fica no canto superior esquerdo e crescer é puxar para cima e para a esquerda.
-// O tamanho vive só na memória: guardar no navegador (localStorage) exigiria mudar a Política de Privacidade, que hoje só declara o tema e a conversa.
+// O tamanho vive só na memória: guardar no navegador (localStorage) exigiria mudar a Política de Privacidade, que não declara isso.
 
 export type Tamanho = { largura: number; altura: number };
 

@@ -1,7 +1,7 @@
 import { assistente as t } from "../../../content/textos/assistente";
 import { conversaNova, type Conversa, type Entrada, type Resposta } from "./motor";
 
-// Memória do chat no navegador (localStorage, só neste aparelho; nada vai para a rede). Guarda a conversa em andamento
+// Memória do chat no navegador (localStorage, só neste aparelho; daqui nada vai para a rede). Guarda a conversa em andamento
 // (volta igual depois de recarregar ou de fechar só o painel) e as conversas anteriores, que só somem quando a pessoa
 // limpa os dados do site. Tudo aqui é lógica pura e testada; a leitura e a escrita no storage ficam nas duas últimas
 // funções, sempre em try/catch (o storage pode estar bloqueado ou cheio).

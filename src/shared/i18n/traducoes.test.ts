@@ -1,8 +1,9 @@
 import { resolve } from "node:path";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { lerLista } from "../../../scripts/textos-arquivos";
 import { aplicar, coletar, ehTexto, idDoTexto } from "../../../scripts/textos-ast";
+import { orcamento } from "../../content/textos";
 import ativos from "./ativos.json" with { type: "json" };
 
 const i18n = (...p: string[]) => resolve(__dirname, "../../content/i18n", ...p);
@@ -34,6 +35,22 @@ describe("troca dos textos no código", () => {
   it("frase com parênteses ou número não é confundida com classe do Tailwind", () => {
     for (const chave of ["{1}% de desconto (piloto)", " (abre em outra aba)", "3 itens"]) expect(ehTexto({ tipo: "literal", chave }), chave).toBe(true);
     for (const chave of ["mt-3 flex", "grid-cols-[1fr_2fr] gap-2", "md:hidden"]) expect(ehTexto({ tipo: "literal", chave }), chave).toBe(false);
+  });
+});
+
+describe.each(["en", "es", "fr", "zh", "hi", "ar", "bn", "ru", "ur"])("pagamento de fora do Brasil: %s", (codigo) => {
+  const textos = new Map(lerLista(i18n(codigo, "textos.txt")).map((l) => [l.id, l.texto]));
+  it("o cliente paga por PayPal ou Stripe, nunca por Pix", () => {
+    for (const pt of ["Entrada de 50% por Pix", "Pagamento por Pix. Emito recibo.", orcamento.carrinho.privacidade]) {
+      const traducao = textos.get(idDoTexto(pt)) ?? "";
+      expect(traducao, pt).toContain("PayPal");
+      expect(traducao, pt).toContain("Stripe");
+    }
+    // Pix só sobra como recurso do sistema vendido (pergunta de pagamento em perguntasSistema.ts).
+    const comPix = [...textos].filter(([, t]) => /pix/i.test(t)).map(([id]) => id);
+    const doSistema = base.filter((l) => /Pix e cartão/.test(l.texto)).map((l) => l.id);
+    expect(comPix.filter((id) => !doSistema.includes(id))).toEqual([]);
+    expect(readFileSync(i18n(codigo, "meta.json"), "utf8")).not.toMatch(/pix/i);
   });
 });
 

@@ -8,7 +8,7 @@ import { VALOR_HORA_EXTRA } from "../orcamento";
 import { site } from "../site";
 import type { PaginaDeTexto } from "./tipos";
 
-const VERSAO = "16/11/2026";
+const VERSAO = "08/12/2026";
 const email = `[${site.email}](mailto:${site.email})`;
 const hora = `R$ ${VALOR_HORA_EXTRA}`;
 
@@ -37,7 +37,7 @@ export const perguntasFrequentes: PaginaDeTexto = {
         },
         {
           titulo: "Como é o pagamento?",
-          texto: ["Por Pix, em duas partes: 50% de entrada, e eu começo depois dela; e 50% antes de eu liberar os arquivos finais ou publicar no seu endereço. Os detalhes estão em [Pagamento](/termos/#pagamento)."],
+          texto: ["Por Pix, em duas partes: 50% de entrada, e eu começo depois dela; e 50% antes de eu liberar os arquivos finais ou publicar no seu endereço. De fora do Brasil, o pagamento é por PayPal ou Stripe, nas mesmas duas partes: combinamos na proposta e eu envio o link depois. Os detalhes estão em [Pagamento](/termos/#pagamento)."],
         },
         {
           titulo: "Você emite nota fiscal?",

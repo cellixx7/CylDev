@@ -711,13 +711,13 @@ nVIHE7 10-minute conversation
 3_ulvl On Google Meet, when I need to see a screen, adjust things and present more calmly, or on WhatsApp for a quick question. You show me the spreadsheet or tell me what you need, and I tell you what I need to receive from you.
 ZU4ela Proposal
 tgvbBf I send in writing what is included, the price and the delivery date.
-7KXM9i 50% down payment by Pix
+7KXM9i 50% down payment by PayPal or Stripe
 lXsR5p I start after the down payment.
 YEMNzC Delivery in stages
 fF1JyA You see the progress before the end and can correct the course.
 3UEMMt Balance before the final delivery
 tALlyH The other 50% before I release the final files or publish them at your address. One round of revisions is already included.
-KWS38K Payment by Pix. I issue a receipt.
+KWS38K Payment by PayPal or Stripe, as agreed in the proposal. I issue a receipt.
 bSLUAP The full rules are in the
 D7bzal Terms of service
 pULu01 and the most common questions in the
@@ -900,7 +900,7 @@ ulnPro Send through the site
 qL5RH7 One moment…
 BwKJl2 I couldn't send it right now. Message me on WhatsApp or send an e-mail with the same order.
 tELdhX Send by e-mail
-yJ3LDd I send your name, WhatsApp, the quote answers and the notes, only to reply to this order. They go through EmailJS (sending from the site) and WhatsApp. I confirm by WhatsApp and we arrange the Pix.
+yJ3LDd I send your name, WhatsApp, the quote answers and the notes, only to reply to this order. They go through EmailJS (sending from the site) and WhatsApp. I confirm by WhatsApp and we arrange the payment by PayPal or Stripe.
 zBKSqP By sending, you agree to the
 x68CHY and to the
 6hAmqm The order is not yet a contract: the final price goes in the written proposal.

@@ -16,6 +16,12 @@ describe("política de privacidade", () => {
     for (const termo of ["EmailJS", "WhatsApp", "Netlify", "Gmail", `${prazosDaPrivacidade.guardaPedidos} meses`, "sessionStorage", site.email]) expect(tudo).toContain(termo);
   });
 
+  it("diz tudo o que fica no navegador e quando o pedido do chat sai do aparelho", () => {
+    const navegador = JSON.stringify(privacidade.secoes.find((s) => s.id === "navegador"));
+    for (const termo of ["carrinho", "tema claro ou escuro", "idioma", "convite do chat", "confirmar o envio de um pedido", "EmailJS"]) expect(navegador, termo).toContain(termo);
+    expect(tudo).not.toContain("Não é enviada pela rede");
+  });
+
   it("cobre o básico da LGPD: base legal, direitos do art. 18, transferência internacional, ANPD e alteração", () => {
     for (const termo of ["art. 7º", "art. 18", "art. 33", "ANPD", "portabilidade", "anonimização", "revogar", "controlador", `${prazosDaPrivacidade.respostaAoTitular} dias`])
       expect(tudo).toContain(termo);
@@ -47,6 +53,10 @@ describe("termos de contratação", () => {
   it("repete as regras que o site já mostrava, sem número escrito à mão", () => {
     for (const termo of ["50% de entrada", "Pix", "Uma rodada de revisão", "R$ 50 por hora", "7 dias corridos", "90 dias", "art. 49", "art. 26", "art. 39", "proposta por escrito", site.nome, site.email])
       expect(tudo, termo).toContain(termo);
+  });
+
+  it("de fora do Brasil o pagamento é por PayPal ou Stripe, nos Termos, na privacidade e nas perguntas", () => {
+    for (const pagina of [termos, privacidade, perguntasFrequentes]) expect(JSON.stringify(pagina)).toMatch(/fora do Brasil[^"]*PayPal ou Stripe|PayPal ou Stripe[^"]*fora do Brasil/);
   });
 
   it("os prazos propostos aparecem no texto como estão em prazosDosTermos", () => {

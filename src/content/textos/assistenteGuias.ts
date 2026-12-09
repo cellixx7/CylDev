@@ -63,6 +63,7 @@ export const guias = {
         "A entrada dá início ao trabalho. A outra metade vem antes de os arquivos finais serem liberados, ou de a página ser publicada no seu endereço. Assim os dois lados ficam protegidos, e {S} vê o andamento antes de pagar o saldo.",
         "A entrada dá início ao trabalho. A outra metade vem antes de os arquivos finais serem liberados, ou de a página ser publicada no endereço. Assim os dois lados ficam protegidos, e o andamento pode ser visto antes de pagar o saldo.",
       ),
+    exterior: "De fora do Brasil, o pagamento é por PayPal ou Stripe, nas mesmas duas partes: o meio fica combinado na proposta, e o Marcelo envia o link depois.",
     /** O comprovante depende de `site.prestador.comprovante` (recibo ou nota), como nas perguntas frequentes e nos Termos. */
     comprovante: {
       recibo: "Depois de cada pagamento por Pix, o Marcelo emite um recibo. Se precisar de nota fiscal, basta avisar na conversa, antes da proposta.",

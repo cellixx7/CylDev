@@ -10,7 +10,7 @@
   "/404.html": { "titulo": "页面未找到 | Marcelo Vaz", "descricao": "该页面不存在。" },
   "_": {
     "pular": "跳到正文",
-    "ogAlt": "Marcelo Vaz 介绍卡片：整理好您的表格，并用您的数据搭建看板。最终价格以报价单为准。通过 Pix 付款。",
+    "ogAlt": "Marcelo Vaz 介绍卡片：整理好您的表格，并用您的数据搭建看板。最终价格以报价单为准。",
     "ogAltComunidade": "CylDev 介绍卡片：Discord 机器人与玩家工具。CylBot、CylSense 和定制机器人。"
   }
 }

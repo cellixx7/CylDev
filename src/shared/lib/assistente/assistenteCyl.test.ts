@@ -131,6 +131,11 @@ describe("guias: resposta direta, explicação, dica e pergunta de continuação
     expect(texto).toMatch(/recibo|nota fiscal/);
     expect(resposta.acoes.some((a) => a.tipo === "link" && a.href === "/termos/#pagamento")).toBe(true);
   });
+  it("pagamento de fora do Brasil: PayPal ou Stripe, com o meio na proposta", () => {
+    for (const frase of ["como pago?", "aceita paypal?", "aceita stripe?", "moro fora do brasil, como pago?", "pago em dólar?"]) expect(conversar(frase).texto, frase).toMatch(/De fora do Brasil, o pagamento é por PayPal ou Stripe.*proposta/);
+    // Stripe num sistema vendido é recurso do sistema, não forma de pagar o Marcelo.
+    expect(conversar("quero um sistema com stripe").texto).not.toContain("De fora do Brasil");
+  });
   it("confiança: fatos do Sobre, diferenciais e o portfólio para recrutadores em desenvolvimento", () => {
     const { texto } = conversar("posso confiar no Marcelo?");
     expect(texto).toContain("Marcelo Vaz Oliveira");

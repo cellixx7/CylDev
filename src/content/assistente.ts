@@ -76,6 +76,7 @@ export const conceitos: Record<string, string[]> = {
   pagamento: [
     "pagamento", "pagar", "pix", "entrada", "parcela", "parcelar", "parcelado", "cartão", "boleto", "forma de pagamento",
     "como pago", "formas de pagamento", "50%",
+    "aceita paypal", "aceitam paypal", "aceita stripe", "aceitam stripe", "pago em dólar", "pagar em dólar", "pago em euro", "pagar em euro",
   ],
   nota: ["nota fiscal", "nota", "nf", "nfe", "recibo", "comprovante"],
   desconto: ["desconto", "descontos", "combo", "promoção", "piloto", "pacote promocional", "mais de um serviço", "vários serviços", "dois serviços", "três serviços"],

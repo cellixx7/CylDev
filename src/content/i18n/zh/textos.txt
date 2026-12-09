@@ -709,13 +709,13 @@ nVIHE7 10 分钟的沟通
 3_ulvl 通过 Google Meet（需要看屏幕、调整并更从容地演示时），或通过 WhatsApp 快速答疑。您给我看表格或说明需求，我告诉您需要您提供什么。
 ZU4ela 方案
 tgvbBf 我以书面形式列出包含的内容、价格和交付日期。
-7KXM9i 通过 Pix 支付 50% 预付款
+7KXM9i 通过 PayPal 或 Stripe 支付 50% 预付款
 lXsR5p 收到预付款后开始。
 YEMNzC 分阶段交付
 fF1JyA 您能在结束前看到进展，并可以纠正方向。
 3UEMMt 最终交付前支付余款
 tALlyH 在我交出最终文件或发布到您的地址之前，支付另外的 50%。已包含一轮修改。
-KWS38K 通过 Pix 付款。我会开具收据。
+KWS38K 通过 PayPal 或 Stripe 付款，具体以报价单中的约定为准。我会开具收据。
 bSLUAP 完整规则见
 D7bzal 合同条款
 pULu01 最常见的疑问见
@@ -896,7 +896,7 @@ ulnPro 通过网站发送
 qL5RH7 请稍候…
 BwKJl2 暂时无法发送。请通过 WhatsApp 联系我，或把同样的订单内容发到我的邮箱。
 tELdhX 通过电子邮件发送
-yJ3LDd 我会收到您的姓名、WhatsApp、报价问题的回答和备注，仅用于回复这份订单。它们会经由 EmailJS（网站发送）和 WhatsApp 传递。我会通过 WhatsApp 与您确认，并商定 Pix 付款。
+yJ3LDd 我会收到您的姓名、WhatsApp、报价问题的回答和备注，仅用于回复这份订单。它们会经由 EmailJS（网站发送）和 WhatsApp 传递。我会通过 WhatsApp 与您确认，并商定通过 PayPal 或 Stripe 付款。
 zBKSqP 发送即表示您同意
 x68CHY 以及
 6hAmqm 订单还不是合同：最终价格以书面报价为准。

@@ -709,13 +709,13 @@ nVIHE7 Échange de 10 minutes
 3_ulvl Par Google Meet, quand il faut voir l'écran, ajuster et présenter plus calmement, ou par WhatsApp pour une question rapide. Vous me montrez le tableur ou vous racontez ce dont vous avez besoin, et je vous dis ce que je dois recevoir de vous.
 ZU4ela Proposition
 tgvbBf J'envoie par écrit ce qui est inclus, le prix et la date de livraison.
-7KXM9i Acompte de 50 % par Pix
+7KXM9i Acompte de 50 % par PayPal ou Stripe
 lXsR5p Je commence après l'acompte.
 YEMNzC Livraison par étapes
 fF1JyA Vous voyez l'avancement avant la fin et pouvez corriger le cap.
 3UEMMt Solde avant la livraison finale
 tALlyH Les 50 % restants avant que je remette les fichiers finaux ou les publie à votre adresse. Un tour de révision est déjà inclus.
-KWS38K Paiement par Pix. J'émets un reçu.
+KWS38K Paiement par PayPal ou Stripe, comme convenu dans la proposition. J'émets un reçu.
 bSLUAP Les règles complètes figurent dans les
 D7bzal Conditions de contrat
 pULu01 et les questions les plus courantes dans les
@@ -896,7 +896,7 @@ ulnPro Envoyer par le site
 qL5RH7 Un instant…
 BwKJl2 Je n'ai pas pu envoyer maintenant. Écrivez-moi sur WhatsApp ou envoyez un e-mail avec la même commande.
 tELdhX Envoyer par e-mail
-yJ3LDd J'envoie votre nom, votre WhatsApp, les réponses du devis et les remarques, uniquement pour répondre à cette commande. Ils passent par EmailJS (envoi par le site) et par WhatsApp. Je confirme par WhatsApp et nous convenons du Pix.
+yJ3LDd J'envoie votre nom, votre WhatsApp, les réponses du devis et les remarques, uniquement pour répondre à cette commande. Ils passent par EmailJS (envoi par le site) et par WhatsApp. Je confirme par WhatsApp et nous convenons du paiement par PayPal ou Stripe.
 zBKSqP En envoyant, vous acceptez les
 x68CHY et la
 6hAmqm La commande n'est pas encore un contrat : le prix final figure dans la proposition écrite.

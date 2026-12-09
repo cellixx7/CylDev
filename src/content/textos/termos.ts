@@ -84,6 +84,7 @@ export const termos: PaginaDeTexto = {
       titulo: "Pagamento",
       itens: [
         "O pagamento é por Pix, em duas partes: 50% de entrada, e eu começo o trabalho depois dela; e 50% antes de eu liberar os arquivos finais ou publicar no seu endereço.",
+        "Se você contrata de fora do Brasil, o pagamento é por PayPal ou Stripe, nas mesmas duas partes: o meio fica combinado na proposta, e eu envio o link de pagamento depois. Nesse caso, onde estes Termos falam em Pix, inclusive nas devoluções, vale o meio combinado na proposta.",
         comprovanteTexto,
         `Trabalho fora do que está na proposta custa ${hora} por hora. Eu só faço esse trabalho extra depois de avisar o valor e de você concordar por escrito.`,
         "Hospedagem, licenças de programas e uso de inteligência artificial, quando o serviço precisar, são contratados na sua conta e pagos por você direto ao fornecedor. A proposta diz quando isso se aplica.",
