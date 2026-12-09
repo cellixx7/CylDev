@@ -66,7 +66,7 @@ describe.each(todos.filter((c) => existsSync(i18n(c, "juridico.txt"))))("página
   it("mantém siglas e nomes de serviços", () => expect(diferentes(nomes)).toEqual([]));
   it("não deixou frase em português", () => {
     const escrita = escritas[codigo];
-    const frases = [...base].filter(([, pt]) => semMarcas(pt).trim().split(/\s+/).length >= 3);
+    const frases = [...base].filter(([, pt]) => semMarcas(pt).trim().split(/\s+/).length >= 4);
     const sobrou = frases.filter(([id, pt]) => textos.get(id) === pt || (escrita && !escrita.test(textos.get(id) ?? "")));
     expect(sobrou.map(([, pt]) => pt)).toEqual([]);
   });

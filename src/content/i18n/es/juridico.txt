@@ -1,0 +1,218 @@
+MV-AB6 Versión del {1}.
+zn7y2M Quiero que cualquier persona pueda leer este sitio y pedir un presupuesto, con ratón, teclado, pantalla táctil o lector de pantalla. Esta página dice qué hace ya el sitio, qué falta todavía y cómo avisar de un problema.
+6lSnPD Qué hace el sitio
+1AIKpy El sitio se hizo tomando como referencia las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1, nivel AA. En la práctica:
+nilWoO se puede usar todo con el teclado, con el foco siempre visible y un atajo para saltar directo al contenido;
+Zisv86 los botones y enlaces tienen al menos 44 px de alto, para tocarlos en el celular;
+P1mhm4 ningún texto es menor de 14 px, y el texto de lectura tiene 16 px;
+fnr48g hay tema claro y tema oscuro, con colores elegidos para mantener el contraste;
+JoXPgY las animaciones solo aparecen para quien no pidió al sistema que reduzca el movimiento;
+-MLftl los títulos siguen un orden, sin saltarse niveles, y las ventanas (presupuesto, carrito) retienen el foco y se cierran con Esc;
+aB3WhV no hay desplazamiento hacia los lados en el celular;
+vgUU6k los gráficos y esquemas tienen una descripción en texto.
+nC9ana Qué falta todavía
+Dsndjw El sitio no ha pasado por una auditoría externa de accesibilidad. Los puntos de arriba se comprueban con pruebas automáticas y con mi propia revisión.
+k80afv Todavía no he probado todas las páginas con un lector de pantalla en un celular real. Puede haber algún fragmento que no se lea bien.
+vPBj4Q Las demostraciones animadas de Cómo funciona dependen de JavaScript.
+FgNzdT Cómo avisar de un problema
+LiI_Z3 Si alguna parte del sitio te da problemas, escribe a {1} o háblame por el [WhatsApp de la página de contacto](/#contato), indicando la página y qué pasó. Respondo y lo corrijo.
+_bJ9Y2 Si lo prefieres, pide el presupuesto directamente por esos canales, sin usar el sitio.
+IMjHO4 R$ {1}
+jbu16j Sí. Después de cada pago emito la factura de servicio (nota fiscal).
+0Jv5mn Después de cada pago emito un recibo. Si necesitas factura (nota fiscal), avísame en la conversación, antes de la propuesta.
+cjGju0 Preguntas frecuentes
+0gSSoF Actualizado el {1}.
+4S_Hvx Las dudas más comunes antes de pedir un presupuesto. Si la tuya no está aquí, escribe a {1} o háblame por [WhatsApp](/#contato).
+uXL_ZA Antes de contratar
+67jPyX ¿El valor que muestra el sitio es el valor final?
+AiYjDB No. El sitio calcula una estimación a partir de tus respuestas. El valor final va en la propuesta por escrito, después de la conversación, y solo vale lo que esté en ella.
+XigWe2 ¿Enviar el pedido ya me compromete?
+qr56Jt No. El pedido solo abre la conversación. El contrato empieza cuando aceptas la propuesta por escrito y pagas la entrada. Está en los [Términos de contratación](/termos/#contratacao).
+p7NtEN ¿Cómo es el pago?
+Jqx973 Por Pix, en dos partes: 50 % de entrada, y empiezo después de ella; y 50 % antes de que libere los archivos finales o publique en tu dirección. Desde fuera de Brasil, el pago es por PayPal o Stripe, en las mismas dos partes: lo acordamos en la propuesta y envío el enlace después. Los detalles están en [Pago](/termos/#pagamento).
+T1BNTW ¿Emites factura (nota fiscal)?
+sgPi5_ ¿Cuánto tiempo lleva?
+LXsd1k El presupuesto del sitio ya muestra una estimación de plazo para la mayoría de los servicios. La fecha de entrega va en la propuesta y cuenta a partir de la entrada y de la recepción de tu material.
+a41uGr ¿Y si no me gusta o cambio de idea?
+9F0MEY La entrega es por etapas, así que ves el avance antes del final y puedes corregir el rumbo. Una ronda de revisión ya está incluida en el precio.
+sJnR-N Quien contrata como consumidor puede desistir en un plazo de hasta 7 días, contados desde la aceptación de la propuesta o desde la recepción del servicio, con devolución inmediata de todo lo que pagó, con corrección monetaria. Después de eso, se puede cancelar pagando solo lo que ya se hizo. Consulta [Desistimiento](/termos/#arrependimento) y [Cancelación](/termos/#cancelamento).
+DUGKqD Sobre el servicio
+OrpHTb ¿Necesito tener algún programa de pago?
+5od6DL Depende del servicio. El panel se entrega en Excel (lo habitual) o en Power BI Desktop. Compartir un panel de Power BI en línea con el equipo exige una licencia de pago de Power BI de tu lado; en Excel eso no hace falta.
+0aTZpl Dime en la conversación qué programa usas hoy, y te explico las opciones antes de la propuesta.
+RBFr3T ¿Necesitas acceder a mi computadora?
+ouWbqR No. Trabajo con los archivos que me envías. En la conversación por Google Meet puedes compartir la pantalla para mostrarme la hoja de cálculo, y quien controla tu computadora eres siempre tú.
+8LiaNm No sé qué servicio elegir. ¿Y ahora?
+4OSgEF En la parte de [presupuesto](/#orcamento) hay una guía con pocas preguntas que indica el servicio. Si lo prefieres, cuéntame el problema por WhatsApp y te digo qué te sirve.
+q71I13 Tus archivos y datos
+FdODaS ¿Cómo envío mi hoja de cálculo con seguridad?
+mlFv_X Envía solo lo que el servicio necesita. Si la hoja de cálculo tiene nombres, CPF (número de identificación fiscal brasileño) o teléfonos de clientes y empleados y eso no es necesario para el trabajo, cámbialos por códigos o borra esas columnas antes de enviarla. Una muestra con pocas filas suele bastar para que yo arme la estructura.
+23frZo Es mejor un enlace de Google Drive o de OneDrive compartido solo con mi correo, y no un enlace abierto a cualquier persona. Después de la entrega, quítame el acceso.
+lZr3tO No envíes contraseñas del banco ni de sistemas por mensaje.
+sg1zDG ¿Qué haces con los datos de mis clientes?
+dUYlrn Los uso solo para hacer el servicio, los mantengo en confidencialidad y borro las copias después de la entrega. Si el servicio necesita una herramienta de terceros que reciba los datos, incluso de inteligencia artificial, te aviso antes, te digo cuál es y solo la uso con tu visto bueno. Si ocurre algún incidente, te aviso. Está escrito en [Datos que me pasas](/termos/#dados).
+w7K26w ¿El sitio guarda mis datos o usa cookies?
+fXguMC El sitio no usa cookies de rastreo ni herramientas de análisis. Solo envía lo que completaste (nombre, contacto y las respuestas del presupuesto o el mensaje) cuando pulsas el botón de enviar. Todo está en la [Política de privacidad](/privacidade/).
+RaLpl4 Después de la entrega
+WqY5g- ¿Y si aparece un defecto?
+Jx-faw Tienes 90 días para señalar lo que no funciona como lo describió la propuesta: contados desde la entrega final o, si el defecto estaba oculto, desde el día en que aparezca. Lo corrijo sin costo, y el consumidor puede elegir, en lugar de la reparación, la devolución del valor o una rebaja en el precio. Consulta [Garantía](/termos/#garantia).
+sryCpv ¿Y si quiero un cambio o algo nuevo?
+bvveIa Un ajuste fuera de lo que estaba en la propuesta cuesta {1} por hora, siempre con el valor avisado antes de que yo empiece.
+Rc3uMc ¿El archivo es mío?
+HP5BR- Sí. Después del pago íntegro, la hoja de cálculo, el panel, el script o la página son tuyos, para usarlos y modificarlos como quieras. Consulta [De quién es lo que entrego](/termos/#propriedade).
+dWTR0O ¿Muestras mi trabajo a otros clientes?
+AlMbkc Solo con tu autorización por escrito, y nunca con datos reales.
+q_lamy Este texto explica, en lenguaje sencillo, qué pasa con tus datos cuando usas este sitio. Quien los cuida es {1}.
+2DIfuY Quién es el responsable
+Fiq9ii El responsable de los datos que dejas en este sitio (el controlador, en la Ley General de Protección de Datos de Brasil, la LGPD) es {1}.
+nyU-SM El canal para cualquier asunto de privacidad es {1}. Trabajo solo y no tengo un encargado de datos nombrado aparte: quien responde soy yo.
+HYC3Wl Qué recibo
+Ec7DXQ Si envías un pedido por el sitio (por el carrito o por el Asistente Cyl): tu nombre, tu WhatsApp, las respuestas del presupuesto y las observaciones que escribas.
+N8Nyyw Si usas el formulario de contacto: tu nombre, el WhatsApp o el correo que elijas para la respuesta, y el mensaje.
+KfLKsW Si me escribes por WhatsApp: lo que escribas en la conversación, junto con el número y el nombre de tu perfil.
+QbOWnn Los campos de mensaje y de observaciones son libres: no escribas en ellos contraseñas, datos de salud ni datos de otras personas. Si los escribes, solo los uso para responder al pedido.
+rYkuri En el pedido por el sitio, el correo lleva también la fecha de las versiones de los Términos y de esta política que estaban publicadas cuando lo enviaste (el registro del aviso de conformidad) y un código fijo de la página desde la que salió el pedido. El correo que me llega no lleva tu dirección IP ni datos de tu dispositivo.
+IFtp9L En el formulario de contacto y en los mensajes que el sitio ya deja escritos para WhatsApp y el correo va también ese código de la página. Si la página no está en portugués, va también su idioma, para que yo sepa en qué idioma responder.
+Xyd0dP El sitio no pide nada más que esto, y no se envía nada hasta que pulsas el botón.
+SmBS8j Para qué los uso y con qué base legal
+-Sub8- La LGPD pide que cada uso de datos tenga una base legal (art. 7). Aquí son estas:
+ORupqs Responder a tu pedido y conversar sobre el presupuesto: procedimientos preliminares a un contrato, hechos a petición tuya (art. 7, V).
+QejijP Hacer y entregar el servicio, si cerramos el acuerdo: ejecución del contrato (art. 7, V).
+WTuuSD Guardar la propuesta, la aceptación y los comprobantes de pago: cumplimiento de una obligación legal y ejercicio regular de derechos (art. 7, II y VI).
+L5juy2 Datos técnicos de acceso registrados por el alojamiento, como la dirección IP: interés legítimo en mantener el sitio seguro y en línea (art. 7, IX).
+q9eHRl No uso tus datos para publicidad, no elaboro perfiles y no los vendo ni los paso a nadie para eso.
+QUzBG_ Por dónde pasan los datos
+PcDhDZ EmailJS: servicio que entrega el formulario del sitio en mi correo. Sus servidores están en Estados Unidos y, según su política, los datos del envío pueden quedar guardados allí durante 30 días. Al recibir el envío, también recibe tu dirección IP, que puede guardar por un tiempo para evitar abusos y fraudes.
+n74N8O WhatsApp: si usas el botón de WhatsApp, el mensaje sale de tu dispositivo por el propio WhatsApp, que tiene su política.
+heK41W Netlify: aloja el sitio y puede registrar datos técnicos de acceso, como la dirección IP, según su política.
+9cgDRy Gmail: es donde llegan y quedan guardados los pedidos.
+oyeBVE PayPal o Stripe: solo si contratas desde fuera de Brasil y pagas por uno de ellos. Les das los datos del pago directamente a ellos, por el enlace que envío, y vale la política de cada uno. El sitio no pide ni recibe datos de tarjeta.
+lNUf_5 Las fuentes del sitio están en el propio sitio: no se carga ninguna fuente, estadística ni rastreador de terceros.
+TOyWkl Los enlaces a otros sitios (WhatsApp, el repositorio de CylBot en GitHub y la ANPD en gov.br) se abren fuera de este sitio; a partir de ahí valen las reglas de cada uno.
+0AcQLL Datos fuera de Brasil
+wCJEjf EmailJS, Netlify, WhatsApp y Gmail (y PayPal o Stripe, si pagas por uno de ellos) guardan o procesan datos en servidores fuera de Brasil. Esto es una transferencia internacional de datos, que la LGPD permite en los casos del art. 33. Aquí ocurre porque es necesaria para responder a tu pedido, ejecutar el contrato y cumplir obligaciones legales (art. 33, IX). Cada empresa recibe los datos para la función descrita en [Por dónde pasan los datos](#terceiros), por el tiempo que está en [Por cuánto tiempo los guardo](#guarda) y en su política.
+yq4UOE Qué queda en tu navegador
+d-OFtA El carrito queda en sessionStorage, solo mientras la pestaña está abierta, para que no se pierda al cambiar de página. Guarda únicamente los servicios elegidos y las respuestas del presupuesto; nunca el nombre, el teléfono ni las observaciones. Se borra después de un envío con éxito.
+edqvza El tema claro u oscuro y el idioma que elijas quedan en localStorage, para que valgan en las próximas visitas.
+ehnzoY Si cierras la invitación del chat, eso queda anotado en sessionStorage, solo mientras la pestaña está abierta, para que no vuelva a aparecer.
+NK_D0N La conversación con el Asistente Cyl (un asistente automático, no una persona) queda guardada en localStorage, solo en este dispositivo, para que vuelva después de recargar la página y para que puedas revisar las conversaciones anteriores. Solo sale del dispositivo si confirmas el envío de un pedido: entonces tu nombre, WhatsApp, las respuestas y la descripción me llegan por EmailJS. Los botones de WhatsApp y de correo del chat abren un mensaje ya escrito, que revisas antes de enviar. La conversación desaparece cuando borras los datos del sitio en el navegador.
+6Qeg_b El sitio no usa cookies de rastreo ni herramientas de análisis. Por eso no hay aviso de cookies.
+5ZsQ00 Por cuánto tiempo los guardo
+-Qw4OI Los pedidos que llegan a mi correo y no se convierten en contrato quedan guardados hasta {1} meses; después los borro.
+QuHgG4 La conversación de WhatsApp queda en mi dispositivo y en mi cuenta mientras la necesite para la atención y la entrega.
+Nx7Qj8 Si cerramos un servicio, la propuesta, la aceptación y los comprobantes de pago quedan guardados durante el plazo en que la ley exige o permite comprobar el servicio (por regla general, 5 años).
+N8xRB5 Datos de tus clientes y empleados
+q1A2dX Si contratas un servicio y me envías hojas de cálculo con datos de otras personas, quien decide sobre esos datos eres tú, y yo solo los uso para hacer el servicio. Las reglas están en los [Términos de contratación](/termos/#dados): confidencialidad, uso solo para el servicio, eliminación al final y aviso en caso de incidente.
+9jNBSV Tus derechos
+8I2nay La LGPD (art. 18) garantiza que puedes, en cualquier momento y sin costo:
+k7LGX0 confirmar si tengo datos tuyos;
+76hHwZ acceder a los datos que tengo;
+8ozbIh corregir un dato incompleto, equivocado o desactualizado;
+20wP4k pedir la anonimización, el bloqueo o la eliminación de un dato innecesario, excesivo o tratado en contra de la ley;
+OZr8_e pedir la portabilidad de los datos;
+qgm-RZ pedir la eliminación de los datos tratados con tu consentimiento;
+Djtsuk saber con quién se compartieron los datos;
+Wu37L0 saber que puedes negar un consentimiento y qué pasa si lo niegas;
+k1Iomz revocar un consentimiento que hayas dado;
+5_uE0k oponerte a un uso de tus datos hecho sin consentimiento, cuando incumpla la ley.
+VqTRVm Cómo pedir que borre tus datos o saber cuáles tengo
+CmxrVz Escribe a {1} diciendo qué quieres: ver, corregir o borrar tus datos. Respondo en un plazo de hasta {2} días y borro lo que esté conmigo, incluido el registro del envío en el panel de EmailJS, si lo hay.
+qUe1Xk Solo queda guardado lo que la ley me obliga a mantener, como los comprobantes de un servicio ya prestado, y te aviso cuando sea el caso.
+d3iw3j Si crees que no lo resolví, puedes reclamar ante la Agencia Nacional de Protección de Datos de Brasil (ANPD), en [gov.br/anpd](https://www.gov.br/anpd), o ante los órganos de defensa del consumidor, como el Procon.
+CXo3wr Cambios en esta política
+UxHwCb Si cambio lo que hago con los datos (por ejemplo, si el sitio pasa a usar alguna herramienta de estadística), este texto cambia antes, y la fecha de la versión en la parte superior de la página cambia con él. La versión publicada aquí es la que vale.
+Bvga0w  (parcial, para proteger mis datos). El número completo va en la propuesta por escrito, antes de cualquier pago
+996aT6 CPF o CNPJ (identificación fiscal brasileña de persona o de empresa): informado en la propuesta por escrito, antes de cualquier pago.
+riZFMU Después de cada pago emito la factura de servicio (nota fiscal).
+xQ0B1p Después de cada pago emito un recibo.
+YE7DdG los tribunales de {1}
+S1qTdL los tribunales del domicilio del prestador
+sCheJ6 Estas son las reglas que valen cuando contratas un servicio mío: cómo el pedido se vuelve contrato, cómo es el pago, qué está incluido, qué pasa si alguien desiste y cómo cuido los datos que me pasas.
+nkRG9F El texto está en lenguaje sencillo, a propósito. Si alguna parte no queda clara, pregunta antes de contratar.
+J7bC9O Quién presta el servicio
+dNzeZP Nombre: {1}.
+YkXrg6 Lugar: {1}. La atención se hace por internet.
+waT0Yl La atención se hace por internet.
+q_5oV0 Correo: {1}.
+BYA7jK WhatsApp: [abrir la conversación](https://wa.me/{1}).
+R2LvGC Qué hace este sitio
+1j4oXr El sitio muestra los servicios y calcula una estimación de valor y de plazo a partir de tus respuestas. Esa estimación no es el precio final.
+YAc1p_ Enviar un pedido por el sitio o por WhatsApp todavía no es un contrato y no te obliga a nada. El valor final, lo que entra en el servicio y la fecha de entrega van en la propuesta por escrito.
+5umEM4 Cómo ocurre la contratación
+OftPlg Conversación: me cuentas lo que necesitas, por WhatsApp o por Google Meet.
+cNqESw Propuesta: te envío por escrito lo que entra en el servicio, lo que necesito recibir de ti, el valor y la fecha de entrega.
+CVCKoF Aceptación: el contrato empieza cuando respondes por escrito que aceptas la propuesta (por WhatsApp o correo) y pagas la entrada.
+VwmfmC Si la propuesta dice algo distinto de estos Términos, vale la propuesta, porque se acordó para tu caso. Nunca reduce un derecho que la ley te garantiza.
+ObAPw_ Cuando aceptas, confirmo de inmediato que recibí la aceptación y te envío una copia de la propuesta y de estos Términos para que la guardes.
+le8Cpg El pago es por Pix, en dos partes: 50 % de entrada, y empiezo el trabajo después de ella; y 50 % antes de que libere los archivos finales o publique en tu dirección.
+Mnx2ve Si contratas desde fuera de Brasil, el pago es por PayPal o Stripe, en las mismas dos partes: el medio queda acordado en la propuesta, y envío el enlace de pago después. En ese caso, donde estos Términos hablan de Pix, incluso en las devoluciones, vale el medio acordado en la propuesta.
+FGKLjO El trabajo fuera de lo que está en la propuesta cuesta {1} por hora. Solo hago ese trabajo adicional después de avisarte el valor y de que aceptes por escrito.
+0kfxpL El alojamiento, las licencias de programas y el uso de inteligencia artificial, cuando el servicio los necesite, se contratan en tu cuenta y los pagas tú directamente al proveedor. La propuesta dice cuándo se aplica esto.
+4_vte_ Plazos
+WkXw2t La fecha de entrega va en la propuesta. El plazo empieza a contar cuando se paga la entrada y recibo el material acordado (hojas de cálculo, textos, accesos).
+2nBwu1 Si el material se retrasa, o si me quedo esperando una respuesta tuya para continuar, el plazo queda suspendido y la fecha de entrega se corre el mismo número de días.
+PfgCLA Si el retraso es mío, te aviso antes de la fecha y propongo una nueva. Si contratas como consumidor, no estás obligado a aceptarla: puedes exigir la entrega, aceptar un servicio equivalente o terminar el contrato y recibir de vuelta lo que pagaste, con corrección monetaria, además de una indemnización si sufres un perjuicio (Código de Defensa del Consumidor de Brasil, art. 35).
+ijhdMz Si paso {1} días sin respuesta tuya, puedo dar por terminado el servicio. En ese caso vale la regla de [cancelación](#cancelamento): pagas solo lo que ya se hizo.
+lAu2Ob Revisiones y ajustes
+fcl6Lv La entrega se hace por etapas: ves el avance antes del final y puedes corregir el rumbo.
+6SM2_L Una ronda de revisión está incluida en el precio. Sirve para ajustar lo que se entregó dentro de lo que estaba en la propuesta. Envía los ajustes de una sola vez, en un plazo de hasta {1} días después de la entrega.
+FmNrKq No entra en la revisión: pedir algo que no estaba en la propuesta, cambiar de idea sobre lo acordado o pedir nuevas rondas. Eso es trabajo adicional, a {1} por hora, siempre con el valor avisado antes.
+x_Yw1D Corregir un defecto no es una revisión y no tiene costo: consulta la [garantía](#garantia).
+B_IPne Desistimiento en 7 días
+HZ8l1I Si contratas como consumidor (persona física o negocio que usa el servicio para sí), puedes desistir en un plazo de hasta 7 días corridos, contados desde la firma del contrato (aquí, la aceptación de la propuesta) o desde la recepción del servicio, sin tener que explicar el motivo. Es el derecho de arrepentimiento del Código de Defensa del Consumidor de Brasil (art. 49), que vale para la contratación hecha por internet o por WhatsApp.
+5VUKzV Para desistir, basta con avisar por escrito, por WhatsApp o a {1}.
+9PJw9G Confirmo de inmediato, por el mismo canal, que recibí tu aviso y devuelvo de inmediato todo lo que pagaste, con corrección monetaria y sin costo para ti. La devolución es por el mismo medio del pago. Si fue por PayPal o Stripe, pido el reembolso en cuanto reciba el aviso; el tiempo hasta que el valor te aparezca depende de ellos.
+4QG9CA Empiezo el trabajo justo después de la entrada. Si, dentro de los 7 días, ya entregué alguna etapa a petición tuya y quieres quedarte con ella, acordamos por escrito el valor de esa parte. Si no la quieres, la devolución es íntegra y la etapa entregada deja de poder usarse.
+Ah47hi Cancelación después de los 7 días
+8glM7J Puedes cancelar en cualquier momento, avisando por escrito.
+V3HPfK En la cancelación, pagas solo lo que ya se hizo hasta el aviso, en proporción al servicio contratado. Te muestro lo que se hizo y te entrego esa parte.
+adf2Wa Si la entrada es mayor que el trabajo ya hecho, devuelvo la diferencia por Pix en un plazo de hasta {1} días. Si es menor, la diferencia se paga antes de que entregue la parte lista.
+qpTYnP Puedo cancelar si el material o el pago acordado no llega, o si el pedido implica algo ilegal. En esos casos vale la misma cuenta: queda pagado solo lo que se hizo.
+mQOhKZ Si no entrego por un motivo mío, el consumidor tiene las mismas opciones que en el [retraso](#prazos). Si el contrato termina por eso, devuelvo lo que pagaste, con corrección monetaria; solo queda fuera la parte ya entregada que quieras conservar.
+JQJy-E Garantía
+G5Mak2 Tienes 90 días para señalar defectos: algo que no funciona como lo describió la propuesta. Para un defecto fácil de notar, el plazo cuenta desde la entrega final. Para un defecto oculto, cuenta desde el día en que aparezca. Es la garantía legal del Código de Defensa del Consumidor de Brasil (art. 26).
+IVh-Ak Si hay un defecto, lo corrijo sin costo. El consumidor puede elegir, en lugar de la reparación, la devolución del valor pagado, con corrección monetaria, o una rebaja proporcional en el precio (art. 20). Ninguna de esas opciones quita el derecho a indemnización por perjuicios.
+O_fq4T La diferencia con la revisión: la revisión es un ajuste de preferencia (una ronda incluida); la garantía es el arreglo de lo que salió con defecto (sin límite de rondas dentro del plazo).
+bjVup6 La garantía cubre lo que entregué, tal como lo entregué. Si después tú u otra persona modifican el archivo o el código, evalúo el caso y te aviso si el arreglo entra en la garantía o si es trabajo adicional.
+KkNumw De quién es lo que entrego
+sv26Wr Después del pago íntegro, lo que se hizo para ti (hoja de cálculo, panel, script, página, código del sistema) es tuyo: puedes usarlo, modificarlo y copiarlo como quieras, sin pagar nada más por eso.
+rxhc5J Antes del pago íntegro, el material entregado por etapas sirve solo para que evalúes el avance.
+jpnIj1 Puedo seguir usando en otros trabajos el conocimiento, las técnicas y los fragmentos genéricos que no contienen datos ni información de tu negocio.
+JCvJot Los programas y bibliotecas de terceros usados en el servicio (Excel, Power BI, bibliotecas de código abierto) siguen con la licencia de quien los hizo.
+uw7Zp_ Uso en el portafolio
+VJWLdQ Solo muestro tu trabajo o menciono tu nombre como cliente con tu autorización por escrito.
+CfU-WI Incluso con autorización, nunca muestro datos reales tuyos, de tus clientes o de tus empleados: los ejemplos usan datos ficticios.
+PQTu98 Datos que me pasas
+0Pk2BI Para arreglar una hoja de cálculo o armar un panel, puedo recibir datos personales de tus clientes y empleados. Según la Ley General de Protección de Datos de Brasil (LGPD), en esos datos tú eres el controlador y yo soy el operador (art. 39): trato los datos en tu nombre, siguiendo lo que acordamos.
+iwCMU3 Finalidad: uso los datos solo para hacer el servicio contratado. No los uso para nada más.
+JsDQgP Solo lo necesario: envía únicamente lo que el servicio necesita. Cuando se pueda, cambia nombres, CPF (número de identificación fiscal brasileño) y teléfonos por códigos, o envía una muestra. Consulta [cómo enviar los archivos con seguridad](/perguntas/#arquivos).
+sDfVza Confidencialidad: no muestro ni vendo los datos, y no los paso a otras personas. Si el servicio necesita una herramienta de terceros que reciba los datos, incluso de inteligencia artificial, te aviso antes, te digo cuál es y para qué sirve, y solo la uso con tu visto bueno.
+Kt04zQ Seguridad: guardo los archivos en equipos y cuentas a los que solo yo tengo acceso, protegidos con contraseña.
+nb51kS Eliminación: en un plazo de hasta {1} días después de la entrega final borro las copias de tus archivos de datos, a no ser que pidas por escrito que los guarde durante la garantía o para un servicio siguiente. Lo que se te entregó sigue contigo.
+oYXqMl Incidente: si me entero de una pérdida, filtración o acceso indebido a los datos que me pasaste, te aviso cuanto antes, en un plazo de hasta {1} días hábiles, con lo que pasó y lo que se hizo.
+yEqP3u Solicitudes de titulares: si un cliente o empleado tuyo me contacta sobre sus datos, te remito la solicitud.
+fBSUPm Tu parte: al enviarme los datos, confirmas que tienes el derecho de compartirlos conmigo para este servicio.
+q6oo4t Los datos que tú mismo dejas en el sitio (nombre, WhatsApp, respuestas del presupuesto) siguen la [Política de privacidad](/privacidade/).
+hU3l6d Confidencialidad
+b1GvDx Todo lo que llegue a saber sobre tu negocio durante el servicio (números, precios, clientes, proveedores, forma de trabajar) queda en confidencialidad, durante y después del servicio. La excepción es lo que ya sea público o lo que la ley o una orden judicial me obligue a informar.
+mZ8md0 Bots de Discord y mensualidad
+ggMEt2 Los bots tienen, además del precio de creación, una mensualidad del {1} % del precio de creación por mes. Cubre el monitoreo y la corrección de errores.
+YroBc1 El alojamiento, donde el bot queda encendido, es un costo aparte. El uso de inteligencia artificial, cuando lo haya, lo cobra el proveedor en tu cuenta.
+S_cBiX Una funcionalidad nueva después de la entrega cuesta {1} por hora.
+rkwE-B Puedes cancelar la mensualidad en cualquier momento, avisando por escrito, sin penalización. La cancelación vale a partir del final del mes ya pagado. Después de eso dejo de monitorear y de corregir el bot.
+rEYuzm Límites de responsabilidad
+Bhy2a5 Respondo por lo que hago. No respondo por un problema causado solo por ti o por terceros, sin falla mía, como:
+jPslJq un dato equivocado, incompleto o desactualizado que me enviaste: el panel y la hoja de cálculo muestran lo que está en tus datos;
+CZrOY4 decisiones de negocio tomadas a partir de los números: compruébalos antes de decidir algo importante;
+uZlXBF servicios de terceros que dejen de funcionar o cambien las reglas (alojamiento, Discord, Microsoft, proveedores de IA);
+O1rhHU uso de lo entregado de una forma distinta de la acordada, o modificaciones hechas por otra persona.
+acl-la Solo cuando quien contrata no es consumidor (por ejemplo, una empresa que va a revender lo que yo haga), mi responsabilidad queda limitada al valor pagado por el servicio. Ese límite no vale para un daño causado a propósito o por culpa grave, ni donde la ley prohíbe limitarla.
+pgGXAU Nada en estos Términos ni en la propuesta quita o reduce un derecho que el Código de Defensa del Consumidor de Brasil te garantiza.
+16hFHS Cambios en estos Términos
+xrGdDS Puedo actualizar estos Términos. La fecha de la versión está en la parte superior de la página. Para cada servicio vale la versión que estaba publicada el día en que aceptaste la propuesta; un cambio posterior no altera lo que ya se acordó.
+9jb7OP Ley y tribunales
+tNUUFT Estos Términos siguen la ley brasileña.
+VR0Trs Antes que nada, habla conmigo: la mayoría de los problemas se resuelve conversando.
+CZ9TZY Si hace falta ir a la Justicia, el consumidor puede acudir a los tribunales de la ciudad donde vive. En los demás casos, quedan elegidos {1}.
+aVg_TE Dudas sobre estos Términos: {1} o el [WhatsApp de la página de contacto](/#contato). Consulta también las [preguntas frecuentes](/perguntas/).
+5gw4DY Para una duda, reclamación, suspensión o cancelación de un servicio, escribe por correo o por WhatsApp. Confirmo de inmediato la recepción, por el mismo canal, y respondo en un plazo de hasta 5 días.
