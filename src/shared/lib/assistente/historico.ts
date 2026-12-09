@@ -1,4 +1,4 @@
-import { conversaNova, textoPlano, type Conversa, type Resposta } from "./motor";
+import { conversaNova, type Conversa, type Resposta } from "./motor";
 
 // Memória do chat no navegador (localStorage, só neste aparelho; nada vai para a rede). Guarda a conversa em andamento
 // (volta igual depois de recarregar ou de fechar só o painel) e as conversas anteriores, que só somem quando a pessoa
@@ -86,13 +86,6 @@ export function arquivarAtual(h: Historico): Historico {
 export function registrarAtual(h: Historico, sessao: Sessao): Historico {
   if (!temMensagemDaPessoa(sessao.mensagens)) return { ...h, atual: null };
   return { ...h, atual: semDadosPessoais({ ...sessao, mensagens: sessao.mensagens.slice(-MAX_MENSAGENS) }) };
-}
-
-/** Texto corrido da conversa, para copiar e colar. */
-export function transcricao(mensagens: Mensagem[], nomeBot: string, nomePessoa: string): string {
-  return mensagens
-    .map((m) => `[${m.hora}] ${m.autor === "eu" ? nomePessoa : nomeBot}: ${m.texto ?? (m.resposta ? textoPlano(m.resposta) : "")}`)
-    .join("\n\n");
 }
 
 export function lerHistorico(): Historico {

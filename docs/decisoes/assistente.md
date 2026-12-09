@@ -97,10 +97,6 @@ Dois pontos em que o pedido e o site diferem, e o chat segue o site: (1) o proce
 - **Textos e jurídico:** mudaram o aviso do chat, a resposta "você é uma IA?" (`assistenteSaber.ts`) e a seção "O que fica no seu navegador" da privacidade; ver `juridico.md`.
 - **Fora do escopo:** não sincroniza entre abas abertas ao mesmo tempo (vale a última que gravar) e não há exportação.
 
-### TEMPORÁRIO: botão "Copiar conversa (temporário)"
-
-Copia a conversa atual como texto (`[hora] Você: ...` / `[hora] Assistente Cyl: ...`) para a área de transferência, para análise das respostas. **Remover na entrega final.** Para remover: apagar `copiarConversa`, `copiarTexto` e o estado `copia` em `PainelAssistente.tsx` e o botão marcado "TEMPORÁRIO"; apagar o bloco `copiarTemp` de `textos/assistente.ts`; apagar a função `transcricao` (e seu teste) em `historico.ts` e o teste e2e `(v)`. Procure por "TEMPORÁRIO" para achar tudo. Item acompanhado em `PENDENCIAS.md`.
-
 ## Rodada 5: conversa que lembra, vários serviços e pedido enviado pelo chat
 
 - Causa dos erros vistos em teste do Marcelo: o chat esquecia o serviço dito (a pergunta "qual serviço?" não guardava que a próxima mensagem era a resposta), não entendia "site grande" nem "site com curso" (a palavra "site" sozinha não era serviço) e só orçava um serviço por vez. Agora a conversa guarda os serviços citados (`falados`), lembra que perguntou o serviço (`aguarda`) e entende "a gente acabou de falar".
