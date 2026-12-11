@@ -91,6 +91,8 @@ Abertas na Etapa 5 da auditoria (16/11/2026). Os textos não são parecer juríd
 
 Detalhes e prioridades no relatório da auditoria (fora do repositório). Resumo do que segue aberto:
 
+- [ ] **Configurar o envio pelo servidor** antes de publicar: 5 variáveis na Netlify e 2 opções no EmailJS (passo a passo em `emailjs-template.md`). Sem isso o "Enviar pelo site" falha. Dono: Marcelo (11/12/2026).
+- [ ] **Privacidade:** o texto diz que o pedido passa pelo EmailJS; agora passa antes por uma função da Netlify. Conferir se `privacidade.ts` precisa citar (11/12/2026).
 - [ ] **Etapa 1, segurança.** Feito: `X-Frame-Options`, `frame-ancestors` e CSP bloqueando (11/12/2026). Falta: no painel do EmailJS, restringir ao domínio do site (se o plano permitir) e limitar envios (**não ligar o reCAPTCHA no template sem antes mudar o código**, senão todo envio falha); decidir repositório privado; tirar `'unsafe-inline'`; HSTS e e-mail do domínio quando houver domínio próprio. Dono: Marcelo (painéis) e dev (código).
 - [x] **Etapa 2, pastas e documentação** (16/11/2026): ver `CHANGELOG.md`. Fica para a Etapa 4: completar `docs/DESIGN.md` com a escala de tipografia e o `<Secao>`.
 - [x] **Etapa 3, FrontEnd e BackEnd qualitativo** (16/11/2026): CI no GitHub, `<noscript>`, JSON-LD, `lastmod` no sitemap, seções vazias removidas e aviso de valor estimado no e-mail; ver `CHANGELOG.md`. Ficaram com o Marcelo as quatro linhas de 16/11 em "Configuração e publicação".

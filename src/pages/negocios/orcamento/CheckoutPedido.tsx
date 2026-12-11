@@ -3,7 +3,7 @@ import { site } from "../../../content/site";
 import { formulario as tf, orcamento } from "../../../content/textos";
 import { botao, botaoCheio } from "../../../shared/estilos";
 import { limparCarrinho } from "../../../shared/lib/carrinho-persistencia";
-import { emailjsConfigurado, enviarContato, pareceSpam, TEMPO_MINIMO_MS } from "../../../shared/lib/emailjs";
+import { CaptchaRecusado, emailjsConfigurado, enviarContato, pareceSpam, TEMPO_MINIMO_MS } from "../../../shared/lib/emailjs";
 import { validarTelefone } from "../../../shared/lib/telefone";
 import { dadosEmailPedido, linkEmailPedido, linkWhatsappPedido, type Pedido } from "../../../shared/lib/pedido";
 import { AvisoNovaAba } from "../../../shared/components/AvisoNovaAba";
@@ -68,15 +68,22 @@ export function useEnvioPedido(pedido: Pedido) {
     }
     setErroTelefone("");
 
-    if (!captcha.conferir(ev.currentTarget)) return;
+    const prova = captcha.prova();
+    if (!prova) return;
 
     setEstado("enviando");
     try {
-      await enviarContato(dadosEmailPedido(pedido, { nome: valor("nome"), whatsapp: tel.digitos }, origem));
+      await enviarContato(dadosEmailPedido(pedido, { nome: valor("nome"), whatsapp: tel.digitos }, origem), prova);
       // Envio confirmado: o pedido guardado sai, para a próxima visita começar vazia.
       limparCarrinho();
       window.location.assign(rota("/obrigado/"));
-    } catch {
+    } catch (erro) {
+      if (erro instanceof CaptchaRecusado) {
+        captcha.recusar();
+        setEstado("pronto");
+        return;
+      }
+      captcha.renovar();
       setEstado("falhou");
     }
   }
@@ -139,7 +146,7 @@ export function DadosDoPedido({ pedido, estado, aoEnviar, envioAtivo = emailjsCo
             </span>
           )}
         </label>
-        {captcha && <CampoCaptcha captcha={captcha} classeRotulo={campo} classeCampo={entrada} idErro="erro-captcha-pedido" />}
+        {captcha && <CampoCaptcha captcha={captcha} />}
         {!liberado && (
           <p className="m-0 text-base text-texto-suave" role="status">
             {t.aguarde}

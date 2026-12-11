@@ -8,7 +8,6 @@ import {
   barraCarrinho,
   card,
   carrinhoSalvo,
-  emailjsEfetivo,
   emailjsRealConfigurado,
   expect,
   iconeCarrinho,
@@ -74,7 +73,6 @@ test.describe("5. envio pelo site: antes e depois dos 3 s", () => {
     await page.clock.install({ time: INICIO });
     await page.clock.pauseAt(new Date(INICIO.getTime() + 60_000));
     await page.goto("/");
-    emailjs.conferir();
 
     await abrirCarrinhoComPedido(page);
     await expect(enviar(page)).toBeDisabled();
@@ -111,7 +109,6 @@ test.describe("5. envio pelo site: corpo enviado, isca e falha", () => {
     await emailjs.ligar();
     await page.clock.install({ time: INICIO });
     await page.goto("/");
-    emailjs.conferir();
   });
 
   test("depois dos 3 s envia o pedido por serviço, vai para /obrigado/ e limpa o carrinho", async ({ page, emailjs }) => {
@@ -131,9 +128,7 @@ test.describe("5. envio pelo site: corpo enviado, isca e falha", () => {
     expect(emailjs.enviados).toHaveLength(1);
     const corpo = emailjs.enviados[0];
     // Comparações em booleano: com ids reais, eles não vão para o log.
-    expect(corpo.service_id === emailjsEfetivo.serviceId, "service_id").toBe(true);
-    expect(corpo.template_id === emailjsEfetivo.templateId, "template_id").toBe(true);
-    expect(corpo.user_id === emailjsEfetivo.publicKey, "user_id").toBe(true);
+    expect(corpo.prova).toEqual({ token: "teste", resposta: 0 });
 
     const p = corpo.template_params;
     expect(p.nome).toBe(NOME_FICTICIO);
@@ -174,18 +169,21 @@ test.describe("5. envio pelo site: corpo enviado, isca e falha", () => {
     await expect(barraCarrinho(page)).toHaveCount(0);
   });
 
-  test("conta errada: não envia, avisa e troca a conta; com a certa, envia", async ({ page, emailjs }) => {
+  test("captcha: sem marcar não envia; recusado pelo servidor, avisa e pede outro; depois envia", async ({ page, emailjs }) => {
     await abrirCarrinhoComPedido(page);
     await page.clock.fastForward(TEMPO_MINIMO_MS + 1000);
     await campoNome(page).fill(NOME_FICTICIO);
     await campoWhatsapp(page).fill(TELEFONE_FICTICIO);
-    const conta = painelCarrinho(page).locator('input[name="captcha"]');
-    await conta.fill("99");
+    const alerta = (texto: string) => painelCarrinho(page).getByRole("alert").filter({ hasText: texto });
     await enviar(page).click();
-    await expect(painelCarrinho(page).getByRole("alert").filter({ hasText: formulario.captchaErrado })).toBeVisible();
-    await expect(conta).toBeFocused();
-    await expect(conta).toHaveValue("");
+    await expect(alerta(formulario.captchaMarque)).toBeVisible();
     expect(emailjs.enviados).toHaveLength(0);
+
+    await page.route("**/api/enviar", (rota) => rota.fulfill({ status: 403 }), { times: 1 });
+    await resolverCaptcha(painelCarrinho(page));
+    await enviar(page).click();
+    await expect(alerta(formulario.captchaVenceu)).toBeVisible();
+    await expect(page).not.toHaveURL(/obrigado/);
 
     await resolverCaptcha(painelCarrinho(page));
     await enviar(page).click();
@@ -220,7 +218,7 @@ test.describe("5. envio pelo site: corpo enviado, isca e falha", () => {
   });
 
   test("falha da API: mostra o aviso com WhatsApp e e-mail e mantém o carrinho", async ({ page }) => {
-    await page.route("https://api.emailjs.com/**", (rota) => rota.fulfill({ status: 500, body: "erro" }));
+    await page.route("**/api/enviar", (rota) => rota.fulfill({ status: 500, body: "erro" }));
     await abrirCarrinhoComPedido(page);
     await page.clock.fastForward(TEMPO_MINIMO_MS + 1000);
     await campoNome(page).fill(NOME_FICTICIO);
@@ -240,7 +238,6 @@ test.describe("6. telefone do pedido", () => {
     await emailjs.ligar();
     await page.clock.install({ time: INICIO });
     await page.goto("/");
-    emailjs.conferir();
     await abrirCarrinhoComPedido(page);
     await page.clock.fastForward(TEMPO_MINIMO_MS + 1000);
     await expect(enviar(page)).toBeEnabled();

@@ -100,6 +100,8 @@ export function PainelCarrinho({ aberto, pedido, respostas, aviso, observacoes, 
   const aoFocar = (e: FocusEvent<HTMLElement>) => {
     const alvo = e.target;
     if (!(alvo instanceof HTMLInputElement || alvo instanceof HTMLTextAreaElement)) return;
+    // Marcar uma opção (o captcha) não abre o teclado do celular.
+    if (alvo.type === "checkbox" || alvo.type === "radio") return;
     setEditando(true);
     const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.setTimeout(() => alvo.scrollIntoView({ block: "center", behavior: reduzido ? "auto" : "smooth" }), 300);

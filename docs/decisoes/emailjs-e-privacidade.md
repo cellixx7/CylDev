@@ -65,3 +65,13 @@ Auditoria do formulário de contato, do Assistente Cyl e da LGPD. `npm audit` se
 - **O que barra:** robô que preenche formulário no automático.
 - **O que não barra:** quem escreve um script para o site ou chama a API do EmailJS direto com os ids, que são públicos. Contra isso só o painel do EmailJS (limite, domínio permitido, reCAPTCHA conferido no servidor).
 - **Chat:** o envio pelo Assistente Cyl não pede a conta; ele já exige uma conversa em vários passos.
+
+## 11/12/2026: prova de trabalho e envio pelo servidor
+
+Substitui o captcha de conta de somar, que era conferido só no navegador.
+
+- **Captcha.** A pessoa marca "Não sou um robô"; o navegador procura um número que faça o SHA-256 de "token.número" começar com 16 zeros (cerca de 1 s, mais em celular fraco). O servidor assina o token (10 minutos, um envio) e confere. Sem pergunta, igual em todos os idiomas, sem serviço de fora.
+- **Envio.** `/api/enviar` confere a prova, repassa só os campos conhecidos e chama o EmailJS com a chave privada. Limite por IP: 5 envios e 20 desafios por minuto.
+- **O que barra e o que não barra.** Torna caro o spam em massa e fecha o atalho de chamar o EmailJS direto (com "Use Private Key" ligado). Não impede um robô de mandar um pedido de vez em quando.
+- **Campo isca e 3 s mínimos:** continuam como eram.
+- **Descartados:** pergunta por escrito no estilo do Cyl e grade de palavras (estranhas para um captcha); Cloudflare Turnstile (conta e script de fora).

@@ -1,6 +1,12 @@
 import { site } from "../../content/site";
 
-const ENDPOINT = "https://api.emailjs.com/api/v1.0/email/send";
+const ENDPOINT = "/api/enviar";
+
+/** Token do desafio e o número que o navegador achou. Quem confere é o servidor. */
+export type Prova = { token: string; resposta: number };
+
+/** O servidor recusou a prova (errada ou vencida): é preciso um desafio novo. */
+export class CaptchaRecusado extends Error {}
 
 /** Tempo mínimo entre abrir a página e enviar. Bots costumam enviar na hora. */
 export const TEMPO_MINIMO_MS = 3000;
@@ -42,8 +48,8 @@ export type DadosContato = {
 /** Valor enviado quando o pedido não vem da calculadora. */
 export const SEM_DADO = "—";
 
-export function emailjsConfigurado(cfg = site.emailjs): boolean {
-  return Boolean(cfg.serviceId && cfg.templateId && cfg.publicKey);
+export function emailjsConfigurado(): boolean {
+  return site.envioPeloSite;
 }
 
 /** Sinais de spam: isca preenchida ou envio rápido demais. */
@@ -64,19 +70,17 @@ export function resumoDoPedido(dados: DadosContato): string {
 }
 
 /**
- * Envia pela API REST do EmailJS, sem dependência extra.
+ * Envia pela função do site, que confere o captcha e chama o EmailJS.
  * Os parâmetros precisam ter os mesmos nomes no template do EmailJS.
  */
-export async function enviarContato(dados: DadosContato, cfg = site.emailjs): Promise<void> {
-  if (!emailjsConfigurado(cfg)) throw new Error("EmailJS sem configuração.");
+export async function enviarContato(dados: DadosContato, prova: Prova): Promise<void> {
+  if (!emailjsConfigurado()) throw new Error("Envio pelo site desligado.");
   const resposta = await fetch(ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      service_id: cfg.serviceId,
-      template_id: cfg.templateId,
-      user_id: cfg.publicKey,
-      template_params: {
+      prova,
+      params: {
         nome: dados.nome,
         preferencia: dados.preferencia === "whatsapp" ? "WhatsApp" : "E-mail",
         contato: dados.contato,
@@ -100,5 +104,6 @@ export async function enviarContato(dados: DadosContato, cfg = site.emailjs): Pr
       },
     }),
   });
-  if (!resposta.ok) throw new Error(`EmailJS respondeu ${resposta.status}.`);
+  if (resposta.status === 403) throw new CaptchaRecusado("Captcha recusado.");
+  if (!resposta.ok) throw new Error(`O envio respondeu ${resposta.status}.`);
 }
