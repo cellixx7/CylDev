@@ -60,3 +60,23 @@ Corpo (HTML):
 `{{aceite}}` (desde a Etapa 5 da auditoria, 16/11/2026) também precisa ser acrescentado à mão no template do painel. É o registro de que o cliente enviou o pedido vendo o aviso dos Termos e da privacidade; guarde o e-mail junto com a proposta.
 
 `white-space: pre-line` mantém as quebras de linha de `respostas`, `observacoes` e `mensagem`. Use chaves duplas (`{{ }}`), que escapam o que o cliente digitou; não use chaves triplas nesses campos.
+
+## Configuração do envio (Netlify e EmailJS)
+
+O site chama `/api/enviar` (função em `netlify/functions/`), que confere o captcha e só então chama o EmailJS. Nenhum id vai no JavaScript do site.
+
+**1. Na Netlify** (Site configuration > Environment variables), antes de publicar:
+
+| Variável | Onde pegar |
+| --- | --- |
+| `EMAILJS_SERVICE_ID` | EmailJS > Email Services |
+| `EMAILJS_TEMPLATE_ID` | EmailJS > Email Templates |
+| `EMAILJS_PUBLIC_KEY` | EmailJS > Account > API keys |
+| `EMAILJS_PRIVATE_KEY` | EmailJS > Account > API keys |
+| `CAPTCHA_SECRET` | invente: um texto aleatório longo (ex.: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`) |
+
+**2. No EmailJS** (Account > Security): ligar o uso da API por aplicações que não são navegador. Sem isso a função recebe 403.
+
+**3. Só depois que a versão nova estiver na `main`:** no mesmo lugar, exigir a chave privada ("Use Private Key"). Os ids antigos continuam no histórico do repositório, que é público, e é essa opção que os deixa inúteis. Ligada antes da hora, o site antigo para de enviar.
+
+No `npm run dev` e no `npm run preview` as funções não rodam (o formulário mostra WhatsApp e e-mail). Para testar o envio localmente: `npx netlify dev`, com as variáveis num `.env` que não é versionado.

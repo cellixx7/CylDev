@@ -53,11 +53,11 @@ export const site = {
   // EmailJS (envio do formulário). Esses três valores são públicos por natureza:
   // ficam no código do navegador. Nenhuma chave privada entra no repositório.
   // Enquanto algum estiver vazio, o formulário mostra WhatsApp e e-mail no lugar do envio.
-  emailjs: {
-    serviceId: "service_lwnft8l",
-    templateId: "template_5lbj1qa",
-    publicKey: "k7v0xn9QPlTQv7xnn",
-  },
+  /**
+   * Botão "Enviar pelo site". O envio passa pela função /api/enviar (netlify/functions/), que guarda os ids do EmailJS
+   * nas variáveis da Netlify (docs/emailjs-template.md). Com `false`, ficam só WhatsApp e e-mail.
+   */
+  envioPeloSite: true as boolean,
 };
 
 export type Area = "negocios" | "comunidade";

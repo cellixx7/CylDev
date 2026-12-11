@@ -240,6 +240,9 @@ export const assistente = {
   envioConfirma: (nome: string, whatsapp: string) => `Confere? Vou enviar o pedido em nome de ${nome}, com resposta pelo WhatsApp ${whatsapp}.`,
   envioPrivacidade: "Só uso o nome e o WhatsApp para responder ao seu pedido. Eles não ficam guardados neste aparelho junto com a conversa.",
   envioAceite: "Ao enviar, você concorda com os Termos de contratação e com a Política de privacidade. O pedido ainda não é contrato: o valor final vai na proposta por escrito.",
+  /** Botões do captcha que aparece antes de o pedido sair pelo chat. */
+  captchaEnviar: "Enviar pedido",
+  captchaCancelar: "Cancelar",
   envioEnviando: "Enviando o seu pedido...",
   envioJaEnviando: "O pedido já está sendo enviado, só um instante.",
   envioOk: "Pedido enviado! Nada foi cobrado e nada está fechado: o Marcelo costuma responder em até 2 horas, sem garantia, e confirma os detalhes por WhatsApp antes da proposta por escrito.",

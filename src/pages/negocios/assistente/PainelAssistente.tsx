@@ -28,7 +28,8 @@ import {
 } from "../../../shared/lib/assistente/historico";
 import { atrasoMs, horaCurta, passoDigitacao, recortarBlocos, tamanhoDosBlocos } from "../../../shared/lib/assistente/ritmo";
 import { dadosEmailPedido, montarPedido } from "../../../shared/lib/pedido";
-import { enviarContato, pareceSpam, TEMPO_MINIMO_MS } from "../../../shared/lib/emailjs";
+import { CaptchaRecusado, enviarContato, pareceSpam, TEMPO_MINIMO_MS, type Prova } from "../../../shared/lib/emailjs";
+import { CampoCaptcha, useCaptcha } from "../../../shared/components/Captcha";
 import { montarHash } from "../../../shared/lib/hashServico";
 import { IconeFechar } from "../icones";
 import { ConversasAnteriores } from "./ConversasAnteriores";
@@ -152,6 +153,8 @@ export function PainelAssistente({ aberto, aoFechar }: Props) {
   const [conversa, setConversa] = useState<Conversa>(() => inicial.atual?.conversa ?? conversaNova());
   // A última conversa, para o envio do pedido (que termina depois de uma espera) não partir de um estado antigo.
   const conversaRef = useRef<Conversa>(conversa);
+  const captcha = useCaptcha();
+  const [aguardandoCaptcha, setAguardandoCaptcha] = useState<DadosParaEnviar | null>(null);
   const abertoEm = useRef(Date.now());
   const [mensagens, setMensagens] = useState<Mensagem[]>(() => inicial.atual?.mensagens ?? [{ id: 0, autor: "bot", hora: agora(), resposta: boasVindas() }]);
   const [anteriores, setAnteriores] = useState<Sessao[]>(inicial.anteriores);
@@ -238,13 +241,17 @@ export function PainelAssistente({ aberto, aoFechar }: Props) {
     setFase({ id: idBot, etapa: "espera", estado, atraso: atrasoMs(estado, total, reduzido()), total, escritos: 0 });
     // O leitor de tela recebe a resposta inteira de uma vez; o efeito de digitação é só visual.
     setAviso(textoPlano(r.resposta));
-    if (r.resposta.paraEnviar) void disparar(r.resposta.paraEnviar);
+    if (r.resposta.paraEnviar) {
+      // O pedido só sai depois do captcha.
+      setAguardandoCaptcha(r.resposta.paraEnviar);
+    }
   };
 
   const enviar = (entrada: Entrada, rotuloDoUsuario: string) => registrar(processar(entrada, conversaRef.current), rotuloDoUsuario);
 
   /** Envia o pedido confirmado pelo mesmo caminho do carrinho (EmailJS) e conta o resultado ao motor. As regras de spam são as de emailjs.ts. */
-  const disparar = async (d: DadosParaEnviar) => {
+  const disparar = async (d: DadosParaEnviar, prova: Prova) => {
+    setAguardandoCaptcha(null);
     let ok = true;
     try {
       // Como no carrinho: o envio só sai depois dos 3 s mínimos de emailjs.ts (quem escreve nome e telefone passa disso de longe;
@@ -252,13 +259,32 @@ export function PainelAssistente({ aberto, aoFechar }: Props) {
       const falta = TEMPO_MINIMO_MS + 150 - (Date.now() - abertoEm.current);
       if (falta > 0) await new Promise((r) => window.setTimeout(r, falta));
       if (!pareceSpam("", abertoEm.current)) {
-        await enviarContato(dadosEmailPedido(montarPedido(d.ids, d.respostas, d.observacoes), { nome: d.nome, whatsapp: d.whatsapp }, t.origemWhatsapp));
+        await enviarContato(dadosEmailPedido(montarPedido(d.ids, d.respostas, d.observacoes), { nome: d.nome, whatsapp: d.whatsapp }, t.origemWhatsapp), prova);
+        captcha.renovar();
       }
-    } catch {
+    } catch (erro) {
+      if (erro instanceof CaptchaRecusado) {
+        captcha.recusar();
+        setAguardandoCaptcha(d);
+        return;
+      }
+      captcha.renovar();
       ok = false;
     }
     // A pessoa pode ter começado uma conversa nova enquanto o envio terminava: nesse caso não há o que contar.
     if (conversaRef.current.envio?.etapa === "enviando") registrar(processar({ cmd: { t: "envio", ok } }, conversaRef.current));
+  };
+
+  const confirmarCaptcha = (e: FormEvent) => {
+    e.preventDefault();
+    const prova = captcha.prova();
+    if (prova && aguardandoCaptcha) void disparar(aguardandoCaptcha, prova);
+  };
+
+  /** Desistiu da verificação: o motor mostra o WhatsApp e o e-mail com o mesmo pedido. */
+  const cancelarCaptcha = () => {
+    setAguardandoCaptcha(null);
+    if (conversaRef.current.envio?.etapa === "enviando") registrar(processar({ cmd: { t: "envio", ok: false } }, conversaRef.current));
   };
 
   const aoEnviar = (e: FormEvent) => {
@@ -277,6 +303,7 @@ export function PainelAssistente({ aberto, aoFechar }: Props) {
     iniciadaEm.current = Date.now();
     conversaRef.current = conversaNova();
     setConversa(conversaRef.current);
+    setAguardandoCaptcha(null);
     setFase(null);
     setMensagens([{ id: proximoId.current++, autor: "bot", hora: agora(), resposta: boasVindas() }]);
     setAviso("");
@@ -481,6 +508,20 @@ export function PainelAssistente({ aberto, aoFechar }: Props) {
                   })}
                 </ol>
               </div>
+
+              {aguardandoCaptcha && (
+                <form onSubmit={confirmarCaptcha} className="grid max-h-[55%] shrink-0 gap-2 overflow-y-auto border-t border-linha bg-superficie px-3 py-2 md:px-4" data-testid="captcha-chat">
+                  <CampoCaptcha captcha={captcha} />
+                  <div className="flex flex-wrap gap-2">
+                    <button type="submit" className={`${botaoCheio} cursor-pointer font-[inherit] text-base ${focoVisivel}`}>
+                      {t.captchaEnviar}
+                    </button>
+                    <button type="button" onClick={cancelarCaptcha} className={`${botao} cursor-pointer font-[inherit] text-base ${focoVisivel}`}>
+                      {t.captchaCancelar}
+                    </button>
+                  </div>
+                </form>
+              )}
 
               <form onSubmit={aoEnviar} className="flex shrink-0 gap-2 border-t border-linha bg-fundo px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:px-4 md:pt-3 md:pb-3">
                 <label htmlFor={idCampo} className="sr-only">

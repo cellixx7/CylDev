@@ -3,7 +3,7 @@ import { assistente as t } from "../src/content/textos/assistente";
 import { saber, topicoPorId } from "../src/content/textos/assistenteSaber";
 import { CHAVE_CONVITE_FECHADO } from "../src/shared/lib/assistente/eventos";
 import { catalogo } from "../src/shared/lib/assistente/conhecimento";
-import { expect, NOME_FICTICIO, TELEFONE_FICTICIO, TELEFONE_FICTICIO_DIGITOS, test } from "./apoio";
+import { expect, NOME_FICTICIO, resolverCaptcha, TELEFONE_FICTICIO, TELEFONE_FICTICIO_DIGITOS, test } from "./apoio";
 
 // Assistente Cyl: abre sob demanda, responde só com o conteúdo do site, recusa o que está fora, acolhe mensagem vaga, monta
 // orçamento na conversa e leva ao carrinho. Sem WebGPU (Chromium do teste): vale o motor de regras, que é o caminho de todo mundo.
@@ -34,6 +34,13 @@ async function perguntar(page: Page, texto: string) {
 async function perguntarEEsperar(page: Page, texto: string) {
   await perguntar(page, texto);
   await pronta(page);
+}
+
+/** Antes de o pedido sair pelo chat, resolve o captcha. */
+async function passarCaptcha(page: Page) {
+  const captcha = page.getByTestId("captcha-chat");
+  await resolverCaptcha(captcha);
+  await captcha.getByRole("button", { name: t.captchaEnviar }).click();
 }
 
 test.describe("assistente do chat (funções)", () => {
@@ -423,6 +430,7 @@ test.describe("assistente do chat (enviar o pedido)", () => {
     await expect(registro(page)).toContainText(t.envioAceite);
     expect(emailjs.enviados).toHaveLength(0);
     await registro(page).getByRole("group").last().getByRole("button", { name: t.envioChips.confirmar }).click();
+    await passarCaptcha(page);
     await expect(registro(page)).toContainText("Pedido enviado");
     expect(emailjs.enviados).toHaveLength(1);
     const corpo = emailjs.enviados[0].template_params;
@@ -444,6 +452,7 @@ test.describe("assistente do chat (enviar o pedido)", () => {
     await perguntarEEsperar(page, NOME_FICTICIO);
     await perguntarEEsperar(page, TELEFONE_FICTICIO);
     await registro(page).getByRole("group").last().getByRole("button", { name: t.envioChips.confirmar }).click();
+    await passarCaptcha(page);
     await expect(registro(page)).toContainText("Pedido enviado");
     expect(emailjs.enviados).toHaveLength(1);
     expect(String(emailjs.enviados[0].template_params.observacoes)).toContain("site grande");
@@ -451,7 +460,7 @@ test.describe("assistente do chat (enviar o pedido)", () => {
 
   test("(v) se o envio falhar, o pedido não se perde: WhatsApp e e-mail com o mesmo pedido", async ({ page, emailjs }) => {
     await emailjs.ligar();
-    await page.route("https://api.emailjs.com/**", (rota) => rota.fulfill({ status: 500, body: "erro" }));
+    await page.route("**/api/enviar", (rota) => rota.fulfill({ status: 500, body: "erro" }));
     await abrir(page);
     await perguntarEEsperar(page, "quero um orçamento de planilha");
     for (let i = 0; i < 20; i++) {
@@ -470,6 +479,7 @@ test.describe("assistente do chat (enviar o pedido)", () => {
     await perguntarEEsperar(page, NOME_FICTICIO);
     await perguntarEEsperar(page, TELEFONE_FICTICIO);
     await registro(page).getByRole("group").last().getByRole("button", { name: t.envioChips.confirmar }).click();
+    await passarCaptcha(page);
     await expect(registro(page)).toContainText(t.envioFalhou);
     await expect(painel(page).getByRole("link", { name: t.acoes.whatsapp }).last()).toBeVisible();
   });

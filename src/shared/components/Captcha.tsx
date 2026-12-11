@@ -1,61 +1,103 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { formulario as t } from "../../content/textos";
-import { novoDesafio, respostaCerta } from "../lib/captcha";
+import { botao, focoVisivel } from "../estilos";
+import type { Prova } from "../lib/emailjs";
+import { resolverProva } from "../lib/prova";
 
-/** Estado da conta. Resposta errada sorteia outra, para não dar para tentar uma por uma na mesma. */
+type Estado = "parado" | "verificando" | "pronto" | "falhou";
+type Erro = "" | "marque" | "venceu";
+
+/** "Não sou um robô": ao marcar, o navegador busca um desafio no servidor e faz a conta sozinho. */
 export function useCaptcha() {
-  const [desafio, setDesafio] = useState(() => novoDesafio());
-  const [errou, setErrou] = useState(false);
+  const [estado, setEstado] = useState<Estado>("parado");
+  const [erro, setErro] = useState<Erro>("");
+  const resolvida = useRef<Prova | null>(null);
+  /** Muda a cada reinício: uma conta antiga que termine atrasada é ignorada. */
+  const rodada = useRef(0);
 
-  /** `true` libera o envio. Se errar, limpa o campo, foca nele e troca a conta. */
-  function conferir(form: HTMLFormElement): boolean {
-    const campo = form.elements.namedItem("captcha") as HTMLInputElement | null;
-    if (campo && respostaCerta(desafio, campo.value)) {
-      setErrou(false);
-      return true;
+  async function verificar() {
+    const minha = ++rodada.current;
+    resolvida.current = null;
+    setErro("");
+    setEstado("verificando");
+    try {
+      const r = await fetch("/api/desafio", { cache: "no-store" });
+      if (!r.ok) throw new Error(String(r.status));
+      const { token, bits } = (await r.json()) as { token: string; bits: number };
+      const resposta = await resolverProva(token, bits);
+      if (minha !== rodada.current) return;
+      resolvida.current = { token, resposta };
+      setEstado("pronto");
+    } catch {
+      if (minha === rodada.current) setEstado("falhou");
     }
-    if (campo) {
-      campo.value = "";
-      campo.focus();
-    }
-    setDesafio(novoDesafio());
-    setErrou(true);
-    return false;
   }
 
-  return { desafio, errou, conferir, limparErro: () => setErrou(false) };
+  function reiniciar() {
+    rodada.current++;
+    resolvida.current = null;
+    setEstado("parado");
+  }
+
+  return {
+    estado,
+    erro,
+    verificar: () => void verificar(),
+    /** O token vale um envio: depois de enviar (ou tentar), a caixa volta desmarcada. */
+    renovar: () => {
+      setErro("");
+      reiniciar();
+    },
+    /** O servidor recusou (em geral porque passaram os 10 minutos). */
+    recusar: () => {
+      reiniciar();
+      setErro("venceu");
+    },
+    /** `null` quando a verificação ainda não terminou (e avisa se a caixa nem foi marcada). */
+    prova: (): Prova | null => {
+      if (!resolvida.current && estado === "parado") setErro("marque");
+      return resolvida.current;
+    },
+  };
 }
 
-type Props = {
-  captcha: ReturnType<typeof useCaptcha>;
-  /** Classes do rótulo e do campo, iguais às dos outros campos do formulário. */
-  classeRotulo: string;
-  classeCampo: string;
-  idErro: string;
-};
-
-export function CampoCaptcha({ captcha, classeRotulo, classeCampo, idErro }: Props) {
-  const { a, b } = captcha.desafio;
+export function CampoCaptcha({ captcha }: { captcha: ReturnType<typeof useCaptcha> }) {
+  const { estado, erro } = captcha;
   return (
-    <label className={classeRotulo}>
-      <span>{t.captcha(a, b)}</span>
-      <input
-        className={classeCampo}
-        name="captcha"
-        type="text"
-        required
-        inputMode="numeric"
-        autoComplete="off"
-        maxLength={4}
-        aria-invalid={captcha.errou ? true : undefined}
-        aria-describedby={captcha.errou ? idErro : undefined}
-        onChange={captcha.limparErro}
-      />
-      {captcha.errou && (
-        <span id={idErro} className="text-base font-normal text-destaque" role="alert">
-          {t.captchaErrado}
+    <div data-captcha>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-pequeno border border-texto-suave bg-superficie px-3 py-1">
+        <label
+          className="flex min-h-alvo cursor-pointer items-center gap-3 text-base font-semibold"
+          // Sem tirar o foco do campo anterior: no carrinho, o rodapé reapareceria no meio do toque e o clique fecharia o painel.
+          onMouseDown={(e) => e.preventDefault()}
+        >
+          <input
+            type="checkbox"
+            className={`size-5 cursor-pointer accent-destaque ${focoVisivel}`}
+            checked={estado === "verificando" || estado === "pronto"}
+            onChange={() => {
+              if (estado === "parado" || estado === "falhou") captcha.verificar();
+            }}
+          />
+          {t.captchaRotulo}
+        </label>
+        <span className="text-menor text-texto-suave" role="status">
+          {estado === "verificando" ? t.captchaVerificando : estado === "pronto" ? t.captchaPronto : ""}
         </span>
+      </div>
+      {estado === "falhou" && (
+        <p className="mt-2 mb-0 flex flex-wrap items-center gap-3 text-base" role="alert">
+          {t.captchaFalhou}
+          <button type="button" className={`${botao} cursor-pointer font-[inherit] ${focoVisivel}`} onClick={captcha.verificar}>
+            {t.captchaTentar}
+          </button>
+        </p>
       )}
-    </label>
+      {erro && (
+        <p className="mt-2 mb-0 text-base text-destaque" role="alert">
+          {erro === "marque" ? t.captchaMarque : t.captchaVenceu}
+        </p>
+      )}
+    </div>
   );
 }

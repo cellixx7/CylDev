@@ -1,54 +1,32 @@
 import { expect, test as base, type Locator, type Page } from "@playwright/test";
 import { servicoOrcamentoPorId } from "../src/content/perguntas";
-import { site } from "../src/content/site";
-import { orcamento as t } from "../src/content/textos";
+import { formulario, orcamento as t } from "../src/content/textos";
 import { emailjsConfigurado } from "../src/shared/lib/emailjs";
 import { CHAVE_CONVITE_FECHADO } from "../src/shared/lib/assistente/eventos";
 import { CHAVE_CARRINHO } from "../src/shared/lib/carrinho-persistencia";
 
 // Apoio dos testes de jornada. Regras:
-// - Nenhum envio real: toda chamada à API do EmailJS é interceptada aqui.
+// - Nenhum envio real: as funções /api/desafio e /api/enviar são simuladas aqui.
 // - Nenhum telefone real em log: comparações com o número do site viram booleanos antes do `expect`.
-
-const API_EMAILJS = "https://api.emailjs.com/**";
 
 /** Telefone fictício (o mesmo do exemplo da mensagem de erro). */
 export const TELEFONE_FICTICIO = "(61) 99999-9999";
 export const TELEFONE_FICTICIO_DIGITOS = "5561999999999";
 export const NOME_FICTICIO = "Cliente de Teste";
 
-/** Ids claramente falsos, usados só no navegador do teste. Nada disso vai para site.ts. */
-export const EMAILJS_FALSO = { serviceId: "service_e2e", templateId: "template_e2e", publicKey: "chave_e2e" };
+export const emailjsRealConfigurado = emailjsConfigurado();
 
-/**
- * Os ids que o navegador do teste de fato usa: os de site.ts quando estão preenchidos e, para cada um que estiver
- * vazio, o id falso. Com os três reais, nada é trocado; com algum vazio, só o vazio é preenchido.
- */
-export const emailjsEfetivo = {
-  serviceId: site.emailjs.serviceId || EMAILJS_FALSO.serviceId,
-  templateId: site.emailjs.templateId || EMAILJS_FALSO.templateId,
-  publicKey: site.emailjs.publicKey || EMAILJS_FALSO.publicKey,
-};
-/** Os três já estão preenchidos em site.ts: o site mostra o envio sem nenhuma troca. */
-export const emailjsRealConfigurado = emailjsConfigurado(site.emailjs);
-
+/** O que o site manda para /api/enviar. `template_params` é o `params` do corpo. */
 export type CorpoEmailjs = {
-  service_id: string;
-  template_id: string;
-  user_id: string;
+  prova: { token: string; resposta: number };
   template_params: Record<string, unknown> & { itens: { titulo: string; valor: string; respostas: string }[] };
 };
 
 type Emailjs = {
-  /** Corpos das chamadas feitas à API (interceptadas). */
+  /** Pedidos feitos a /api/enviar (interceptados). */
   enviados: CorpoEmailjs[];
-  /**
-   * Garante que o site tem os três ids do EmailJS. Só os ids que estão vazios em site.ts são trocados (no JS servido
-   * pelo preview); com os três preenchidos, nada é trocado. A API continua interceptada nos dois casos.
-   * Chame antes do `goto`. `conferir()` falha se o site não ficou com os ids esperados.
-   */
+  /** Libera o envio no teste. Sem chamar, o teste falha se algo for enviado. */
   ligar: () => Promise<void>;
-  conferir: () => void;
 };
 
 export const test = base.extend<{ emailjs: Emailjs }>({
@@ -68,39 +46,20 @@ export const test = base.extend<{ emailjs: Emailjs }>({
     async ({ page }, use) => {
       const enviados: CorpoEmailjs[] = [];
       let ligado = false;
-      let trocou = false;
-      await page.route(API_EMAILJS, async (rota) => {
-        enviados.push(rota.request().postDataJSON() as CorpoEmailjs);
-        await rota.fulfill({ status: 200, contentType: "text/plain", body: "OK" });
+      await page.route("**/api/desafio*", (rota) => rota.fulfill({ json: { token: "teste", bits: 0 } }));
+      await page.route("**/api/enviar", async (rota) => {
+        const corpo = rota.request().postDataJSON() as { prova: CorpoEmailjs["prova"]; params: CorpoEmailjs["template_params"] };
+        enviados.push({ prova: corpo.prova, template_params: corpo.params });
+        await rota.fulfill({ status: 200 });
       });
       await use({
         enviados,
         ligar: async () => {
           ligado = true;
-          await page.route("**/assets/*.js", async (rota) => {
-            try {
-              const resposta = await rota.fetch();
-              const original = await resposta.text();
-              const novo = emailjsRealConfigurado
-                ? original
-                : original.replace(
-                    /serviceId:(["'`])(.*?)\1,templateId:(["'`])(.*?)\3,publicKey:(["'`])(.*?)\5/,
-                    (_todo, _a, servico, _b, modelo, _c, chave) =>
-                      `serviceId:"${servico || emailjsEfetivo.serviceId}",templateId:"${modelo || emailjsEfetivo.templateId}",publicKey:"${chave || emailjsEfetivo.publicKey}"`,
-                  );
-              // Com ids reais não há troca; sem eles, a troca precisa ter casado.
-              if (emailjsRealConfigurado || novo !== original) trocou = true;
-              await rota.fulfill({ response: resposta, body: novo });
-            } catch {
-              // O teste acabou (ou a página navegou) com o pedido em andamento: nada a entregar.
-            }
-          });
         },
-        conferir: () => expect(trocou, "os ids do EmailJS deveriam estar no JS (trocados só onde vazios em site.ts)").toBe(true),
       });
       await page.unrouteAll({ behavior: "ignoreErrors" });
-      // Sem `ligar()`, o site está sem EmailJS e nenhuma chamada pode sair.
-      if (!ligado) expect(enviados, "sem EmailJS configurado, nada pode ser enviado").toHaveLength(0);
+      if (!ligado) expect(enviados, "este teste não deveria enviar nada").toHaveLength(0);
     },
     { auto: true },
   ],
@@ -123,12 +82,11 @@ export function opcao(page: Page, servicoId: string, perguntaId: string, opcaoId
   return { entrada, etiqueta: modalServico(page).locator("label", { has: page.locator(`input[name="${servicoId}-${perguntaId}"][value="${opcaoId}"]`) }) };
 }
 
-/** Lê a conta do captcha dentro de `escopo` e preenche a soma. */
+/** Marca "Não sou um robô" dentro de `escopo` e espera a verificação terminar (no teste, a dificuldade é zero). */
 export async function resolverCaptcha(escopo: Locator) {
-  const campo = escopo.locator('input[name="captcha"]');
-  const rotulo = await campo.locator("xpath=ancestor::label").innerText();
-  const [, a, b] = rotulo.match(/(\d+) \+ (\d+)/)!;
-  await campo.fill(String(Number(a) + Number(b)));
+  const captcha = escopo.locator("[data-captcha]");
+  await captcha.getByRole("checkbox", { name: formulario.captchaRotulo }).check();
+  await expect(captcha.getByText(formulario.captchaPronto, { exact: true })).toBeVisible();
 }
 
 /** O que está guardado no sessionStorage (só ids e respostas), ou null. */

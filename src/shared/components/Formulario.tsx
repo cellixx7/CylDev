@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "../../content/site";
 import { formulario as t } from "../../content/textos";
-import { enviarContato, pareceSpam, TEMPO_MINIMO_MS, type DadosContato } from "../lib/emailjs";
+import { CaptchaRecusado, enviarContato, pareceSpam, TEMPO_MINIMO_MS, type DadosContato } from "../lib/emailjs";
 import { validarTelefone } from "../lib/telefone";
 import { linkContato } from "../lib/whatsapp";
 import { botao, botaoCheio } from "../estilos";
@@ -64,7 +64,8 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
       contato = tel.digitos;
     }
 
-    if (!captcha.conferir(e.currentTarget)) return;
+    const prova = captcha.prova();
+    if (!prova) return;
 
     setEstado("enviando");
     try {
@@ -76,9 +77,16 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
         mensagem: [resumo, valor("mensagem")].filter(Boolean).join("\n\n"),
         origem,
         ...detalhes,
-      });
+      }, prova);
       window.location.assign(rota("/obrigado/"));
-    } catch {
+    } catch (erro) {
+      // Prova recusada: outro desafio, sem perder o que foi escrito.
+      if (erro instanceof CaptchaRecusado) {
+        captcha.recusar();
+        setEstado("pronto");
+        return;
+      }
+      captcha.renovar();
       setEstado("falhou");
     }
   }
@@ -170,7 +178,7 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
           maxLength={2000}
         />
       </label>
-      <CampoCaptcha captcha={captcha} classeRotulo={campo} classeCampo={entrada} idErro="erro-captcha" />
+      <CampoCaptcha captcha={captcha} />
       <button className={`${botaoCheio} cursor-pointer justify-self-start disabled:cursor-wait disabled:opacity-60`} type="submit" disabled={estado === "enviando" || !liberado}>
         {estado === "enviando" ? t.enviando : t.enviar}
       </button>

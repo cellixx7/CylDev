@@ -70,9 +70,14 @@ export const formulario = {
   enviando: "Enviando…",
   falhou: "Não consegui enviar agora. Me chame por um destes canais:",
   isca: "Não preencha este campo:",
-  /** Captcha local: uma conta antes de enviar. */
-  captcha: (a: number, b: number) => `Para confirmar que você é uma pessoa: quanto é ${a} + ${b}?`,
-  captchaErrado: "Não deu esse resultado. Tente esta nova conta.",
+  /** Captcha por prova de trabalho (src/shared/components/Captcha.tsx). */
+  captchaRotulo: "Não sou um robô",
+  captchaVerificando: "Verificando…",
+  captchaPronto: "Verificado",
+  captchaFalhou: "Não consegui fazer a verificação.",
+  captchaTentar: "Tentar de novo",
+  captchaMarque: "Marque “Não sou um robô” para enviar.",
+  captchaVenceu: "A verificação venceu. Marque de novo.",
   /** Aviso abaixo do botão de enviar, com o link para a política. */
   privacidade: "Uso o seu nome e o seu contato só para responder. A mensagem passa pelo EmailJS. Não escreva senhas, dados de saúde nem dados de outras pessoas nela.",
   privacidadeLink: "Política de privacidade",

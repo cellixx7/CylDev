@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { afterEach, vi } from "vitest";
-import { emailjsConfigurado, enviarContato, pareceSpam, SEM_DADO, TEMPO_MINIMO_MS } from "./emailjs";
+import { CaptchaRecusado, enviarContato, pareceSpam, SEM_DADO, TEMPO_MINIMO_MS } from "./emailjs";
 
 describe("pareceSpam", () => {
   it("marca isca preenchida", () => {
@@ -16,15 +16,8 @@ describe("pareceSpam", () => {
   });
 });
 
-describe("emailjsConfigurado", () => {
-  it("exige os três valores", () => {
-    expect(emailjsConfigurado({ serviceId: "s", templateId: "t", publicKey: "" })).toBe(false);
-    expect(emailjsConfigurado({ serviceId: "s", templateId: "t", publicKey: "k" })).toBe(true);
-  });
-});
-
 describe("enviarContato", () => {
-  const cfg = { serviceId: "s", templateId: "t", publicKey: "k" };
+  const prova = { token: "t", resposta: 42 };
   const base = {
     nome: "Ana",
     preferencia: "whatsapp" as const,
@@ -39,12 +32,20 @@ describe("enviarContato", () => {
   function espiar() {
     const fetchFalso = vi.fn().mockResolvedValue({ ok: true, status: 200 });
     vi.stubGlobal("fetch", fetchFalso);
-    return () => JSON.parse(fetchFalso.mock.calls[0][1].body).template_params;
+    return () => JSON.parse(fetchFalso.mock.calls[0][1].body).params;
   }
+
+  it("manda a prova para /api/enviar e avisa quando o captcha é recusado", async () => {
+    const fetchFalso = vi.fn().mockResolvedValue({ ok: false, status: 403 });
+    vi.stubGlobal("fetch", fetchFalso);
+    await expect(enviarContato(base, prova)).rejects.toBeInstanceOf(CaptchaRecusado);
+    expect(fetchFalso.mock.calls[0][0]).toBe("/api/enviar");
+    expect(JSON.parse(fetchFalso.mock.calls[0][1].body).prova).toEqual(prova);
+  });
 
   it("envia pacote, tamanho e estimativa da calculadora", async () => {
     const params = espiar();
-    await enviarContato({ ...base, pacote: "Painel básico", tamanho: "Médio", estimativa: "a partir de R$ 300" }, cfg);
+    await enviarContato({ ...base, pacote: "Painel básico", tamanho: "Médio", estimativa: "a partir de R$ 300" }, prova);
     expect(params()).toMatchObject({
       nome: "Ana",
       preferencia: "WhatsApp",
@@ -60,7 +61,7 @@ describe("enviarContato", () => {
 
   it("usa '—' quando o pedido não vem da calculadora", async () => {
     const params = espiar();
-    await enviarContato(base, cfg);
+    await enviarContato(base, prova);
     expect(params()).toMatchObject({ pacote: SEM_DADO, tamanho: SEM_DADO, estimativa: SEM_DADO });
     expect(SEM_DADO).toBe("—");
   });
@@ -71,7 +72,7 @@ describe("enviarContato", () => {
       { titulo: "Painel básico", valor: "a partir de R$ 300 (estimativa)", respostas: "Que tipo de negócio é? Loja\nOnde? não respondeu" },
       { titulo: "Aulas", valor: "R$ 50 por hora", respostas: "" },
     ];
-    await enviarContato({ ...base, itens, total: "estimativa a partir de R$ 350", observacoes: 'Até 10/12 & "urgente" <b>' }, cfg);
+    await enviarContato({ ...base, itens, total: "estimativa a partir de R$ 350", observacoes: 'Até 10/12 & "urgente" <b>' }, prova);
     const p = params();
     expect(p.itens).toEqual([itens[0], { ...itens[1], respostas: SEM_DADO }]);
     expect(p.total).toBe("estimativa a partir de R$ 350");
@@ -82,17 +83,17 @@ describe("enviarContato", () => {
 
   it("com itens, `mensagem` leva o resumo em texto simples; sem itens, vai como veio", async () => {
     const comItens = espiar();
-    await enviarContato({ ...base, mensagem: "Pedido completo em texto", itens: [{ titulo: "Painel básico", valor: "R$ 200", respostas: "—" }] }, cfg);
+    await enviarContato({ ...base, mensagem: "Pedido completo em texto", itens: [{ titulo: "Painel básico", valor: "R$ 200", respostas: "—" }] }, prova);
     expect(comItens().mensagem).toBe("Resumo do pedido:\n- Painel básico: R$ 200");
     vi.unstubAllGlobals();
     const semItens = espiar();
-    await enviarContato({ ...base, mensagem: "Quero um bot" }, cfg);
+    await enviarContato({ ...base, mensagem: "Quero um bot" }, prova);
     expect(semItens().mensagem).toBe("Quero um bot");
   });
 
   it("sem carrinho: itens vazio, total e observações com '—'", async () => {
     const params = espiar();
-    await enviarContato(base, cfg);
+    await enviarContato(base, prova);
     expect(params()).toMatchObject({ itens: [], total: SEM_DADO, observacoes: SEM_DADO, aviso_valor: SEM_DADO, aceite: SEM_DADO });
   });
 });

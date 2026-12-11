@@ -48,8 +48,10 @@ test.describe("formulários pelo teclado", () => {
     expect(await idFocado(page)).toBe("mensagem");
     await page.keyboard.type("Preciso de um orçamento");
     await page.keyboard.press("Tab");
-    expect(await idFocado(page)).toBe("captcha");
+    const opcoes = contato.locator('[data-captcha] input[type="checkbox"]');
+    await expect(opcoes.first()).toBeFocused();
     await resolverCaptcha(contato);
+    await opcoes.last().focus();
 
     await page.clock.fastForward(TEMPO_MINIMO_MS + 1000);
     await page.keyboard.press("Tab");
@@ -83,9 +85,9 @@ test.describe("formulários pelo teclado", () => {
     expect(await idFocado(page)).toBe("whatsapp");
     await page.keyboard.type("123");
     await page.keyboard.press("Tab");
-    expect(await idFocado(page)).toBe("captcha");
+    await expect(painel.locator('[data-captcha] input[type="checkbox"]').first()).toBeFocused();
     await resolverCaptcha(painel);
-    await painel.locator('input[name="captcha"]').press("Enter");
+    await painel.locator('input[name="whatsapp"]').press("Enter");
 
     const campo = painel.locator('input[name="whatsapp"]');
     const erro = painel.getByRole("alert").filter({ hasText: ERRO_TELEFONE });
