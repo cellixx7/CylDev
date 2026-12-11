@@ -643,6 +643,8 @@ qRqVUX Enviar
 XpHc3F Enviando…
 PkQxeO Não consegui enviar agora. Me chame por um destes canais:
 epbTOG Não preencha este campo:
+oh_nKK Para confirmar que você é uma pessoa: quanto é {1} + {2}?
+VX7yVX Não deu esse resultado. Tente esta nova conta.
 caUhG8 Uso o seu nome e o seu contato só para responder. A mensagem passa pelo EmailJS. Não escreva senhas, dados de saúde nem dados de outras pessoas nela.
 Tp7DoC Política de privacidade
 # src/content/textos/comunidade.ts

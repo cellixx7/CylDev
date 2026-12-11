@@ -1093,3 +1093,5 @@ cj2RTG Tus archivos se usan solo para tu trabajo
 gN-Dpu ¿No sabes cuál elegir? Cuéntame en una frase qué te molesta y te digo con sinceridad qué haría. Si no es algo que yo haga bien, te aviso y no pagas nada.
 Rw4Myw Pedir una tarea rápida
 hF3OlA Para quien paga desde el exterior, unos {1} o {2}, ya con comisiones de cobro, tipo de cambio e impuestos. Es una estimación: el precio final se entrega por escrito.
+oh_nKK Para confirmar que eres una persona: ¿cuánto es {1} + {2}?
+VX7yVX Ese no es el resultado. Prueba con esta nueva cuenta.

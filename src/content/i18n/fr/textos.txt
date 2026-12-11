@@ -1093,3 +1093,5 @@ cj2RTG Vos fichiers ne servent qu'à votre travail
 gN-Dpu Vous ne savez pas lequel choisir ? Dites-moi en une phrase ce qui vous gêne et je vous dirai honnêtement ce que je ferais. Si ce n'est pas quelque chose que je fais bien, je vous le dis et vous ne payez rien.
 Rw4Myw Demander une tâche rapide
 hF3OlA Pour ceux qui paient depuis l'étranger, environ {1} ou {2}, frais d'encaissement, taux de change et taxes inclus. C'est une estimation : le prix final est donné par écrit.
+oh_nKK Pour confirmer que vous êtes une personne : combien font {1} + {2} ?
+VX7yVX Ce n'est pas le bon résultat. Essayez ce nouveau calcul.

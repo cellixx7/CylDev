@@ -12,7 +12,7 @@ import {
   NOME_FICTICIO,
   opcao,
   painelCarrinho,
-  test,
+  test, resolverCaptcha,
 } from "./apoio";
 
 // Percursos só com o teclado nos formulários (Tab, Enter, Esc). Nenhum envio real: o EmailJS é interceptado em apoio.ts.
@@ -38,7 +38,7 @@ test.describe("formulários pelo teclado", () => {
     await nome.focus();
     await page.keyboard.type(NOME_FICTICIO);
 
-    // Nome -> rádios (um só tab stop no grupo) -> WhatsApp -> mensagem -> Enviar. A isca fica fora da ordem (tabIndex -1).
+    // Nome -> rádios (um só tab stop no grupo) -> WhatsApp -> mensagem -> conta -> Enviar. A isca fica fora da ordem (tabIndex -1).
     await page.keyboard.press("Tab");
     expect(await idFocado(page)).toBe("preferencia");
     await page.keyboard.press("Tab");
@@ -47,6 +47,9 @@ test.describe("formulários pelo teclado", () => {
     await page.keyboard.press("Tab");
     expect(await idFocado(page)).toBe("mensagem");
     await page.keyboard.type("Preciso de um orçamento");
+    await page.keyboard.press("Tab");
+    expect(await idFocado(page)).toBe("captcha");
+    await resolverCaptcha(contato);
 
     await page.clock.fastForward(TEMPO_MINIMO_MS + 1000);
     await page.keyboard.press("Tab");
@@ -79,7 +82,10 @@ test.describe("formulários pelo teclado", () => {
     await page.keyboard.press("Tab");
     expect(await idFocado(page)).toBe("whatsapp");
     await page.keyboard.type("123");
-    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    expect(await idFocado(page)).toBe("captcha");
+    await resolverCaptcha(painel);
+    await painel.locator('input[name="captcha"]').press("Enter");
 
     const campo = painel.locator('input[name="whatsapp"]');
     const erro = painel.getByRole("alert").filter({ hasText: ERRO_TELEFONE });
