@@ -6,6 +6,7 @@ import { validarTelefone } from "../lib/telefone";
 import { linkContato } from "../lib/whatsapp";
 import { botao, botaoCheio } from "../estilos";
 import { AvisoNovaAba } from "./AvisoNovaAba";
+import { CampoCaptcha, useCaptcha } from "./Captcha";
 import { rota } from "../i18n/rota";
 
 const campo =
@@ -30,6 +31,7 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
   const [estado, setEstado] = useState<Estado>("pronto");
   const abertoEm = useRef(Date.now());
   const [erroTelefone, setErroTelefone] = useState("");
+  const captcha = useCaptcha();
   // O botão só habilita depois dos 3 s (como no carrinho): quem usa o site de verdade nunca cai no descarte silencioso.
   const [liberado, setLiberado] = useState(false);
   useEffect(() => {
@@ -61,6 +63,8 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
       setErroTelefone("");
       contato = tel.digitos;
     }
+
+    if (!captcha.conferir(e.currentTarget)) return;
 
     setEstado("enviando");
     try {
@@ -166,6 +170,7 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
           maxLength={2000}
         />
       </label>
+      <CampoCaptcha captcha={captcha} classeRotulo={campo} classeCampo={entrada} idErro="erro-captcha" />
       <button className={`${botaoCheio} cursor-pointer justify-self-start disabled:cursor-wait disabled:opacity-60`} type="submit" disabled={estado === "enviando" || !liberado}>
         {estado === "enviando" ? t.enviando : t.enviar}
       </button>

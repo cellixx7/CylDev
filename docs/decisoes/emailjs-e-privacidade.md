@@ -58,3 +58,10 @@ Auditoria do formulário de contato, do Assistente Cyl e da LGPD. `npm audit` se
 - **Resumo em `mensagem`.** Com itens no carrinho, `mensagem` ia vazia e o pedido dependia do bloco `{{#itens}}` do template. Agora leva um resumo curto, com o aceite dentro (o template do painel ainda não tem `{{aceite}}`). A repetição no e-mail é proposital.
 - **Conferido de ponta a ponta** com um envio real pelo navegador e a leitura do e-mail recebido.
 - **CSP:** passou de `Report-Only` para bloqueio, com `frame-ancestors 'none'`. Testada com o mesmo cabeçalho no `vite preview`: 40 páginas em 5 idiomas sem violação e o envio real funcionando. Recurso novo de fora precisa entrar na política. Substitui o "Não mudou" sobre a CSP acima.
+
+## 11/12/2026: captcha local
+
+- **O que é.** Uma conta de somar antes de enviar, no carrinho e no formulário de contato (`src/shared/lib/captcha.ts`, `src/shared/components/Captcha.tsx`). Errou, a conta troca. Sem serviço de fora, sem dependência, e legível por leitor de tela. O campo isca e os 3 s continuam como eram.
+- **O que barra:** robô que preenche formulário no automático.
+- **O que não barra:** quem escreve um script para o site ou chama a API do EmailJS direto com os ids, que são públicos. Contra isso só o painel do EmailJS (limite, domínio permitido, reCAPTCHA conferido no servidor).
+- **Chat:** o envio pelo Assistente Cyl não pede a conta; ele já exige uma conversa em vários passos.

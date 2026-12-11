@@ -8,6 +8,7 @@ Formato: `## AAAA-MM-DD: título curto (PR #n)` e, embaixo, só o que o visitant
 
 ### Envio de pedidos e segurança
 
+- Antes de enviar, o carrinho e o formulário de contato pedem o resultado de uma conta de somar (captcha local, sem serviço de fora).
 - O e-mail do pedido leva também um resumo em texto simples (serviços, valores, total, observações e aceite), para o pedido chegar mesmo que a lista do template quebre.
 - A Content-Security-Policy deixa de ser só de teste e passa a bloquear; ganha `frame-ancestors 'none'`.
 - Sai o botão temporário "Copiar conversa" do chat.

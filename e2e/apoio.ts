@@ -123,6 +123,14 @@ export function opcao(page: Page, servicoId: string, perguntaId: string, opcaoId
   return { entrada, etiqueta: modalServico(page).locator("label", { has: page.locator(`input[name="${servicoId}-${perguntaId}"][value="${opcaoId}"]`) }) };
 }
 
+/** Lê a conta do captcha dentro de `escopo` e preenche a soma. */
+export async function resolverCaptcha(escopo: Locator) {
+  const campo = escopo.locator('input[name="captcha"]');
+  const rotulo = await campo.locator("xpath=ancestor::label").innerText();
+  const [, a, b] = rotulo.match(/(\d+) \+ (\d+)/)!;
+  await campo.fill(String(Number(a) + Number(b)));
+}
+
 /** O que está guardado no sessionStorage (só ids e respostas), ou null. */
 export const carrinhoSalvo = (page: Page) =>
   page.evaluate((chave) => {
