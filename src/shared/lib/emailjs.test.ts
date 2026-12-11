@@ -80,10 +80,10 @@ describe("enviarContato", () => {
     expect(p).toMatchObject({ nome: "Ana", origem: "negocios-contato" });
   });
 
-  it("com itens, `mensagem` vai vazia (o pedido não se repete); sem itens, vai como veio", async () => {
+  it("com itens, `mensagem` leva o resumo em texto simples; sem itens, vai como veio", async () => {
     const comItens = espiar();
     await enviarContato({ ...base, mensagem: "Pedido completo em texto", itens: [{ titulo: "Painel básico", valor: "R$ 200", respostas: "—" }] }, cfg);
-    expect(comItens().mensagem).toBe("");
+    expect(comItens().mensagem).toBe("Resumo do pedido:\n- Painel básico: R$ 200");
     vi.unstubAllGlobals();
     const semItens = espiar();
     await enviarContato({ ...base, mensagem: "Quero um bot" }, cfg);

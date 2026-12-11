@@ -20,7 +20,7 @@ export type DadosContato = {
   preferencia: "whatsapp" | "email";
   contato: string;
   assunto: string;
-  /** Texto livre. Com `itens` no envio, ele não é enviado (o pedido já vai em `itens`, `total` e `observacoes`). */
+  /** Texto livre. Com `itens` no envio, no lugar dele vai um resumo do pedido (`resumoDoPedido`). */
   mensagem: string;
   origem: string;
   /** Dados da calculadora, em texto. Sem calculadora, o envio usa "—". */
@@ -52,6 +52,18 @@ export function pareceSpam(isca: string, abertoEm: number, agora = Date.now()): 
 }
 
 /**
+ * Resumo do pedido em texto simples, enviado em `mensagem`: se o bloco de lista do template quebrar,
+ * o pedido ainda chega. Leva o aceite junto, para o registro não depender de um campo próprio no template.
+ */
+export function resumoDoPedido(dados: DadosContato): string {
+  const linhas = ["Resumo do pedido:", ...(dados.itens ?? []).map((i) => `- ${i.titulo}: ${i.valor}`)];
+  if (dados.total && dados.total !== SEM_DADO) linhas.push(`Total: ${dados.total}`);
+  if (dados.observacoes && dados.observacoes !== SEM_DADO) linhas.push(`Observações: ${dados.observacoes}`);
+  if (dados.aceite) linhas.push(dados.aceite);
+  return linhas.join("\n");
+}
+
+/**
  * Envia pela API REST do EmailJS, sem dependência extra.
  * Os parâmetros precisam ter os mesmos nomes no template do EmailJS.
  */
@@ -69,9 +81,8 @@ export async function enviarContato(dados: DadosContato, cfg = site.emailjs): Pr
         preferencia: dados.preferencia === "whatsapp" ? "WhatsApp" : "E-mail",
         contato: dados.contato,
         assunto: dados.assunto || "Contato pelo site",
-        // Com itens, o pedido já vai separado em `itens`, `total` e `observacoes`: repetir tudo aqui duplicaria o e-mail.
-        // Sem itens (Comunidade, contato simples), a mensagem continua sendo o conteúdo.
-        mensagem: (dados.itens ?? []).length > 0 ? "" : dados.mensagem,
+        // Com itens, vai um resumo curto (o detalhe está em `itens`). Sem itens (Comunidade, contato simples), a mensagem é o conteúdo.
+        mensagem: (dados.itens ?? []).length > 0 ? resumoDoPedido(dados) : dados.mensagem,
         origem: dados.origem,
         pacote: dados.pacote || SEM_DADO,
         tamanho: dados.tamanho || SEM_DADO,
