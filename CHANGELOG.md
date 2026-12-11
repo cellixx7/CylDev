@@ -6,6 +6,13 @@ Formato: `## AAAA-MM-DD: título curto (PR #n)` e, embaixo, só o que o visitant
 
 ## Não publicado
 
+### Envio de pedidos e segurança
+
+- O e-mail do pedido leva também um resumo em texto simples (serviços, valores, total, observações e aceite), para o pedido chegar mesmo que a lista do template quebre.
+- A Content-Security-Policy deixa de ser só de teste e passa a bloquear; ganha `frame-ancestors 'none'`.
+- Sai o botão temporário "Copiar conversa" do chat.
+- A `main` passa a exigir o check `verificar` no GitHub.
+
 ### Tarefas rápidas na home
 
 - Nova seção "Tarefas rápidas" em Negócios, com quatro serviços pequenos: limpar planilha, consertar um problema no site, ligar formulário a uma planilha e tirar dados de PDF ou e-mail. Em português não mostra valor em reais ("valor fechado por escrito antes de pagar"); nos outros idiomas mostra o valor de partida em dólar (US$ 29, 39 e 49). Veio da página `/en/` avulsa, que não foi mesclada (o sistema de idiomas já gera `/en/`). Texto em `src/content/textos/tarefasRapidas.ts`; decisão em `docs/decisoes/idiomas.md`.

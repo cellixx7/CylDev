@@ -36,7 +36,7 @@ Etapa 1 (motor de regras + interface) entregue em 19/11/2026; detalhes em `decis
 
 | | Pendência | Dono | Desde |
 |---|---|---|---|
-| [ ] | **Remover o botão temporário "Copiar conversa (temporário)"** do chat antes da entrega final (instruções em `decisoes/assistente.md`, Rodada 4; buscar por "TEMPORÁRIO") | dev | 23/11/2026 |
+| [x] | Botão temporário "Copiar conversa" removido do chat: 11/12/2026 | dev | 23/11/2026 |
 | [ ] | Etapa 2: modelo de linguagem no navegador (WebLLM, Web Worker, aviso do download, detecção de WebGPU, validador de números). Exige antes: seção na `privacidade.ts` (CDN dos pesos vê o IP), data nova em `versoes.ts`, registro em `juridico.md` e CSP (`connect-src`, `worker-src`, `wasm-unsafe-eval`) | dev | 19/11/2026 |
 | [ ] | Ler com olho de dono os cerca de 60 tópicos novos do chat (`src/content/textos/assistenteSaber.ts`), principalmente os de "Como trabalhamos" (atendimento à distância, descontos, sigilo, "usa IA no trabalho?"): confirmar que nada promete o que você não cumpre. Dica de Excel e de sites são orientação geral, não parecer | Marcelo | 23/11/2026 |
 | [ ] | Testar o chat em celular de verdade (teclado virtual no iOS e no Android, altura pela `visualViewport`); os testes automáticos só cobrem Chromium de desktop | Marcelo | 19/11/2026 |
@@ -48,9 +48,9 @@ Etapa 1 (motor de regras + interface) entregue em 19/11/2026; detalhes em `decis
 
 | | Pendência | Onde | Desde |
 |---|---|---|---|
-| [ ] | EmailJS: conferir no painel que o template tem os campos de `docs/emailjs-template.md` (`itens`, `total`, `observacoes`) e fazer um envio real de teste (a lista `itens` nunca foi testada de verdade) | painel do EmailJS, deploy preview | 11/11/2026 |
-| [ ] | GitHub: proteger a `main` exigindo o check `verificar` (Settings > Branches > Add branch ruleset ou "Add classic branch protection rule": branch `main`, "Require status checks to pass", escolher `verificar`). Até lá o CI roda e avisa, mas não bloqueia o merge | GitHub, Settings > Branches | 16/11/2026 |
-| [ ] | EmailJS: acrescentar `{{aviso_valor}}` no template do painel (linha sugerida em `docs/emailjs-template.md`); sem isso o aviso de valor estimado não aparece no e-mail | painel do EmailJS | 16/11/2026 |
+| [x] | EmailJS: envio real conferido em 11/12/2026 (lista de itens, total, observações, aviso de valor e resumo em texto chegam certos) | painel do EmailJS | 11/11/2026 |
+| [x] | GitHub: `main` protegida em 11/12/2026, exige o check `verificar` (vale também para admin; sem force push) | GitHub, Settings > Branches | 16/11/2026 |
+| [x] | EmailJS: `{{aviso_valor}}` já está no template (conferido no e-mail em 11/12/2026) | painel do EmailJS | 16/11/2026 |
 | [ ] | Gmail: criar um filtro para os e-mails do EmailJS com "Nunca enviar para o spam" e um marcador (ex.: "Pedidos do site"), para nenhum pedido sumir | Gmail, Configurações > Filtros | 16/11/2026 |
 | [ ] | EmailJS: conferir a cota de envios uma vez por mês (se acabar, o cliente vê o erro e você não fica sabendo) | painel do EmailJS | 16/11/2026 |
 | [ ] | Escolher o nome do site na Netlify e atualizar `site.urlPadrao` | `src/content/site.ts` | 02/11/2026 |
@@ -71,7 +71,7 @@ Abertas na Etapa 5 da auditoria (16/11/2026). Os textos não são parecer juríd
 | [ ] | **Confirmar as respostas da FAQ que dependem de como você trabalha:** "Você precisa acessar o meu computador?" (hoje: não, só os arquivos enviados e a tela compartilhada no Meet), "Preciso ter algum programa pago?" e o passo a passo de envio de arquivos (link do Drive ou OneDrive só com o seu e-mail) | `src/content/textos/perguntasFrequentes.ts` | 16/11/2026 |
 | [ ] | **Privacidade:** confirmar o prazo de 15 dias para responder pedidos, a guarda dos documentos de contrato "em regra, 5 anos" e a frase sobre não ter encarregado nomeado (o e-mail de contato para titulares foi confirmado em 16/11/2026) | `src/content/textos/privacidade.ts` | 16/11/2026 |
 | [ ] | **Revisão de advogado** (cerca de 1 hora) dos Termos e da privacidade antes de tratá-los como definitivos. Primeiro ponto: a regra de desistência quando já houve entrega dentro dos 7 dias. Depois de qualquer mudança, trocar a data em `versoes.ts` | `src/content/textos/` | 16/11/2026 |
-| [ ] | **EmailJS:** acrescentar `{{aceite}}` no template do painel (linha em `docs/emailjs-template.md`); sem isso o registro do aceite é enviado mas não aparece no e-mail | painel do EmailJS | 16/11/2026 |
+| [ ] | **EmailJS:** acrescentar `{{aceite}}` no template do painel (linha em `docs/emailjs-template.md`). Não é urgente: desde 11/12/2026 o aceite chega dentro do resumo em `{{mensagem}}` | painel do EmailJS | 16/11/2026 |
 | [ ] | **Cumprir o que os textos prometem:** apagar os pedidos com mais de 12 meses, apagar as cópias dos arquivos do cliente depois da entrega, guardar proposta, aceite e comprovantes, e usar `docs/MODELO-PROPOSTA.md` nas propostas | rotina | 16/11/2026 |
 | [ ] | **Declaração de acessibilidade:** testar as páginas com leitor de tela num celular de verdade; se estiver tudo certo, tirar a linha de "O que ainda falta" | `src/content/textos/acessibilidade.ts` | 16/11/2026 |
 | [ ] | **Rotina de fechar venda:** baixar `vagasPiloto10` (e depois `vagasPiloto5`) em `src/content/orcamento.ts` a cada venda fechada com desconto de piloto, no dia em que a entrada for paga. Contador esquecido é número falso no site. Definir também `pilotoValeAte` (AAAA-MM-DD; hoje `null`, sem limite) | `src/content/orcamento.ts` | Marcelo | 23/11/2026 |
@@ -91,7 +91,7 @@ Abertas na Etapa 5 da auditoria (16/11/2026). Os textos não são parecer juríd
 
 Detalhes e prioridades no relatório da auditoria (fora do repositório). Resumo do que segue aberto:
 
-- [ ] **Etapa 1, segurança** (adiada de propósito até depois da entrega de 26/11): origens permitidas e limite de envios no EmailJS, decidir repositório privado, `frame-ancestors`/`X-Frame-Options`, tirar `'unsafe-inline'` e ativar a CSP, HSTS e e-mail do domínio quando houver domínio próprio. Dono: Marcelo (painéis) e dev (`netlify.toml`).
+- [ ] **Etapa 1, segurança.** Feito: `X-Frame-Options`, `frame-ancestors` e CSP bloqueando (11/12/2026). Falta: no painel do EmailJS, restringir ao domínio do site (se o plano permitir) e limitar envios (**não ligar o reCAPTCHA no template sem antes mudar o código**, senão todo envio falha); decidir repositório privado; tirar `'unsafe-inline'`; HSTS e e-mail do domínio quando houver domínio próprio. Dono: Marcelo (painéis) e dev (código).
 - [x] **Etapa 2, pastas e documentação** (16/11/2026): ver `CHANGELOG.md`. Fica para a Etapa 4: completar `docs/DESIGN.md` com a escala de tipografia e o `<Secao>`.
 - [x] **Etapa 3, FrontEnd e BackEnd qualitativo** (16/11/2026): CI no GitHub, `<noscript>`, JSON-LD, `lastmod` no sitemap, seções vazias removidas e aviso de valor estimado no e-mail; ver `CHANGELOG.md`. Ficaram com o Marcelo as quatro linhas de 16/11 em "Configuração e publicação".
 - [ ] **Etapa 3, para depois:** quebrar `PainelExemplo.tsx`, `PorQueEsseValor.tsx`, `CenasEstagio.tsx` e `PainelCarrinho.tsx` em partes menores quando cada um for mexido de novo (na Etapa 4 o `PainelExemplo` só ganhou o nível dos títulos; não foi dividido). Se o volume de pedidos crescer: Netlify Function que recebe o pedido, recalcula o preço e guarda uma cópia, só com o ok do Marcelo. Dono: dev.

@@ -52,3 +52,9 @@ Auditoria do formulário de contato, do Assistente Cyl e da LGPD. `npm audit` se
 - **Cabeçalhos (`netlify.toml`):** `X-Frame-Options: DENY` (o site não pode ser colocado em iframe de terceiros) e `Cross-Origin-Opener-Policy: same-origin`.
 - **Não mudou:** a CSP segue em Report-Only; endurecer exige tirar o `'unsafe-inline'` do script de tema (hash) e fica como pendência.
 - **Para o Marcelo (fora do código):** no painel do EmailJS, restringir as origens permitidas ao domínio do site e ligar o limite de envios; a chave pública do EmailJS é pública por natureza, então esse limite é a defesa real contra abuso.
+
+## 11/12/2026: resumo em texto simples e CSP bloqueando
+
+- **Resumo em `mensagem`.** Com itens no carrinho, `mensagem` ia vazia e o pedido dependia do bloco `{{#itens}}` do template. Agora leva um resumo curto, com o aceite dentro (o template do painel ainda não tem `{{aceite}}`). A repetição no e-mail é proposital.
+- **Conferido de ponta a ponta** com um envio real pelo navegador e a leitura do e-mail recebido.
+- **CSP:** passou de `Report-Only` para bloqueio, com `frame-ancestors 'none'`. Testada com o mesmo cabeçalho no `vite preview`: 40 páginas em 5 idiomas sem violação e o envio real funcionando. Recurso novo de fora precisa entrar na política. Substitui o "Não mudou" sobre a CSP acima.

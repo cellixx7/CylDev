@@ -8,7 +8,6 @@ import {
   registrarAtual,
   semDadosPessoais,
   TEXTO_DADO_PESSOAL,
-  transcricao,
   type Mensagem,
   type Sessao,
 } from "./historico";
@@ -53,10 +52,6 @@ describe("histórico do chat", () => {
     expect(h.atual).toBeNull();
     expect(h.anteriores).toHaveLength(1);
     expect(h.anteriores[0].conversa).toEqual({ ...conversaNova(), orc: null, guia: null });
-  });
-
-  it("a transcrição traz hora, quem falou e o texto das respostas", () => {
-    expect(transcricao([bot, eu], "Assistente Cyl", "Você")).toBe("[10:00] Assistente Cyl: Oi!\n\n[10:01] Você: quanto custa?");
   });
 
   it("nome e WhatsApp do envio do pedido não vão para o storage (nem o envio em andamento)", () => {
