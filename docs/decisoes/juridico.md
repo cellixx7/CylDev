@@ -77,3 +77,8 @@ Relatório completo em [`../auditorias/conformidade-legal.md`](../auditorias/con
 
 - A seção "O que fica no seu navegador" da `privacidade.ts` deixou de dizer que a conversa com o Assistente Cyl "não é guardada": ela agora fica no `localStorage` (só neste aparelho, sem rede), volta ao recarregar, alimenta a lista de conversas anteriores e some quando a pessoa limpa os dados do site. O aviso do chat e a resposta "você é uma IA?" foram alinhados. A data de `versoes.ts` (`privacidade`) já era 23/11/2026, então não mudou. Conteúdo digitado no chat pode ser dado pessoal da própria pessoa; fica só no aparelho dela, e o Marcelo não o recebe. Para o advogado: confirmar se a redação basta ou se vale um botão "apagar conversas" (hoje não há, por pedido do Marcelo).
 - O `localStorage` deixou de ser só "tema": a afirmação de que o armazenamento local é só o tema e o carrinho, nas auditorias antigas (`auditorias/`), vale para a data delas.
+
+## Privacidade cita a função da Netlify (14/12/2026)
+
+- `privacidade.ts` (seção "Por onde os dados passam"): o pedido agora passa por uma função da Netlify, que confere a prova anti-robô e repassa só os campos do formulário ao EmailJS; a Netlify também executa essa função. Nenhum dado novo é coletado. Data de `versoes.ts` (`privacidade`) trocada para 14/12/2026. Texto não é parecer jurídico; entra na revisão do advogado.
+- Links dinâmicos do Assistente, do Sobre e do modal do Sobre passaram a avisar "abre em nova aba" ao leitor de tela (`AvisoNovaAba`).

@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent, type RefObject } from "react";
 import { assistente as t } from "../../../content/textos/assistente";
 import { botao, botaoCheio, focoVisivel } from "../../../shared/estilos";
+import { AvisoNovaAba } from "../../../shared/components/AvisoNovaAba";
 import { Cyl } from "../../../shared/components/cyl/Cyl";
 import { pedirCarrinho } from "../../../shared/lib/assistente/eventos";
 import {
@@ -476,6 +477,7 @@ export function PainelAssistente({ aberto, aoFechar }: Props) {
                                         onClick={(e) => aoAcionar(a, e)}
                                       >
                                         {a.rotulo}
+                                        {a.externo && <AvisoNovaAba />}
                                       </a>
                                     ) : (
                                       <button key={i} type="button" className={`${a.tipo === "carrinho" ? botaoCheio : botao} cursor-pointer font-[inherit] text-base md:text-menor ${focoVisivel}`} onClick={() => aoAcionar(a)}>
