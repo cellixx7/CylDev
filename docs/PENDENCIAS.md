@@ -78,7 +78,7 @@ Abertas na Etapa 5 da auditoria (16/11/2026). Os textos não são parecer juríd
 | [ ] | **Imagem OG v2** gerada em 23/11/2026 no padrão do site (cobalto sobre off-white, Space Grotesk); a v1 era verde com serifa. Confirmar se fica assim ou se prefere igual à antiga | `public/og-negocios-v2.png` | Marcelo | 23/11/2026 |
 | [ ] | **Licença das fontes** (Space Grotesk, Space Mono; repositório declara SIL OFL, não confirmado na origem): confirmar na fonte oficial e juntar o texto da licença em `public/fonts/` | `public/fonts/` | dev | 23/11/2026 |
 | [ ] | **Perguntas para o advogado** (menores de idade, Marco Civil, norma do DF, encarregado, art. 33): lista em `auditorias/conformidade-legal.md`, seção 7. Revisar também a privacidade de 23/11/2026 | advogado | Marcelo | 23/11/2026 |
-| [ ] | **Aviso de nova aba** nos links dinâmicos do Assistente, do Sobre e do modal do Sobre; e passar o teste manual de teclado e leitor de tela em celular | `PainelAssistente.tsx`, `Sobre.tsx`, `ModalSobre.tsx` | dev | 23/11/2026 |
+| [ ] | Aviso de nova aba nos links dinâmicos: feito em 14/12/2026. Falta o teste manual de teclado e leitor de tela em celular | `PainelAssistente.tsx`, `Sobre.tsx`, `ModalSobre.tsx` | dev | 23/11/2026 |
 
 ## Validação (Marcelo e dev)
 
@@ -92,7 +92,7 @@ Abertas na Etapa 5 da auditoria (16/11/2026). Os textos não são parecer juríd
 Detalhes e prioridades no relatório da auditoria (fora do repositório). Resumo do que segue aberto:
 
 - [ ] **Configurar o envio pelo servidor** antes de publicar: 5 variáveis na Netlify e 2 opções no EmailJS (passo a passo em `emailjs-template.md`). Sem isso o "Enviar pelo site" falha. Dono: Marcelo (11/12/2026).
-- [ ] **Privacidade:** o texto diz que o pedido passa pelo EmailJS; agora passa antes por uma função da Netlify. Conferir se `privacidade.ts` precisa citar (11/12/2026).
+- [x] **Privacidade:** passou a citar a função da Netlify (14/12/2026); falta o advogado ler.
 - [ ] **Etapa 1, segurança.** Feito: `X-Frame-Options`, `frame-ancestors` e CSP bloqueando (11/12/2026). Falta: no painel do EmailJS, restringir ao domínio do site (se o plano permitir) e limitar envios (**não ligar o reCAPTCHA no template sem antes mudar o código**, senão todo envio falha); decidir repositório privado; tirar `'unsafe-inline'`; HSTS e e-mail do domínio quando houver domínio próprio. Dono: Marcelo (painéis) e dev (código).
 - [x] **Etapa 2, pastas e documentação** (16/11/2026): ver `CHANGELOG.md`. Fica para a Etapa 4: completar `docs/DESIGN.md` com a escala de tipografia e o `<Secao>`.
 - [x] **Etapa 3, FrontEnd e BackEnd qualitativo** (16/11/2026): CI no GitHub, `<noscript>`, JSON-LD, `lastmod` no sitemap, seções vazias removidas e aviso de valor estimado no e-mail; ver `CHANGELOG.md`. Ficaram com o Marcelo as quatro linhas de 16/11 em "Configuração e publicação".

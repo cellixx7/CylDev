@@ -63,9 +63,9 @@ export const privacidade: PaginaDeTexto = {
       id: "terceiros",
       titulo: "Por onde os dados passam",
       itens: [
-        "EmailJS: serviço que entrega o formulário do site no meu e-mail. O envio passa pelos servidores dele, que ficam fora do Brasil.",
+        "EmailJS: serviço que entrega o formulário do site no meu e-mail. O pedido passa antes por uma função da Netlify (que confere a prova anti-robô e repassa só os campos do formulário) e depois pelos servidores do EmailJS, que ficam fora do Brasil.",
         "WhatsApp: se você usar o botão do WhatsApp, a mensagem sai do seu aparelho pelo próprio WhatsApp, que tem a política dele.",
-        "Netlify: hospeda o site e pode registrar dados técnicos de acesso, como o endereço IP, conforme a política dela.",
+        "Netlify: hospeda o site, executa a função que recebe o pedido e pode registrar dados técnicos de acesso, como o endereço IP, conforme a política dela.",
         "Gmail: é onde os pedidos chegam e ficam guardados.",
         "As fontes do site ficam no próprio site: nenhuma fonte, estatística ou rastreador de terceiros é carregado.",
         "Links para outros sites (WhatsApp, o repositório do CylBot no GitHub e a ANPD em gov.br) abrem fora deste site; a partir dali valem as regras de cada um.",
