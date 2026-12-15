@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { site } from "../src/content/site";
 import { assistente as t } from "../src/content/textos/assistente";
 import { saber, topicoPorId } from "../src/content/textos/assistenteSaber";
 import { CHAVE_CONVITE_FECHADO } from "../src/shared/lib/assistente/eventos";
@@ -562,6 +563,7 @@ test.describe("assistente: tamanho, botão do Cyl e faixa de aviso (tela larga)"
   });
 
   test("(r5) botão do Cyl ao lado do painel: link para a comunidade, com nome e sem dica visível", async ({ page }) => {
+    test.skip(!site.mostrarComunidade, "Comunidade oculta: o botão não é desenhado");
     await abrir(page);
     const botao = painel(page).getByRole("link", { name: t.conhecerCyldev });
     await expect(botao).toHaveAttribute("href", "/comunidade/");

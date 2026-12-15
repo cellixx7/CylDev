@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { site } from "../../content/site";
 import { comum, negocios } from "../../content/textos";
 import { identificacaoPrestador } from "../lib/prestador";
 import { linkContato } from "../lib/whatsapp";
@@ -17,12 +18,14 @@ const link = "inline-flex min-h-alvo items-center";
 export function Rodape({ ponte, contatoHref = "/#contato", children }: Props) {
   return (
     <footer className="mx-auto max-w-site border-t border-linha px-margem pt-9 pb-14 text-base text-texto-suave">
-      <p className="font-semibold text-texto">
-        {ponte.texto}{" "}
-        <a className="inline-block min-h-alvo leading-[44px]" href={rota(ponte.href)}>
-          {ponte.link}
-        </a>
-      </p>
+      {(site.mostrarComunidade || !ponte.href.startsWith("/comunidade")) && (
+        <p className="font-semibold text-texto">
+          {ponte.texto}{" "}
+          <a className="inline-block min-h-alvo leading-[44px]" href={rota(ponte.href)}>
+            {ponte.link}
+          </a>
+        </p>
+      )}
       {children}
       {/* Identificação de quem vende (Decreto 7.962/2013): nome, CPF ou CNPJ, cidade/UF e e-mail, o que houver em site.prestador. */}
       <p className="m-0" data-prestador>

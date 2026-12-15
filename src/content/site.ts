@@ -46,6 +46,10 @@ export const site = {
   foto: null as string | null,
 
   // Links de seção do menu de Negócios. Desligue (false) para tirar o link do menu enquanto a seção não estiver pronta.
+  // Atalhos para a área Comunidade (Cyl do cabeçalho, botão do chat e chamada do rodapé). `false` os esconde; a página
+  // /comunidade/ continua publicada, só sem link a partir de Negócios. Ligue (true) quando a Comunidade for ao ar.
+  mostrarComunidade: false as boolean,
+
   menuSecoes: { sobre: true, entregas: true, contato: true },
 
   repositorioCylBot: "https://github.com/cellixx7/CylBot" as string | null,

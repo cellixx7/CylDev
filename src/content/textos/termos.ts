@@ -117,7 +117,7 @@ export const termos: PaginaDeTexto = {
       ],
       itens: [
         `Para desistir, basta avisar por escrito, pelo WhatsApp ou por ${email}.`,
-        `Eu devolvo o valor pago, por Pix, em até ${p.devolucao} dias.`,
+        `Eu devolvo o valor pago, por Pix, assim que confirmar o seu aviso e, no máximo, em até ${p.devolucao} dias.`,
         "Eu começo o trabalho logo depois da entrada. Se, dentro dos 7 dias, eu já tiver entregado alguma etapa a seu pedido e você quiser ficar com ela, combinamos por escrito o valor dessa parte. Se não quiser, a devolução é integral e a etapa entregue deixa de poder ser usada.",
       ],
     },

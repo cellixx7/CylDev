@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { assistente as t } from "../../../content/textos/assistente";
+import { site } from "../../../content/site";
 import { negocios } from "../../../content/textos";
 import { Cyl, type ControleCyl } from "../../../shared/components/cyl/Cyl";
 import { focoVisivel } from "../../../shared/estilos";
@@ -12,6 +13,7 @@ import { rota } from "../../../shared/i18n/rota";
  */
 export function BotaoCyldev() {
   const cyl = useRef<ControleCyl>(null);
+  if (!site.mostrarComunidade) return null;
   return (
     <a
       href={rota(negocios.atalhoComunidade.href)}
