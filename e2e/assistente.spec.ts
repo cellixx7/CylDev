@@ -1,8 +1,10 @@
 import type { Page } from "@playwright/test";
+import { site } from "../src/content/site";
 import { assistente as t } from "../src/content/textos/assistente";
 import { saber, topicoPorId } from "../src/content/textos/assistenteSaber";
+import { CHAVE_CONVITE_FECHADO } from "../src/shared/lib/assistente/eventos";
 import { catalogo } from "../src/shared/lib/assistente/conhecimento";
-import { expect, test } from "./apoio";
+import { expect, NOME_FICTICIO, resolverCaptcha, TELEFONE_FICTICIO, TELEFONE_FICTICIO_DIGITOS, test } from "./apoio";
 
 // Assistente Cyl: abre sob demanda, responde só com o conteúdo do site, recusa o que está fora, acolhe mensagem vaga, monta
 // orçamento na conversa e leva ao carrinho. Sem WebGPU (Chromium do teste): vale o motor de regras, que é o caminho de todo mundo.
@@ -33,6 +35,13 @@ async function perguntar(page: Page, texto: string) {
 async function perguntarEEsperar(page: Page, texto: string) {
   await perguntar(page, texto);
   await pronta(page);
+}
+
+/** Antes de o pedido sair pelo chat, resolve o captcha. */
+async function passarCaptcha(page: Page) {
+  const captcha = page.getByTestId("captcha-chat");
+  await resolverCaptcha(captcha);
+  await captcha.getByRole("button", { name: t.captchaEnviar }).click();
 }
 
 test.describe("assistente do chat (funções)", () => {
@@ -266,17 +275,6 @@ test.describe("assistente do chat (memória no navegador)", () => {
     await painel(page).getByRole("button", { name: t.anteriores.voltarConversa }).click();
     await expect(registro(page)).toBeVisible();
   });
-
-  test("(v) TEMPORÁRIO: o botão de copiar põe a conversa na área de transferência", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await abrir(page);
-    await perguntarEEsperar(page, "quanto custa o painel?");
-    await painel(page).getByRole("button", { name: t.copiarTemp.botao }).click();
-    await expect(painel(page).getByRole("button", { name: t.copiarTemp.ok })).toBeVisible();
-    const copiado = await page.evaluate(() => navigator.clipboard.readText());
-    expect(copiado).toContain("Você: quanto custa o painel?");
-    expect(copiado).toContain("Assistente Cyl: ");
-  });
 });
 
 test.describe("assistente do chat (interface e ritmo)", () => {
@@ -301,6 +299,12 @@ test.describe("assistente do chat (interface e ritmo)", () => {
   });
 
   test("(s) convite: aparece no carregamento, some em 5 s, volta a cada 30 s e o x encerra", async ({ page }) => {
+    // Os testes começam com o convite fechado (apoio.ts); aqui ele precisa aparecer.
+    await page.addInitScript((chave) => {
+      if (sessionStorage.getItem("e2e-convite-liberado")) return; // só na primeira página; depois vale o que a pessoa fez
+      sessionStorage.removeItem(chave);
+      sessionStorage.setItem("e2e-convite-liberado", "1");
+    }, CHAVE_CONVITE_FECHADO);
     await page.clock.install();
     await page.goto("/");
     const convite = page.getByTestId("convite-assistente");
@@ -315,6 +319,10 @@ test.describe("assistente do chat (interface e ritmo)", () => {
     await convite.getByRole("button", { name: t.conviteFechar }).click();
     await expect(convite).toHaveCount(0);
     await page.clock.runFor(65_000);
+    await expect(convite).toHaveCount(0);
+    // Fechado vale para a aba: ao recarregar, ele não volta.
+    await page.reload();
+    await page.clock.runFor(1000);
     await expect(convite).toHaveCount(0);
   });
 
@@ -389,6 +397,92 @@ test.describe("assistente do chat (interface e ritmo)", () => {
     await expect(ponto).toBeVisible();
     expect(await ponto.evaluate((el) => getComputedStyle(el).animationName)).toBe("ponto-pula");
     await pular(page).click();
+  });
+});
+
+test.describe("assistente do chat (enviar o pedido)", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("(t) monta dois serviços, mostra o combo e envia o pedido pelo chat, sem passar pelo carrinho", async ({ page, emailjs }) => {
+    await emailjs.ligar();
+    await abrir(page);
+    await perguntarEEsperar(page, "Quero arrumar e montar uma planilha e fazer um painel");
+    await expect(registro(page)).toContainText("Planilha organizada e Painel básico");
+    for (let i = 0; i < 40; i++) {
+      if (await registro(page).getByText(/^Estimativa do pedido/).count()) break;
+      const grupo = registro(page).getByRole("group").last();
+      const pronto = grupo.getByRole("button", { name: t.chips.pronto, exact: true });
+      await grupo.getByRole("button").first().click();
+      await pronta(page);
+      if (await pronto.count()) {
+        await registro(page).getByRole("group").last().getByRole("button", { name: t.chips.pronto, exact: true }).click();
+        await pronta(page);
+      }
+    }
+    await expect(registro(page)).toContainText("Desconto (combo 10%)");
+    await registro(page).getByRole("group").last().getByRole("button", { name: t.envioChips.enviar }).click();
+    await pronta(page);
+    await expect(registro(page)).toContainText(t.envioNome);
+    await perguntarEEsperar(page, NOME_FICTICIO);
+    await perguntarEEsperar(page, "123");
+    await expect(registro(page)).toContainText("WhatsApp, com DDD");
+    expect(emailjs.enviados).toHaveLength(0);
+    await perguntarEEsperar(page, TELEFONE_FICTICIO);
+    await expect(registro(page)).toContainText(t.envioAceite);
+    expect(emailjs.enviados).toHaveLength(0);
+    await registro(page).getByRole("group").last().getByRole("button", { name: t.envioChips.confirmar }).click();
+    await passarCaptcha(page);
+    await expect(registro(page)).toContainText("Pedido enviado");
+    expect(emailjs.enviados).toHaveLength(1);
+    const corpo = emailjs.enviados[0].template_params;
+    expect(corpo.nome).toBe(NOME_FICTICIO);
+    expect(corpo.contato).toBe(TELEFONE_FICTICIO_DIGITOS);
+    expect(corpo.origem).toBe("negocios-assistente");
+    expect(corpo.itens.map((i) => i.titulo)).toEqual(["Planilha organizada", "Painel básico"]);
+    expect(String(corpo.aceite)).toContain("Termos de contratação");
+  });
+
+  test("(u) projeto grande: 'um site grande' oferece enviar a descrição ao Marcelo", async ({ page, emailjs }) => {
+    await emailjs.ligar();
+    await abrir(page);
+    await perguntarEEsperar(page, "to querendo montar um bagulho legal");
+    await perguntarEEsperar(page, "olha, eu acho que um site grande");
+    await expect(registro(page)).toContainText("projeto sob medida");
+    await registro(page).getByRole("group").last().getByRole("button", { name: t.envioChips.enviar }).click();
+    await pronta(page);
+    await perguntarEEsperar(page, NOME_FICTICIO);
+    await perguntarEEsperar(page, TELEFONE_FICTICIO);
+    await registro(page).getByRole("group").last().getByRole("button", { name: t.envioChips.confirmar }).click();
+    await passarCaptcha(page);
+    await expect(registro(page)).toContainText("Pedido enviado");
+    expect(emailjs.enviados).toHaveLength(1);
+    expect(String(emailjs.enviados[0].template_params.observacoes)).toContain("site grande");
+  });
+
+  test("(v) se o envio falhar, o pedido não se perde: WhatsApp e e-mail com o mesmo pedido", async ({ page, emailjs }) => {
+    await emailjs.ligar();
+    await page.route("**/api/enviar", (rota) => rota.fulfill({ status: 500, body: "erro" }));
+    await abrir(page);
+    await perguntarEEsperar(page, "quero um orçamento de planilha");
+    for (let i = 0; i < 20; i++) {
+      if (await registro(page).getByText(/^Estimativa de Planilha organizada:/).count()) break;
+      const grupo = registro(page).getByRole("group").last();
+      const pronto = grupo.getByRole("button", { name: t.chips.pronto, exact: true });
+      await grupo.getByRole("button").first().click();
+      await pronta(page);
+      if (await pronto.count()) {
+        await registro(page).getByRole("group").last().getByRole("button", { name: t.chips.pronto, exact: true }).click();
+        await pronta(page);
+      }
+    }
+    await registro(page).getByRole("group").last().getByRole("button", { name: t.envioChips.enviar }).click();
+    await pronta(page);
+    await perguntarEEsperar(page, NOME_FICTICIO);
+    await perguntarEEsperar(page, TELEFONE_FICTICIO);
+    await registro(page).getByRole("group").last().getByRole("button", { name: t.envioChips.confirmar }).click();
+    await passarCaptcha(page);
+    await expect(registro(page)).toContainText(t.envioFalhou);
+    await expect(painel(page).getByRole("link", { name: t.acoes.whatsapp }).last()).toBeVisible();
   });
 });
 
@@ -469,6 +563,7 @@ test.describe("assistente: tamanho, botão do Cyl e faixa de aviso (tela larga)"
   });
 
   test("(r5) botão do Cyl ao lado do painel: link para a comunidade, com nome e sem dica visível", async ({ page }) => {
+    test.skip(!site.mostrarComunidade, "Comunidade oculta: o botão não é desenhado");
     await abrir(page);
     const botao = painel(page).getByRole("link", { name: t.conhecerCyldev });
     await expect(botao).toHaveAttribute("href", "/comunidade/");

@@ -77,3 +77,32 @@ Relatório completo em [`../auditorias/conformidade-legal.md`](../auditorias/con
 
 - A seção "O que fica no seu navegador" da `privacidade.ts` deixou de dizer que a conversa com o Assistente Cyl "não é guardada": ela agora fica no `localStorage` (só neste aparelho, sem rede), volta ao recarregar, alimenta a lista de conversas anteriores e some quando a pessoa limpa os dados do site. O aviso do chat e a resposta "você é uma IA?" foram alinhados. A data de `versoes.ts` (`privacidade`) já era 23/11/2026, então não mudou. Conteúdo digitado no chat pode ser dado pessoal da própria pessoa; fica só no aparelho dela, e o Marcelo não o recebe. Para o advogado: confirmar se a redação basta ou se vale um botão "apagar conversas" (hoje não há, por pedido do Marcelo).
 - O `localStorage` deixou de ser só "tema": a afirmação de que o armazenamento local é só o tema e o carrinho, nas auditorias antigas (`auditorias/`), vale para a data delas.
+
+## Privacidade cita a função da Netlify (14/12/2026)
+
+- `privacidade.ts` (seção "Por onde os dados passam"): o pedido agora passa por uma função da Netlify, que confere a prova anti-robô e repassa só os campos do formulário ao EmailJS; a Netlify também executa essa função. Nenhum dado novo é coletado. Data de `versoes.ts` (`privacidade`) trocada para 14/12/2026. Texto não é parecer jurídico; entra na revisão do advogado.
+- Links dinâmicos do Assistente, do Sobre e do modal do Sobre passaram a avisar "abre em nova aba" ao leitor de tela (`AvisoNovaAba`).
+
+## Revisão de termos e privacidade e Comunidade oculta (15/12/2026)
+
+Revisão feita sem advogado, lendo `termos.ts` e `privacidade.ts` de ponta a ponta. Nada aqui é parecer jurídico.
+
+**Mudança no texto (Termos, versão de 15/12/2026 em `versoes.ts`)**
+
+- Desistência em 7 dias: a devolução passou de "em até 10 dias" para "assim que confirmar o seu aviso e, no máximo, em até 10 dias". O CDC (art. 49, parágrafo único) manda devolver os valores "de imediato"; um prazo fixo de 10 dias sozinho ficava mais fraco do que a lei. A âncora `#arrependimento` não mudou. Privacidade não mudou (data de 14/12/2026 segue).
+
+**Conferido e deixado como está (confirmar com advogado)**
+
+- Garantia de 90 dias citando o art. 26 do CDC: vale para serviço durável; para defeito oculto a contagem começa quando ele aparece (art. 26, §3º). O texto é mais curto que a lei, mas não tira direito (há a frase final de "nada tira direito do CDC").
+- Propriedade: a cessão do que foi entregue vai por escrito porque a proposta (item 8 de `MODELO-PROPOSTA.md`) incorpora os Termos. Usar sempre a proposta por escrito.
+- Limites de responsabilidade: para consumidor, a cláusula de "serviços de terceiros que saírem do ar" pode ser questionada (CDC, art. 51, I). Fica protegida só pela frase final; vale o advogado olhar.
+- Desistência com etapa já entregue: continua voluntária (o cliente escolhe ficar com a etapa e pagar por ela). Se não quiser, devolução integral. É o primeiro ponto para o advogado.
+- Privacidade: bases legais (art. 7º, II, V, VI, IX) e transferência internacional (art. 33, IX) conferem. Prazo de 15 dias para o titular é o teto da declaração completa (art. 19, II); confirmação e acesso simplificado podem ser exigidos "imediatamente". Faltam, por escolha de simplicidade, os direitos de oposição (art. 18, §2º) e de revisão de decisão automatizada (art. 20; o assistente é motor de regras e não decide nada sobre a pessoa). Menores de idade não são tratados.
+
+**Horas provisórias**
+
+- Os bots (essencial, com IA) e o sistema sob medida seguem com `horasProvisorias: true`: o site mostra "prazo a combinar" e não calcula prazo. Continua dependendo de o Marcelo confirmar as horas; nada foi inventado.
+
+**Comunidade oculta**
+
+- `site.mostrarComunidade = false` (`site.ts`) esconde o Cyl do cabeçalho, o botão do chat e a chamada "Quer ver a Comunidade" do rodapé das páginas de Negócios. A página `/comunidade/` continua publicada, sem link. Resta um link no guia de escolha ("Quero um bot" → `/comunidade/#bots`) e menções no Assistente Cyl; ligar a flag quando a Comunidade for ao ar.

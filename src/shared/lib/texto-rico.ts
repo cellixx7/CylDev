@@ -5,9 +5,9 @@ export type ParteTexto = { texto: string; href?: string };
 
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
-/** Só endereços do próprio site (`/...`, `#...`), `https://`, `mailto:` e `tel:` viram link. */
+/** Só endereços do próprio site (`/...`, `#...`; `//` e `/\` são recusados, pois o navegador os lê como outro site), `https://`, `mailto:` e `tel:` viram link. */
 export function hrefSeguro(href: string): boolean {
-  return /^(\/(?!\/)|#|https:\/\/|mailto:|tel:)/.test(href);
+  return /^(\/(?![/\\])|#|https:\/\/|mailto:|tel:)/.test(href);
 }
 
 /** Divide o texto em trechos simples e links. Link com endereço fora da lista segura sai como texto. */

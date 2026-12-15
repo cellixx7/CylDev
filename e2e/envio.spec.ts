@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 import { site } from "../src/content/site";
-import { orcamento as t, versoes } from "../src/content/textos";
+import { formulario, orcamento as t, versoes } from "../src/content/textos";
 import { TEMPO_MINIMO_MS } from "../src/shared/lib/emailjs";
 import { dadosEmailPedido, montarPedido, NAO_RESPONDEU } from "../src/shared/lib/pedido";
 import { ERRO_TELEFONE } from "../src/shared/lib/telefone";
@@ -8,7 +8,6 @@ import {
   barraCarrinho,
   card,
   carrinhoSalvo,
-  emailjsEfetivo,
   emailjsRealConfigurado,
   expect,
   iconeCarrinho,
@@ -17,6 +16,7 @@ import {
   NOME_FICTICIO,
   opcao,
   painelCarrinho,
+  resolverCaptcha,
   TELEFONE_FICTICIO,
   TELEFONE_FICTICIO_DIGITOS,
   test,
@@ -73,7 +73,6 @@ test.describe("5. envio pelo site: antes e depois dos 3 s", () => {
     await page.clock.install({ time: INICIO });
     await page.clock.pauseAt(new Date(INICIO.getTime() + 60_000));
     await page.goto("/");
-    emailjs.conferir();
 
     await abrirCarrinhoComPedido(page);
     await expect(enviar(page)).toBeDisabled();
@@ -83,6 +82,7 @@ test.describe("5. envio pelo site: antes e depois dos 3 s", () => {
     // Enter num campo antes da hora: nada é enviado e nada é descartado.
     await campoNome(page).fill(NOME_FICTICIO);
     await campoWhatsapp(page).fill(TELEFONE_FICTICIO);
+    await resolverCaptcha(painelCarrinho(page));
     await campoWhatsapp(page).press("Enter");
     await expect(page).not.toHaveURL(/obrigado/);
     expect(emailjs.enviados).toHaveLength(0);
@@ -109,7 +109,6 @@ test.describe("5. envio pelo site: corpo enviado, isca e falha", () => {
     await emailjs.ligar();
     await page.clock.install({ time: INICIO });
     await page.goto("/");
-    emailjs.conferir();
   });
 
   test("depois dos 3 s envia o pedido por serviço, vai para /obrigado/ e limpa o carrinho", async ({ page, emailjs }) => {
@@ -120,6 +119,7 @@ test.describe("5. envio pelo site: corpo enviado, isca e falha", () => {
     await painelCarrinho(page).getByLabel(t.carrinho.observacoes).fill(observacao);
     await campoNome(page).fill(NOME_FICTICIO);
     await campoWhatsapp(page).fill(TELEFONE_FICTICIO);
+    await resolverCaptcha(painelCarrinho(page));
     expect(await carrinhoSalvo(page)).toMatchObject({ ids: [ID] });
 
     await enviar(page).click();
@@ -128,9 +128,7 @@ test.describe("5. envio pelo site: corpo enviado, isca e falha", () => {
     expect(emailjs.enviados).toHaveLength(1);
     const corpo = emailjs.enviados[0];
     // Comparações em booleano: com ids reais, eles não vão para o log.
-    expect(corpo.service_id === emailjsEfetivo.serviceId, "service_id").toBe(true);
-    expect(corpo.template_id === emailjsEfetivo.templateId, "template_id").toBe(true);
-    expect(corpo.user_id === emailjsEfetivo.publicKey, "user_id").toBe(true);
+    expect(corpo.prova).toEqual({ token: "teste", resposta: 0 });
 
     const p = corpo.template_params;
     expect(p.nome).toBe(NOME_FICTICIO);
@@ -149,7 +147,7 @@ test.describe("5. envio pelo site: corpo enviado, isca e falha", () => {
     expect(linhas).toContain(`${pergunta.texto} ${escolha.rotulo}`);
     expect(linhas.filter((l) => l.endsWith(NAO_RESPONDEU))).toHaveLength(servico.perguntas.length - 1);
     expect(String(p.total)).toContain("R$");
-    expect(p.mensagem, "com itens, o pedido não se repete em `mensagem`").toBe("");
+    expect(p.mensagem, "com itens, `mensagem` leva o resumo em texto simples").toMatch(/^Resumo do pedido:\n- /);
 
     // O corpo é exatamente o que a lib monta para o mesmo pedido (tela e e-mail não divergem).
     const esperado = dadosEmailPedido(
@@ -171,11 +169,34 @@ test.describe("5. envio pelo site: corpo enviado, isca e falha", () => {
     await expect(barraCarrinho(page)).toHaveCount(0);
   });
 
+  test("captcha: sem marcar não envia; recusado pelo servidor, avisa e pede outro; depois envia", async ({ page, emailjs }) => {
+    await abrirCarrinhoComPedido(page);
+    await page.clock.fastForward(TEMPO_MINIMO_MS + 1000);
+    await campoNome(page).fill(NOME_FICTICIO);
+    await campoWhatsapp(page).fill(TELEFONE_FICTICIO);
+    const alerta = (texto: string) => painelCarrinho(page).getByRole("alert").filter({ hasText: texto });
+    await enviar(page).click();
+    await expect(alerta(formulario.captchaMarque)).toBeVisible();
+    expect(emailjs.enviados).toHaveLength(0);
+
+    await page.route("**/api/enviar", (rota) => rota.fulfill({ status: 403 }), { times: 1 });
+    await resolverCaptcha(painelCarrinho(page));
+    await enviar(page).click();
+    await expect(alerta(formulario.captchaVenceu)).toBeVisible();
+    await expect(page).not.toHaveURL(/obrigado/);
+
+    await resolverCaptcha(painelCarrinho(page));
+    await enviar(page).click();
+    await expect(page).toHaveURL(/\/obrigado\/$/);
+    expect(emailjs.enviados).toHaveLength(1);
+  });
+
   test("isca preenchida: finge sucesso, não envia nada e não limpa o carrinho", async ({ page, emailjs }) => {
     await abrirCarrinhoComPedido(page);
     await page.clock.fastForward(TEMPO_MINIMO_MS + 1000);
     await campoNome(page).fill(NOME_FICTICIO);
     await campoWhatsapp(page).fill(TELEFONE_FICTICIO);
+    await resolverCaptcha(painelCarrinho(page));
     // Um robô preenche todo campo que encontra, inclusive o escondido.
     await painelCarrinho(page)
       .locator('input[name="site_empresa"]')
@@ -197,11 +218,12 @@ test.describe("5. envio pelo site: corpo enviado, isca e falha", () => {
   });
 
   test("falha da API: mostra o aviso com WhatsApp e e-mail e mantém o carrinho", async ({ page }) => {
-    await page.route("https://api.emailjs.com/**", (rota) => rota.fulfill({ status: 500, body: "erro" }));
+    await page.route("**/api/enviar", (rota) => rota.fulfill({ status: 500, body: "erro" }));
     await abrirCarrinhoComPedido(page);
     await page.clock.fastForward(TEMPO_MINIMO_MS + 1000);
     await campoNome(page).fill(NOME_FICTICIO);
     await campoWhatsapp(page).fill(TELEFONE_FICTICIO);
+    await resolverCaptcha(painelCarrinho(page));
     await enviar(page).click();
     await expect(painelCarrinho(page).getByRole("alert").filter({ hasText: t.carrinho.falhou })).toBeVisible();
     const mail = painelCarrinho(page).getByRole("alert").locator('a[href^="mailto:"]');
@@ -216,11 +238,11 @@ test.describe("6. telefone do pedido", () => {
     await emailjs.ligar();
     await page.clock.install({ time: INICIO });
     await page.goto("/");
-    emailjs.conferir();
     await abrirCarrinhoComPedido(page);
     await page.clock.fastForward(TEMPO_MINIMO_MS + 1000);
     await expect(enviar(page)).toBeEnabled();
     await campoNome(page).fill(NOME_FICTICIO);
+    await resolverCaptcha(painelCarrinho(page));
   });
 
   test("vazio: o navegador barra o envio no campo obrigatório", async ({ page, emailjs }) => {

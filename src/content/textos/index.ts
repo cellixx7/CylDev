@@ -26,3 +26,4 @@ export { comunidade } from "./comunidade";
 export { naoEncontrado, obrigado, paginaDeTexto } from "./paginas";
 export { versoes } from "./versoes";
 export type { BlocoTexto, PaginaDeTexto, SecaoTexto } from "./tipos";
+export { tarefasRapidas } from "./tarefasRapidas";

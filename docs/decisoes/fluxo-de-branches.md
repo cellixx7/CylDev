@@ -28,3 +28,13 @@ Para ver a página de um PR, rode `npm run build && npm run preview` (ou `npm ru
 ## Aviso
 
 Uma build é pulada só se o `ignore` estiver na branch que a Netlify lê. PRs e branches antigos (ex.: `commit_*` já abertos) que ainda não têm esta mudança continuam com preview até receberem `develop` atualizada ou terem o preview desligado no painel (passo 1).
+
+## 08/12/2026: preview da develop
+
+**Decisão.** A `develop` passa a ser construída pela Netlify (branch deploy), para conferir a versão num endereço público antes de ela ir para a `main`. O `ignore` do `netlify.toml` agora pula tudo, menos `production` (`main`) e a branch `develop`. PRs e branches `commit_*` seguem sem build.
+
+**Idiomas no preview.** O contexto `develop` define `IDIOMA_TESTE` (hindi, árabe, bengali, russo e urdu), então o preview mostra os dez idiomas mesmo com `ativos.json` só com os cinco no ar. A produção não usa `IDIOMA_TESTE`.
+
+**Custo.** Cada push na `develop` gasta um build. Se o crédito apertar, junte vários PRs antes de fundir na `develop` ou volte o `ignore` ao de antes.
+
+**No painel da Netlify (não é feito pelo repositório).** Site configuration > Build & deploy > Continuous deployment > Branches and deploy contexts > Branch deploys: "Let me add individual branches" e incluir `develop`. O endereço sai como `develop--cyldev.netlify.app`.

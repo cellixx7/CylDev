@@ -113,17 +113,6 @@
     }
   }
 
-  /* Barra de destaque: cresce da esquerda. */
-  .barra {
-    transform-origin: left;
-    animation: barra 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
-  }
-  @keyframes barra {
-    from {
-      transform: scaleX(0);
-    }
-  }
-
   /* Botões com puxão magnético: o script só grava --mx e --my. */
   [data-magnetico] {
     transform: translate(var(--mx, 0px), var(--my, 0px));
@@ -209,19 +198,6 @@
       }
       to {
         clip-path: inset(0 0 0 0);
-      }
-    }
-
-    /* Barra de destaque de cada seção cresce com o scroll. */
-    .revela-barra {
-      transform-origin: left;
-      animation: revela-barra linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-    @keyframes revela-barra {
-      from {
-        transform: scaleX(0);
       }
     }
   }

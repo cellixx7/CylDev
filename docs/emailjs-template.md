@@ -10,7 +10,7 @@ O site manda só texto simples; a aparência do e-mail fica no template, dentro 
 | `preferencia` | "WhatsApp" ou "E-mail" | (obrigatório) |
 | `contato` | WhatsApp (só dígitos, com 55) ou e-mail | (obrigatório) |
 | `assunto` | No carrinho: "Pedido: A + B", com os nomes dos serviços | "Contato pelo site" |
-| `mensagem` | Texto livre. **Vai vazia quando há `itens`** (o pedido já vai separado em `itens`, `total` e `observacoes`, sem repetir); sem itens (Comunidade, contato simples), é o conteúdo da mensagem. O WhatsApp continua com o pedido completo | vazio |
+| `mensagem` | Com `itens`: **resumo do pedido em texto simples** (serviço e valor, total, observações e aceite), para o pedido chegar mesmo que o bloco de lista quebre. Sem itens (Comunidade, contato simples): o conteúdo da mensagem. O WhatsApp continua com o pedido completo | (obrigatório) |
 | `origem` | De onde veio (ex.: `negocios-carrinho`) | (obrigatório) |
 | `pacote` | Nomes dos serviços, separados por vírgula | "—" |
 | `tamanho` | Legado da calculadora antiga | "—" |
@@ -29,7 +29,7 @@ Cada objeto de `itens`:
 
 ## Sugestão de template
 
-A confirmar no painel do EmailJS: a sintaxe de lista (`{{#itens}} ... {{/itens}}`) é a dos templates dinâmicos do EmailJS, e não foi testada com uma conta real (o `templateId` e a `publicKey` ainda não existem em `site.ts`). Atenção: como `mensagem` não repete mais o pedido, se a lista não renderizar o e-mail do carrinho chega sem os itens; teste um envio real antes de divulgar. (O `templateId` e a `publicKey` já estão em `site.ts`; o que falta é o teste real.)
+Conferido num envio real em 23/11/2026: a lista `{{#itens}}`, o total, as observações e o aviso de valor chegam certos. O `{{aceite}}` ainda não estava no template do painel (o aceite chega dentro do resumo em `{{mensagem}}`).
 
 Assunto do e-mail: `{{assunto}}`
 
@@ -60,3 +60,23 @@ Corpo (HTML):
 `{{aceite}}` (desde a Etapa 5 da auditoria, 16/11/2026) também precisa ser acrescentado à mão no template do painel. É o registro de que o cliente enviou o pedido vendo o aviso dos Termos e da privacidade; guarde o e-mail junto com a proposta.
 
 `white-space: pre-line` mantém as quebras de linha de `respostas`, `observacoes` e `mensagem`. Use chaves duplas (`{{ }}`), que escapam o que o cliente digitou; não use chaves triplas nesses campos.
+
+## Configuração do envio (Netlify e EmailJS)
+
+O site chama `/api/enviar` (função em `netlify/functions/`), que confere o captcha e só então chama o EmailJS. Nenhum id vai no JavaScript do site.
+
+**1. Na Netlify** (Site configuration > Environment variables), antes de publicar:
+
+| Variável | Onde pegar |
+| --- | --- |
+| `EMAILJS_SERVICE_ID` | EmailJS > Email Services |
+| `EMAILJS_TEMPLATE_ID` | EmailJS > Email Templates |
+| `EMAILJS_PUBLIC_KEY` | EmailJS > Account > API keys |
+| `EMAILJS_PRIVATE_KEY` | EmailJS > Account > API keys |
+| `CAPTCHA_SECRET` | invente: um texto aleatório longo (ex.: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`) |
+
+**2. No EmailJS** (Account > Security): ligar o uso da API por aplicações que não são navegador. Sem isso a função recebe 403.
+
+**3. Só depois que a versão nova estiver na `main`:** no mesmo lugar, exigir a chave privada ("Use Private Key"). Os ids antigos continuam no histórico do repositório, que é público, e é essa opção que os deixa inúteis. Ligada antes da hora, o site antigo para de enviar.
+
+No `npm run dev` e no `npm run preview` as funções não rodam (o formulário mostra WhatsApp e e-mail). Para testar o envio localmente: `npx netlify dev`, com as variáveis num `.env` que não é versionado.

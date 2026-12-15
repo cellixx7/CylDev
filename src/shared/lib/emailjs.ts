@@ -1,6 +1,12 @@
 import { site } from "../../content/site";
 
-const ENDPOINT = "https://api.emailjs.com/api/v1.0/email/send";
+const ENDPOINT = "/api/enviar";
+
+/** Token do desafio e o número que o navegador achou. Quem confere é o servidor. */
+export type Prova = { token: string; resposta: number };
+
+/** O servidor recusou a prova (errada ou vencida): é preciso um desafio novo. */
+export class CaptchaRecusado extends Error {}
 
 /** Tempo mínimo entre abrir a página e enviar. Bots costumam enviar na hora. */
 export const TEMPO_MINIMO_MS = 3000;
@@ -20,7 +26,7 @@ export type DadosContato = {
   preferencia: "whatsapp" | "email";
   contato: string;
   assunto: string;
-  /** Texto livre. Com `itens` no envio, ele não é enviado (o pedido já vai em `itens`, `total` e `observacoes`). */
+  /** Texto livre. Com `itens` no envio, no lugar dele vai um resumo do pedido (`resumoDoPedido`). */
   mensagem: string;
   origem: string;
   /** Dados da calculadora, em texto. Sem calculadora, o envio usa "—". */
@@ -42,8 +48,8 @@ export type DadosContato = {
 /** Valor enviado quando o pedido não vem da calculadora. */
 export const SEM_DADO = "—";
 
-export function emailjsConfigurado(cfg = site.emailjs): boolean {
-  return Boolean(cfg.serviceId && cfg.templateId && cfg.publicKey);
+export function emailjsConfigurado(): boolean {
+  return site.envioPeloSite;
 }
 
 /** Sinais de spam: isca preenchida ou envio rápido demais. */
@@ -52,26 +58,35 @@ export function pareceSpam(isca: string, abertoEm: number, agora = Date.now()): 
 }
 
 /**
- * Envia pela API REST do EmailJS, sem dependência extra.
+ * Resumo do pedido em texto simples, enviado em `mensagem`: se o bloco de lista do template quebrar,
+ * o pedido ainda chega. Leva o aceite junto, para o registro não depender de um campo próprio no template.
+ */
+export function resumoDoPedido(dados: DadosContato): string {
+  const linhas = ["Resumo do pedido:", ...(dados.itens ?? []).map((i) => `- ${i.titulo}: ${i.valor}`)];
+  if (dados.total && dados.total !== SEM_DADO) linhas.push(`Total: ${dados.total}`);
+  if (dados.observacoes && dados.observacoes !== SEM_DADO) linhas.push(`Observações: ${dados.observacoes}`);
+  if (dados.aceite) linhas.push(dados.aceite);
+  return linhas.join("\n");
+}
+
+/**
+ * Envia pela função do site, que confere o captcha e chama o EmailJS.
  * Os parâmetros precisam ter os mesmos nomes no template do EmailJS.
  */
-export async function enviarContato(dados: DadosContato, cfg = site.emailjs): Promise<void> {
-  if (!emailjsConfigurado(cfg)) throw new Error("EmailJS sem configuração.");
+export async function enviarContato(dados: DadosContato, prova: Prova): Promise<void> {
+  if (!emailjsConfigurado()) throw new Error("Envio pelo site desligado.");
   const resposta = await fetch(ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      service_id: cfg.serviceId,
-      template_id: cfg.templateId,
-      user_id: cfg.publicKey,
-      template_params: {
+      prova,
+      params: {
         nome: dados.nome,
         preferencia: dados.preferencia === "whatsapp" ? "WhatsApp" : "E-mail",
         contato: dados.contato,
         assunto: dados.assunto || "Contato pelo site",
-        // Com itens, o pedido já vai separado em `itens`, `total` e `observacoes`: repetir tudo aqui duplicaria o e-mail.
-        // Sem itens (Comunidade, contato simples), a mensagem continua sendo o conteúdo.
-        mensagem: (dados.itens ?? []).length > 0 ? "" : dados.mensagem,
+        // Com itens, vai um resumo curto (o detalhe está em `itens`). Sem itens (Comunidade, contato simples), a mensagem é o conteúdo.
+        mensagem: (dados.itens ?? []).length > 0 ? resumoDoPedido(dados) : dados.mensagem,
         origem: dados.origem,
         pacote: dados.pacote || SEM_DADO,
         tamanho: dados.tamanho || SEM_DADO,
@@ -89,5 +104,6 @@ export async function enviarContato(dados: DadosContato, cfg = site.emailjs): Pr
       },
     }),
   });
-  if (!resposta.ok) throw new Error(`EmailJS respondeu ${resposta.status}.`);
+  if (resposta.status === 403) throw new CaptchaRecusado("Captcha recusado.");
+  if (!resposta.ok) throw new Error(`O envio respondeu ${resposta.status}.`);
 }

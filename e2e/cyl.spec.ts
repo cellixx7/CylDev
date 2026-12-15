@@ -1,3 +1,4 @@
+import { site } from "../src/content/site";
 import { negocios } from "../src/content/textos";
 import { expect, test } from "./apoio";
 
@@ -6,7 +7,15 @@ import { expect, test } from "./apoio";
 const atalho = negocios.atalhoComunidade;
 
 test.describe("Cyl no header", () => {
+  test("com a Comunidade oculta (site.mostrarComunidade), não há atalho no cabeçalho nem chamada no rodapé", async ({ page }) => {
+    test.skip(site.mostrarComunidade, "Comunidade visível: valem os testes do atalho");
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: atalho.rotulo })).toHaveCount(0);
+    await expect(page.locator('a[href^="/comunidade"]')).toHaveCount(0);
+  });
+
   test("acena ao carregar, sem nuvem nem dica, e o link continua levando à comunidade", async ({ page }) => {
+    test.skip(!site.mostrarComunidade, "Comunidade oculta");
     await page.goto("/");
     const link = page.getByRole("link", { name: atalho.rotulo });
     await expect(link).toHaveAttribute("href", atalho.href);

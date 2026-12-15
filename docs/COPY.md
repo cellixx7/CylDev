@@ -12,7 +12,7 @@ Versão 2, com as respostas de 02/11. Fonte dos textos em `src/content/textos/` 
 
 ### Apresentação
 
-- No site hoje (16/11/2026, Etapa 4 da auditoria): acima do título, "Marcelo Vaz"; título (`h1`) "Transformo a sua planilha bagunçada em um painel."; subtítulo "Ele mostra o que vende, o que encalha e o que está acabando. Também crio a página do seu negócio e sistemas completos na internet."; botões "Realize seu orçamento", "Chamar no WhatsApp" (só no celular) e "Como funciona?". Fonte: `negocios.apresentacao`. As linhas abaixo são a versão 2, anterior.
+- No site hoje (16/11/2026, Etapa 4 da auditoria): acima do título, "Marcelo Vaz"; título (`h1`) "Transformo a sua planilha bagunçada em um painel."; subtítulo "Ele mostra o que vende, o que encalha e o que está acabando. Também crio a página do seu negócio e sistemas sob medida."; botões "Montar meu orçamento", "Chamar no WhatsApp" (só no celular) e "Como funciona?". Fonte: `negocios.apresentacao`. As linhas abaixo são a versão 2, anterior.
 - Título: "Eu organizo a sua planilha e construo painéis para você ver como o seu negócio está indo."
 - Texto: "Meu nome é Marcelo e sou desenvolvedor de sistemas e sites. Pego a planilha que você já usa para vendas, estoque ou caixa, deixo ela em ordem e entrego um painel com os números que importam para você. Também faço páginas para apresentar o seu negócio."
 - Botões: "Chamar no WhatsApp", "Ver preços"

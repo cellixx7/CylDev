@@ -6,6 +6,39 @@ Formato: `## AAAA-MM-DD: título curto (PR #n)` e, embaixo, só o que o visitant
 
 ## Não publicado
 
+### Comunidade oculta e Termos
+
+- Cyl do cabeçalho, botão do chat e chamada do rodapé para a Comunidade ficam escondidos (`site.mostrarComunidade`, hoje `false`). A página `/comunidade/` segue publicada, sem link.
+- Termos (versão de 15/12/2026): na desistência em 7 dias, a devolução vem "assim que eu confirmar o aviso" e, no máximo, em até 10 dias.
+
+### Envio de pedidos e segurança
+
+- Antes de enviar (carrinho, formulário de contato e chat), a pessoa marca "Não sou um robô": o navegador resolve uma prova de trabalho e o servidor confere.
+- O envio passa por uma função da Netlify; os ids do EmailJS saem do JavaScript do site e ficam nas variáveis da Netlify (`docs/emailjs-template.md`).
+- O e-mail do pedido leva também um resumo em texto simples (serviços, valores, total, observações e aceite), para o pedido chegar mesmo que a lista do template quebre.
+- A Content-Security-Policy deixa de ser só de teste e passa a bloquear; ganha `frame-ancestors 'none'`.
+- Sai o botão temporário "Copiar conversa" do chat.
+- A `main` passa a exigir o check `verificar` no GitHub.
+
+### Tarefas rápidas na home
+
+- Nova seção "Tarefas rápidas" em Negócios, com quatro serviços pequenos: limpar planilha, consertar um problema no site, ligar formulário a uma planilha e tirar dados de PDF ou e-mail. Em português não mostra valor em reais ("valor fechado por escrito antes de pagar"); nos outros idiomas mostra o valor de partida em dólar (US$ 29, 39 e 49). Veio da página `/en/` avulsa, que não foi mesclada (o sistema de idiomas já gera `/en/`). Texto em `src/content/textos/tarefasRapidas.ts`; decisão em `docs/decisoes/idiomas.md`.
+
+### Site em vários idiomas
+
+- Botão de idioma ao lado do botão de tema, com os idiomas no ar (hoje: português, inglês, espanhol, francês e chinês). Cada idioma tem o seu endereço (`/en/`, `/es/`, `/fr/`, `/zh/`); o português fica na raiz, sem prefixo.
+- Primeira visita: o site abre no idioma do navegador; se não for um dos idiomas do site, abre em inglês. A escolha pelo botão fica salva no aparelho (`localStorage`) e vale nas próximas visitas. Robôs de busca não são redirecionados.
+- Tudo é traduzido: menus, páginas, orçamento, formulário, erros, página de agradecimento e 404. Os textos jurídicos (Termos, Privacidade, Perguntas, Acessibilidade) continuam só em português nos outros idiomas, com um aviso de que vale a versão em português.
+- O Assistente Cyl (chat) continua só em português; nos outros idiomas o botão dele não aparece.
+- SEO: `hreflang`, `x-default` (inglês), canonical por idioma e sitemap com as versões alternativas.
+- Como funciona e como acrescentar um idioma ou um texto: `docs/decisoes/idiomas.md`.
+
+### Assistente Cyl: entende melhor e envia o pedido pelo chat
+
+- Lembra o serviço que a pessoa acabou de dizer, entende "pros dois", "a gente acabou de falar" e "site grande"/"site com curso" (projeto sob medida, sem preço inventado).
+- Orçamento de vários serviços na mesma conversa, com o desconto do combo no resumo.
+- Botão "Enviar pedido ao Marcelo": pede nome e WhatsApp, mostra o aviso de Termos e Privacidade e envia o pedido sem passar pelo carrinho (mesmo envio do carrinho; se falhar, mostra WhatsApp e e-mail).
+
 ### SEO: o site passa a se apresentar como CylDev
 
 - Título e descrição da home agora dizem "CylDev" e o que é feito (ajuste de planilha, painel, site ou landing page). Antes só o nome "Marcelo Vaz" aparecia, e quem busca "cyldev" não encontrava a marca no título.

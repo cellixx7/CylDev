@@ -14,7 +14,7 @@ export function CabecalhoNegocios() {
       temaPadrao="claro"
       marca={site.nome}
       links={linksDoMenu}
-      centro={<ControleComunidade {...negocios.atalhoComunidade} />}
+      centro={site.mostrarComunidade ? <ControleComunidade {...negocios.atalhoComunidade} /> : undefined}
     />
   );
 }

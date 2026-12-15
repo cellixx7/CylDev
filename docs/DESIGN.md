@@ -29,7 +29,7 @@ Use sempre os tokens (`bg-fundo`, `text-texto-suave`, `border-linha`...), nunca 
 | `texto` | texto principal | `#0c1226` | `#e9edf8` |
 | `texto-suave` | texto secundário, legendas | `#4b5368` | `#9ba4bd` |
 | `linha` | bordas e divisórias | `#cfd5e2` | `#252c47` |
-| `destaque` | acento (cobalto): botão cheio, barra de título, links | `#1a3fe0` | `#6c8cff` |
+| `destaque` | acento (cobalto): botão cheio, links | `#1a3fe0` | `#6c8cff` |
 | `destaque-texto` | texto sobre `destaque` | `#ffffff` | `#060919` |
 | `realce` | hover e fundo de item ativo | `#e3e8f5` | `#181f3a` |
 | `foco` | contorno de foco do teclado | `#0c1226` | `#e9edf8` |
@@ -94,7 +94,7 @@ Escala única, em tokens no `@theme` de `tailwind.css`. Use só as classes abaix
 
 ## Padrão de seção
 
-Toda seção da home usa o componente `<Secao>` (`src/shared/components/Secao.tsx`), que já traz largura (`max-w-hero`), margem lateral, respiro (`pt-14 pb-14`), `scroll-mt-24` (o título não fica embaixo do cabeçalho fixo), a barra de destaque, o `h2` ligado ao `aria-labelledby` e a intro na largura de leitura:
+Toda seção da home usa o componente `<Secao>` (`src/shared/components/Secao.tsx`), que já traz largura (`max-w-hero`), margem lateral, respiro (`pt-14 pb-14`), `scroll-mt-24` (o título não fica embaixo do cabeçalho fixo), o `h2` ligado ao `aria-labelledby` e a intro na largura de leitura:
 
 ```tsx
 <Secao id="entregas" titulo="Do pedido à entrega" intro="Intro curta, opcional.">

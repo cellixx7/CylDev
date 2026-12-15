@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { site } from "../../../content/site";
 import { negocios, type DestaqueSobre } from "../../../content/textos";
 import { Avatar } from "../../../shared/components/Avatar";
+import { AvisoNovaAba } from "../../../shared/components/AvisoNovaAba";
 import { Secao } from "../../../shared/components/Secao";
 import { botao } from "../../../shared/estilos";
 import { DestaqueSobre as Destaque } from "./DestaqueSobre";
@@ -78,6 +79,7 @@ export function Sobre() {
             {...(destino.externo ? { target: "_blank", rel: "noopener" } : {})}
           >
             {t.botaoOrcamento}
+            {destino.externo && <AvisoNovaAba />}
           </a>
         </div>
         {temLado && (

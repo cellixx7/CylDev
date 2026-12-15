@@ -3,10 +3,12 @@ import { site } from "../../../content/site";
 import { formulario as tf, orcamento } from "../../../content/textos";
 import { botao, botaoCheio } from "../../../shared/estilos";
 import { limparCarrinho } from "../../../shared/lib/carrinho-persistencia";
-import { emailjsConfigurado, enviarContato, pareceSpam, TEMPO_MINIMO_MS } from "../../../shared/lib/emailjs";
+import { CaptchaRecusado, emailjsConfigurado, enviarContato, pareceSpam, TEMPO_MINIMO_MS } from "../../../shared/lib/emailjs";
 import { validarTelefone } from "../../../shared/lib/telefone";
 import { dadosEmailPedido, linkEmailPedido, linkWhatsappPedido, type Pedido } from "../../../shared/lib/pedido";
 import { AvisoNovaAba } from "../../../shared/components/AvisoNovaAba";
+import { CampoCaptcha, useCaptcha } from "../../../shared/components/Captcha";
+import { rota } from "../../../shared/i18n/rota";
 
 const t = orcamento.carrinho;
 const origem = "negocios-carrinho";
@@ -38,6 +40,7 @@ export function useEnvioPedido(pedido: Pedido) {
   // O botão só habilita depois dos 3 s: quem usa o site de verdade nunca cai no descarte silencioso.
   const [liberado, setLiberado] = useState(false);
   const [erroTelefone, setErroTelefone] = useState("");
+  const captcha = useCaptcha();
   useEffect(() => {
     const id = window.setTimeout(() => setLiberado(true), TEMPO_MINIMO_MS + FOLGA_MS);
     return () => window.clearTimeout(id);
@@ -53,7 +56,7 @@ export function useEnvioPedido(pedido: Pedido) {
 
     // Spam: finge sucesso para não ensinar o robô a contornar a proteção.
     if (pareceSpam(valor("site_empresa"), abertoEm.current)) {
-      window.location.assign("/obrigado/");
+      window.location.assign(rota("/obrigado/"));
       return;
     }
 
@@ -65,18 +68,27 @@ export function useEnvioPedido(pedido: Pedido) {
     }
     setErroTelefone("");
 
+    const prova = captcha.prova();
+    if (!prova) return;
+
     setEstado("enviando");
     try {
-      await enviarContato(dadosEmailPedido(pedido, { nome: valor("nome"), whatsapp: tel.digitos }, origem));
+      await enviarContato(dadosEmailPedido(pedido, { nome: valor("nome"), whatsapp: tel.digitos }, origem), prova);
       // Envio confirmado: o pedido guardado sai, para a próxima visita começar vazia.
       limparCarrinho();
-      window.location.assign("/obrigado/");
-    } catch {
+      window.location.assign(rota("/obrigado/"));
+    } catch (erro) {
+      if (erro instanceof CaptchaRecusado) {
+        captcha.recusar();
+        setEstado("pronto");
+        return;
+      }
+      captcha.renovar();
       setEstado("falhou");
     }
   }
 
-  return { estado, aoEnviar, liberado, erroTelefone, limparErroTelefone: () => setErroTelefone("") };
+  return { estado, aoEnviar, liberado, captcha, erroTelefone, limparErroTelefone: () => setErroTelefone("") };
 }
 
 type DadosProps = {
@@ -90,10 +102,12 @@ type DadosProps = {
   /** Mensagem de erro do telefone (vazia quando está certo). */
   erroTelefone?: string;
   aoEditarTelefone?: () => void;
+  /** Conta a resolver antes de enviar (vem de `useEnvioPedido`). */
+  captcha?: ReturnType<typeof useCaptcha>;
 };
 
 /** Dados de contato para o envio pelo site. Nome e WhatsApp com tipo, autocomplete e teclado certos. */
-export function DadosDoPedido({ pedido, estado, aoEnviar, envioAtivo = emailjsConfigurado(), liberado = true, erroTelefone = "", aoEditarTelefone }: DadosProps) {
+export function DadosDoPedido({ pedido, estado, aoEnviar, envioAtivo = emailjsConfigurado(), liberado = true, erroTelefone = "", aoEditarTelefone, captcha }: DadosProps) {
   if (!envioAtivo) return null;
   return (
     <section aria-labelledby="orc-dados-titulo">
@@ -120,7 +134,7 @@ export function DadosDoPedido({ pedido, estado, aoEnviar, envioAtivo = emailjsCo
             required
             inputMode="tel"
             autoComplete="tel"
-            enterKeyHint="send"
+            enterKeyHint="next"
             maxLength={20}
             aria-invalid={erroTelefone ? true : undefined}
             aria-describedby={erroTelefone ? "erro-telefone-pedido" : undefined}
@@ -132,6 +146,7 @@ export function DadosDoPedido({ pedido, estado, aoEnviar, envioAtivo = emailjsCo
             </span>
           )}
         </label>
+        {captcha && <CampoCaptcha captcha={captcha} />}
         {!liberado && (
           <p className="m-0 text-base text-texto-suave" role="status">
             {t.aguarde}
@@ -155,15 +170,15 @@ export function DadosDoPedido({ pedido, estado, aoEnviar, envioAtivo = emailjsCo
       <p className="mt-3 mb-0 text-menor text-texto-suave">{t.privacidade}</p>
       <p className="mt-2 mb-0 text-menor text-texto-suave" data-aceite>
         {t.aceite.antes}{" "}
-        <a className="py-3" href="/termos/">
+        <a className="py-3" href={rota("/termos/")}>
           {t.aceite.termosLink}
         </a>{" "}
         {t.aceite.meio}{" "}
-        <a className="py-3" href="/privacidade/">
+        <a className="py-3" href={rota("/privacidade/")}>
           {t.privacidadeLink}
         </a>
         . {t.aceite.depois} {t.aceite.desistenciaAntes}{" "}
-        <a className="py-3" href="/termos/#arrependimento">
+        <a className="py-3" href={rota("/termos/#arrependimento")}>
           {t.aceite.desistenciaLink}
         </a>
         .

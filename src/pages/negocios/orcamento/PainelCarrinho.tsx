@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, ViewTransition, type FocusEvent } from "react";
 import { orcamento } from "../../../content/textos";
-import { botao, botaoCheio } from "../../../shared/estilos";
+import { botao, botaoCheio, rotuloPequeno } from "../../../shared/estilos";
 import { emailjsConfigurado } from "../../../shared/lib/emailjs";
 import { brl } from "../../../shared/lib/formato";
 import type { Respostas } from "../../../shared/lib/orcamento";
@@ -9,6 +9,7 @@ import { totalCurto } from "./BarraCarrinho";
 import { AcoesDoPedido, DadosDoPedido, useEnvioPedido } from "./CheckoutPedido";
 import { IconeFechar } from "../icones";
 import { PorQueEsseValor } from "./PorQueEsseValor";
+import { ReferenciaMoeda } from "./ReferenciaMoeda";
 import { comTransicao } from "../transicao";
 import { useTravaRolagem } from "../useTravaRolagem";
 
@@ -92,13 +93,15 @@ export function PainelCarrinho({ aberto, pedido, respostas, aviso, observacoes, 
   const qtd = pedido.itens.length;
   const vazio = qtd === 0;
   const temEstimativa = pedido.itens.some((i) => i.estimativa);
-  const { estado, aoEnviar, liberado, erroTelefone, limparErroTelefone } = useEnvioPedido(pedido);
+  const { estado, aoEnviar, liberado, captcha, erroTelefone, limparErroTelefone } = useEnvioPedido(pedido);
 
   // Teclado virtual: o campo em foco rola para o meio da área de rolagem e o rodapé encolhe para só o botão de enviar.
   const [editando, setEditando] = useState(false);
   const aoFocar = (e: FocusEvent<HTMLElement>) => {
     const alvo = e.target;
     if (!(alvo instanceof HTMLInputElement || alvo instanceof HTMLTextAreaElement)) return;
+    // Marcar uma opção (o captcha) não abre o teclado do celular.
+    if (alvo.type === "checkbox" || alvo.type === "radio") return;
     setEditando(true);
     const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.setTimeout(() => alvo.scrollIntoView({ block: "center", behavior: reduzido ? "auto" : "smooth" }), 300);
@@ -190,7 +193,7 @@ export function PainelCarrinho({ aberto, pedido, respostas, aviso, observacoes, 
                     </>
                   )}
                 </dl>
-                {c.desconto && <p className="mb-2 text-menor text-texto-suave">{t.descontoNota}</p>}
+                {c.desconto && <p className={rotuloPequeno}>{t.descontoNota}</p>}
 
                 <div className="flex items-baseline justify-between gap-3 border-t-2 border-texto pt-2" aria-live="polite" aria-atomic="true">
                   <p className="m-0 text-base font-semibold">
@@ -199,6 +202,7 @@ export function PainelCarrinho({ aberto, pedido, respostas, aviso, observacoes, 
                   </p>
                   <p className="m-0 font-mono text-maior leading-none font-bold tracking-[-0.02em] [word-spacing:-0.3em]">{brl(c.total)}</p>
                 </div>
+                <ReferenciaMoeda reais={c.total} />
                 <PorQueEsseValor ids={pedido.itens.map((i) => i.id)} respostas={respostas} carrinho={c} />
                 {temEstimativa && <p className="mt-2 mb-0 text-menor font-semibold">{t.avisoEstimativa}</p>}
                 {c.temSobConsulta && (
@@ -230,7 +234,7 @@ export function PainelCarrinho({ aberto, pedido, respostas, aviso, observacoes, 
 
                 {emailjsConfigurado() && (
                   <div className="mt-6 border-t-2 border-texto pt-4">
-                    <DadosDoPedido pedido={pedido} estado={estado} aoEnviar={aoEnviar} envioAtivo liberado={liberado} erroTelefone={erroTelefone} aoEditarTelefone={limparErroTelefone} />
+                    <DadosDoPedido pedido={pedido} estado={estado} aoEnviar={aoEnviar} envioAtivo liberado={liberado} erroTelefone={erroTelefone} aoEditarTelefone={limparErroTelefone} captcha={captcha} />
                   </div>
                 )}
               </>

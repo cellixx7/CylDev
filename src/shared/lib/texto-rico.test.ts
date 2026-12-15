@@ -16,7 +16,7 @@ describe("texto com links", () => {
 
   it("só aceita endereços do site, https, mailto e tel", () => {
     for (const ok of ["/termos/", "#dados", "https://www.gov.br/anpd", "mailto:a@b.com", "tel:+5500"]) expect(hrefSeguro(ok), ok).toBe(true);
-    for (const ruim of ["javascript:alert(1)", "http://exemplo.com", "//exemplo.com", "data:text/html,x"]) expect(hrefSeguro(ruim), ruim).toBe(false);
+    for (const ruim of ["javascript:alert(1)", "http://exemplo.com", "//exemplo.com", "/\\exemplo.com", "data:text/html,x"]) expect(hrefSeguro(ruim), ruim).toBe(false);
     expect(partesDoTexto("[clique](javascript:alert(1))")[0]).toEqual({ texto: "clique" });
   });
 

@@ -127,6 +127,17 @@ test.describe("destaques com modal: mouse e teclado, 1440 px", () => {
     const d = destaque(page, "estagio");
     for (let i = 0; i < 80 && !(await d.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
     await expect(d).toBeFocused();
+    // O foco rola a página até o destaque e o balão fecha ao rolar (comportamento esperado). Espera a rolagem parar e refaz o foco,
+    // para o teste não depender de quanto o layout precisou rolar.
+    await page.waitForFunction(() => {
+      const w = window as unknown as { __y?: number; __n?: number };
+      w.__n = w.__y === window.scrollY ? (w.__n ?? 0) + 1 : 0;
+      w.__y = window.scrollY;
+      return w.__n >= 5;
+    }, undefined, { polling: 100 });
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    await expect(d).toBeFocused();
     const dica = page.getByRole("tooltip", { name: t.modais.estagio.dica });
     await expect(dica).toBeVisible();
     // Esc com a dica aberta fecha só a dica.

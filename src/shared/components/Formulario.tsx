@@ -1,11 +1,13 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "../../content/site";
 import { formulario as t } from "../../content/textos";
-import { enviarContato, pareceSpam, type DadosContato } from "../lib/emailjs";
+import { CaptchaRecusado, enviarContato, pareceSpam, TEMPO_MINIMO_MS, type DadosContato } from "../lib/emailjs";
 import { validarTelefone } from "../lib/telefone";
 import { linkContato } from "../lib/whatsapp";
 import { botao, botaoCheio } from "../estilos";
 import { AvisoNovaAba } from "./AvisoNovaAba";
+import { CampoCaptcha, useCaptcha } from "./Captcha";
+import { rota } from "../i18n/rota";
 
 const campo =
   "grid gap-1 font-semibold";
@@ -29,15 +31,24 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
   const [estado, setEstado] = useState<Estado>("pronto");
   const abertoEm = useRef(Date.now());
   const [erroTelefone, setErroTelefone] = useState("");
+  const captcha = useCaptcha();
+  // O botão só habilita depois dos 3 s (como no carrinho): quem usa o site de verdade nunca cai no descarte silencioso.
+  const [liberado, setLiberado] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => setLiberado(true), TEMPO_MINIMO_MS + 150);
+    return () => window.clearTimeout(id);
+  }, []);
 
   async function aoEnviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    // Enter num campo antes da hora (ex.: preenchimento automático): espera, sem descartar a mensagem.
+    if (!liberado) return;
     const f = new FormData(e.currentTarget);
     const valor = (nome: string) => String(f.get(nome) ?? "").trim();
 
     // Spam: finge sucesso para não ensinar o robô a contornar a proteção.
     if (pareceSpam(valor("site_empresa"), abertoEm.current)) {
-      window.location.assign("/obrigado/");
+      window.location.assign(rota("/obrigado/"));
       return;
     }
 
@@ -53,6 +64,9 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
       contato = tel.digitos;
     }
 
+    const prova = captcha.prova();
+    if (!prova) return;
+
     setEstado("enviando");
     try {
       await enviarContato({
@@ -63,9 +77,16 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
         mensagem: [resumo, valor("mensagem")].filter(Boolean).join("\n\n"),
         origem,
         ...detalhes,
-      });
-      window.location.assign("/obrigado/");
-    } catch {
+      }, prova);
+      window.location.assign(rota("/obrigado/"));
+    } catch (erro) {
+      // Prova recusada: outro desafio, sem perder o que foi escrito.
+      if (erro instanceof CaptchaRecusado) {
+        captcha.recusar();
+        setEstado("pronto");
+        return;
+      }
+      captcha.renovar();
       setEstado("falhou");
     }
   }
@@ -157,12 +178,13 @@ export function Formulario({ origem, resumo, detalhes }: Props) {
           maxLength={2000}
         />
       </label>
-      <button className={`${botaoCheio} cursor-pointer justify-self-start disabled:cursor-wait disabled:opacity-60`} type="submit" disabled={estado === "enviando"}>
+      <CampoCaptcha captcha={captcha} />
+      <button className={`${botaoCheio} cursor-pointer justify-self-start disabled:cursor-wait disabled:opacity-60`} type="submit" disabled={estado === "enviando" || !liberado}>
         {estado === "enviando" ? t.enviando : t.enviar}
       </button>
       <p className="m-0 text-menor text-texto-suave">
         {t.privacidade}{" "}
-        <a className="py-3" href="/privacidade/">
+        <a className="py-3" href={rota("/privacidade/")}>
           {t.privacidadeLink}
         </a>
       </p>

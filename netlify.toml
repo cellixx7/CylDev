@@ -1,13 +1,18 @@
 [build]
   command = "npm run build"
   publish = "dist"
-  # Economia de créditos: só a produção (branch main) é construída. Código de saída 0 = a Netlify pula o build.
-  # Deploy preview (PR) e branch deploy (develop, commit_*) ficam de fora; o GitHub Actions já testa tudo.
+  # Economia de créditos: só a produção (branch main) e a develop (preview para conferir antes da main) são construídas.
+  # Código de saída 0 = a Netlify pula o build. Deploy preview (PR) e as outras branches ficam de fora; o GitHub Actions já testa tudo.
   # Ver docs/decisoes/fluxo-de-branches.md.
-  ignore = '[ "$CONTEXT" != "production" ]'
+  ignore = '[ "$CONTEXT" != "production" ] && [ "$BRANCH" != "develop" ]'
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Preview da develop: mostra também os idiomas que ainda não estão em src/shared/i18n/ativos.json (só aqui; a produção usa ativos.json).
+# Lista de códigos com src/content/i18n/<código>/textos.txt e meta.json; tire um daqui para escondê-lo no preview.
+[context.develop.environment]
+  IDIOMA_TESTE = "hi,ar,bn,ru,ur"
 
 [[headers]]
   for = "/assets/*"
@@ -25,15 +30,17 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Segurança. A CSP está só em modo Report-Only: violações aparecem no console, nada é bloqueado.
+# Segurança. A CSP bloqueia de verdade: recurso novo de fora (script, fonte, imagem, API) precisa entrar nela.
 # 'unsafe-inline' em script (script de tema nos HTML) e estilo (style de React): endurecer depois, com hash.
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Cross-Origin-Opener-Policy = "same-origin"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
 # Endereços antigos de /negocios/ agora vivem na raiz.
 [[redirects]]
@@ -50,3 +57,41 @@
   from = "/negocios"
   to = "/"
   status = 301
+
+# Página 404 de cada idioma (o 404.html da raiz é o do português). Idioma ainda não publicado cai no 404 padrão.
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404
+[[redirects]]
+  from = "/es/*"
+  to = "/es/404.html"
+  status = 404
+[[redirects]]
+  from = "/fr/*"
+  to = "/fr/404.html"
+  status = 404
+[[redirects]]
+  from = "/zh/*"
+  to = "/zh/404.html"
+  status = 404
+[[redirects]]
+  from = "/hi/*"
+  to = "/hi/404.html"
+  status = 404
+[[redirects]]
+  from = "/ar/*"
+  to = "/ar/404.html"
+  status = 404
+[[redirects]]
+  from = "/bn/*"
+  to = "/bn/404.html"
+  status = 404
+[[redirects]]
+  from = "/ru/*"
+  to = "/ru/404.html"
+  status = 404
+[[redirects]]
+  from = "/ur/*"
+  to = "/ur/404.html"
+  status = 404

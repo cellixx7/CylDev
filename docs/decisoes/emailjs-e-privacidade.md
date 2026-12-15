@@ -42,3 +42,36 @@ Envio do formulário e do pedido pelo EmailJS e a política de privacidade. Seç
 - **Formulário de contato:** ganhou a linha "Uso o seu nome e o seu contato só para responder. A mensagem passa pelo EmailJS." com link para a política.
 - **Rodapé:** além de "Site sem rastreadores.", traz a identificação do prestador e os links Termos, Privacidade, Perguntas, Acessibilidade e Contato.
 - Regras de spam (isca e 3 s) sem mudança.
+
+## Revisão de segurança (08/12/2026)
+
+Auditoria do formulário de contato, do Assistente Cyl e da LGPD. `npm audit` sem vulnerabilidades; a única chamada de rede do site é o `fetch` do EmailJS (o chat roda 100% no navegador). O que mudou:
+
+- **Formulário de contato (`Formulario.tsx`):** o botão só habilita depois dos 3 s, como no carrinho. Antes, quem enviasse em menos de 3 s (preenchimento automático + Enter) caía no descarte silencioso e perdia a mensagem. As regras de spam (isca e 3 s) continuam as mesmas.
+- **`hrefSeguro` (texto das páginas de leitura):** passou a recusar `/\endereco`, que o navegador lê como `//endereco` (outro site).
+- **Cabeçalhos (`netlify.toml`):** `X-Frame-Options: DENY` (o site não pode ser colocado em iframe de terceiros) e `Cross-Origin-Opener-Policy: same-origin`.
+- **Não mudou:** a CSP segue em Report-Only; endurecer exige tirar o `'unsafe-inline'` do script de tema (hash) e fica como pendência.
+- **Para o Marcelo (fora do código):** no painel do EmailJS, restringir as origens permitidas ao domínio do site e ligar o limite de envios; a chave pública do EmailJS é pública por natureza, então esse limite é a defesa real contra abuso.
+
+## 11/12/2026: resumo em texto simples e CSP bloqueando
+
+- **Resumo em `mensagem`.** Com itens no carrinho, `mensagem` ia vazia e o pedido dependia do bloco `{{#itens}}` do template. Agora leva um resumo curto, com o aceite dentro (o template do painel ainda não tem `{{aceite}}`). A repetição no e-mail é proposital.
+- **Conferido de ponta a ponta** com um envio real pelo navegador e a leitura do e-mail recebido.
+- **CSP:** passou de `Report-Only` para bloqueio, com `frame-ancestors 'none'`. Testada com o mesmo cabeçalho no `vite preview`: 40 páginas em 5 idiomas sem violação e o envio real funcionando. Recurso novo de fora precisa entrar na política. Substitui o "Não mudou" sobre a CSP acima.
+
+## 11/12/2026: captcha local
+
+- **O que é.** Uma conta de somar antes de enviar, no carrinho e no formulário de contato (`src/shared/lib/captcha.ts`, `src/shared/components/Captcha.tsx`). Errou, a conta troca. Sem serviço de fora, sem dependência, e legível por leitor de tela. O campo isca e os 3 s continuam como eram.
+- **O que barra:** robô que preenche formulário no automático.
+- **O que não barra:** quem escreve um script para o site ou chama a API do EmailJS direto com os ids, que são públicos. Contra isso só o painel do EmailJS (limite, domínio permitido, reCAPTCHA conferido no servidor).
+- **Chat:** o envio pelo Assistente Cyl não pede a conta; ele já exige uma conversa em vários passos.
+
+## 11/12/2026: prova de trabalho e envio pelo servidor
+
+Substitui o captcha de conta de somar, que era conferido só no navegador.
+
+- **Captcha.** A pessoa marca "Não sou um robô"; o navegador procura um número que faça o SHA-256 de "token.número" começar com 16 zeros (cerca de 1 s, mais em celular fraco). O servidor assina o token (10 minutos, um envio) e confere. Sem pergunta, igual em todos os idiomas, sem serviço de fora.
+- **Envio.** `/api/enviar` confere a prova, repassa só os campos conhecidos e chama o EmailJS com a chave privada. Limite por IP: 5 envios e 20 desafios por minuto.
+- **O que barra e o que não barra.** Torna caro o spam em massa e fecha o atalho de chamar o EmailJS direto (com "Use Private Key" ligado). Não impede um robô de mandar um pedido de vez em quando.
+- **Campo isca e 3 s mínimos:** continuam como eram.
+- **Descartados:** pergunta por escrito no estilo do Cyl e grade de palavras (estranhas para um captcha); Cloudflare Turnstile (conta e script de fora).

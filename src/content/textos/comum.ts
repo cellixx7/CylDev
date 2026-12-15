@@ -26,6 +26,10 @@ export const comum = {
   temaEscuro: "Tema escuro",
   menuAbrir: "Abrir menu",
   menuFechar: "Fechar menu",
+  /** Nome da navegação do cabeçalho, lido por leitor de tela. */
+  menuPrincipal: "Principal",
+  /** Botão de idioma do cabeçalho. O nome de cada idioma aparece sempre no próprio idioma (ver shared/i18n/idiomas.ts). */
+  idioma: { rotulo: "Idioma" },
   /** Carrossel do celular (ver shared/components/Carrossel.tsx). */
   carrossel: {
     anterior: "Anterior",
@@ -66,6 +70,14 @@ export const formulario = {
   enviando: "Enviando…",
   falhou: "Não consegui enviar agora. Me chame por um destes canais:",
   isca: "Não preencha este campo:",
+  /** Captcha por prova de trabalho (src/shared/components/Captcha.tsx). */
+  captchaRotulo: "Não sou um robô",
+  captchaVerificando: "Verificando…",
+  captchaPronto: "Verificado",
+  captchaFalhou: "Não consegui fazer a verificação.",
+  captchaTentar: "Tentar de novo",
+  captchaMarque: "Marque “Não sou um robô” para enviar.",
+  captchaVenceu: "A verificação venceu. Marque de novo.",
   /** Aviso abaixo do botão de enviar, com o link para a política. */
   privacidade: "Uso o seu nome e o seu contato só para responder. A mensagem passa pelo EmailJS. Não escreva senhas, dados de saúde nem dados de outras pessoas nela.",
   privacidadeLink: "Política de privacidade",

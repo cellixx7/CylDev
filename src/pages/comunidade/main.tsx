@@ -11,7 +11,7 @@ import { Catalogo } from "../../shared/components/Catalogo";
 import { Contatos } from "../../shared/components/Contatos";
 import { Rodape } from "../../shared/components/Rodape";
 import { botao, botaoCheio } from "../../shared/estilos";
-import { brl } from "../../shared/lib/formato";
+import { brlComMoeda } from "../../shared/lib/preco-moeda";
 import { descontoPilotoAtual } from "../../shared/lib/orcamento";
 import { linkContato } from "../../shared/lib/whatsapp";
 import { AvisoNovaAba } from "../../shared/components/AvisoNovaAba";
@@ -78,7 +78,7 @@ function Comunidade() {
               mensalidadeBots.descontoPlanoAdiantado === null ? null : pct(mensalidadeBots.descontoPlanoAdiantado),
             )}
           </p>
-          <p className="mt-6 text-texto-suave">{t.bots.funcionalidadeNova(brl(parametros.valorHoraAvulsa))}</p>
+          <p className="mt-6 text-texto-suave">{t.bots.funcionalidadeNova(brlComMoeda(parametros.valorHoraAvulsa))}</p>
         </section>
 
         <section className="pb-20" id="contato" aria-labelledby="contato-titulo">

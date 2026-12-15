@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { site } from "../../../content/site";
 import { negocios, type DestaqueSobre } from "../../../content/textos";
+import { AvisoNovaAba } from "../../../shared/components/AvisoNovaAba";
 import { botaoCheio, focoVisivel } from "../../../shared/estilos";
 import { CenasEstagio } from "./CenasEstagio";
 import { GaleriaUniser } from "./GaleriaUniser";
@@ -109,6 +110,7 @@ export function ModalSobre({ aberto, telas, destino, aoFechar, aoFalar }: Props)
                   })}
             >
               {t.botaoOrcamento}
+              {destino.externo && <AvisoNovaAba />}
             </a>
           </footer>
         </>

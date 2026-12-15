@@ -3,6 +3,7 @@ import { brl, horasTexto } from "../../../shared/lib/formato";
 import { comDesconto, descontoPilotoAtual, type CalculoServico, type Respostas } from "../../../shared/lib/orcamento";
 import type { EstadoEstimativa, Progresso } from "../../../shared/lib/pedido";
 import { PorQueEsseValor } from "./PorQueEsseValor";
+import { ReferenciaMoeda } from "./ReferenciaMoeda";
 
 const e = orcamento.estimativa;
 const piloto = descontoPilotoAtual();
@@ -42,6 +43,7 @@ function Valor({ c, progresso }: { c: CalculoServico; progresso: Progresso }) {
           {brl(final)}
         </span>
       </p>
+      <ReferenciaMoeda reais={final} />
       {comPiloto && (
         <p className="mt-2 mb-0 text-menor">
           {e.comPiloto(comPiloto.percentual, comPiloto.restam)} <span className="text-texto-suave">{pilotoNota}</span>
