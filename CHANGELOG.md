@@ -6,6 +6,11 @@ Formato: `## AAAA-MM-DD: título curto (PR #n)` e, embaixo, só o que o visitant
 
 ## Não publicado
 
+### Comunidade oculta e Termos
+
+- Cyl do cabeçalho, botão do chat e chamada do rodapé para a Comunidade ficam escondidos (`site.mostrarComunidade`, hoje `false`). A página `/comunidade/` segue publicada, sem link.
+- Termos (versão de 15/12/2026): na desistência em 7 dias, a devolução vem "assim que eu confirmar o aviso" e, no máximo, em até 10 dias.
+
 ### Envio de pedidos e segurança
 
 - Antes de enviar (carrinho, formulário de contato e chat), a pessoa marca "Não sou um robô": o navegador resolve uma prova de trabalho e o servidor confere.
