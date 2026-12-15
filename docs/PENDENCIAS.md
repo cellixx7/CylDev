@@ -110,3 +110,13 @@ Detalhes e prioridades no relatório da auditoria (fora do repositório). Resumo
 - [x] `serviceId`, `templateId` e `publicKey` preenchidos em `site.emailjs` (11/11/2026).
 - [x] Combo: `COMBO_2` = 10% e `COMBO_3` = 15%, e a regra do "vale o maior" entre combo e piloto, confirmados em 12/11/2026 (ver `decisoes/orcamento.md`).
 - [x] Imagens reais do UniSER (13/11/2026): ver `decisoes/sobre.md`.
+
+## Venda das planilhas prontas (Marcelo)
+
+Página `/planilhas/` criada em 15/12/2026 (textos e preços em `src/content/planilhas.ts`). O botão abre o WhatsApp com o pedido escrito; falta fechar o resto da venda.
+
+| | Pendência | Dono | Desde |
+|---|---|---|---|
+| [ ] | Chave Pix e quem confirma o pagamento (hoje a página diz que a forma de pagamento, Pix, vem na resposta do WhatsApp) | Marcelo | 15/12/2026 |
+| [ ] | Como entregar o arquivo .xlsx depois do pagamento (WhatsApp, e-mail ou link) e onde ficam os três arquivos | Marcelo | 15/12/2026 |
+| [ ] | Confirmar os preços (R$ 19 cada, R$ 39 o combo) e se a página entra no menu, no sitemap e nas traduções | Marcelo | 15/12/2026 |

@@ -139,6 +139,7 @@ export default defineConfig({
         perguntas: resolve(raiz, "perguntas/index.html"),
         acessibilidade: resolve(raiz, "acessibilidade/index.html"),
         obrigado: resolve(raiz, "obrigado/index.html"),
+        planilhas: resolve(raiz, "planilhas/index.html"),
         naoEncontrado: resolve(raiz, "404.html"),
       },
       output: {
