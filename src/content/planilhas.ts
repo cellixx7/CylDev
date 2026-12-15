@@ -122,7 +122,7 @@ export const textosPlanilhas = {
   comoComprar: [
     "Toque em pedir. O WhatsApp abre com a mensagem pronta; é só enviar.",
     "Eu respondo com a forma de pagamento (Pix) e confirmo o pedido.",
-    "Depois que o pagamento for confirmado, você recebe o arquivo .xlsx.",
+    "Depois que o pagamento for confirmado, envio pelo WhatsApp um link do Google Drive para você baixar o arquivo .xlsx.",
   ],
   comoComprarNota: "A desistência em 7 dias segue os Termos de contratação do site. O comprovante é o recibo.",
   termos: "Ler os Termos",

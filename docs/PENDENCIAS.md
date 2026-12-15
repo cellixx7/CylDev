@@ -117,6 +117,6 @@ Página `/planilhas/` criada em 15/12/2026 (textos e preços em `src/content/pla
 
 | | Pendência | Dono | Desde |
 |---|---|---|---|
-| [ ] | Chave Pix e quem confirma o pagamento (hoje a página diz que a forma de pagamento, Pix, vem na resposta do WhatsApp) | Marcelo | 15/12/2026 |
-| [ ] | Como entregar o arquivo .xlsx depois do pagamento (WhatsApp, e-mail ou link) e onde ficam os três arquivos | Marcelo | 15/12/2026 |
+| [x] | Chave Pix recebida em 15/12/2026; fica só na resposta do WhatsApp, nunca no repositório ou no site | Marcelo | 15/12/2026 |
+| [x] | Entrega do arquivo: link do Google Drive enviado pelo WhatsApp depois do pagamento (definido por Marcelo em 15/12/2026). Falta subir os 3 arquivos e gerar o link de cada comprador | Marcelo | 15/12/2026 |
 | [ ] | Confirmar os preços (R$ 19 cada, R$ 39 o combo) e se a página entra no menu, no sitemap e nas traduções | Marcelo | 15/12/2026 |
